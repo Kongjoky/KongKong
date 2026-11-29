@@ -400,6 +400,16 @@ html,body,button,.tmb,.tt,canvas,svg{touch-action:manipulation}
 .attm.on{background:#fff3cf;opacity:1}.attm.on b::before{content:'✅ ';font-size:11px}.attm.next{border-color:#7a3df0;opacity:1;background:#fff}.attm.now{background:linear-gradient(135deg,#ffe08a,#ffc93c);border-color:#e7a10e}
 .attbal .coinchip{font-size:16px}
 .attgain b{white-space:nowrap}
+/* ---------- 성냥개비 퍼즐 ---------- */
+.msw{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+.msbox{width:min(100%,760px);background:radial-gradient(ellipse at 50% 30%,#3a2f63,#1c1733 70%);border-radius:22px;padding:14px 8px;box-shadow:inset 0 2px 0 rgba(255,255,255,.08),0 14px 30px rgba(30,20,70,.3)}
+.mssv{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.msst{cursor:grab}.msst.sel{filter:drop-shadow(0 0 6px #ffd43b)}.msst.sel rect:first-child{stroke:#ffd43b;stroke-width:1.5}
+.msst.hint{animation:msGlow .9s ease-in-out infinite}@keyframes msGlow{50%{filter:drop-shadow(0 0 8px #ffe066) brightness(1.25)}}
+.msst.win{filter:drop-shadow(0 0 6px #7CFFB2)}
+.msslot{fill:rgba(255,255,255,.08);stroke:rgba(255,255,255,.55);stroke-width:1.4;stroke-dasharray:4 3;cursor:pointer}.msslot.hot{fill:rgba(255,212,59,.35);stroke:#ffd43b;stroke-dasharray:none}
+.msmv{font-weight:900;color:#7a3df0}.msmv.full{color:#e2571e}
+.daycap{font-size:12.5px;margin-top:-4px}
 
 </style>
 </head>
@@ -562,6 +572,7 @@ const GAMES=[
  {id:'line',cat:'board',ic:'✏️',mode:'line',name:N2('한붓그리기','One Line'),desc:N2('손가락을 떼지 않고 모든 선을 한 번씩만 지나가요.','Trace every line exactly once without lifting your finger.')},
  {id:'water',cat:'board',ic:'🧪',mode:'water',name:N2('물 색깔 맞추기','Color Water Sort'),desc:N2('시험관의 색깔 물을 옮겨 담아 한 시험관에 한 가지 색만 모아요.','Pour colored water until every tube holds one color.')},
  {id:'flow',cat:'board',ic:'🔗',mode:'flow',name:N2('색깔 선 잇기','Color Connect'),desc:N2('같은 색 점끼리 선으로 잇고 모든 칸을 채워요.','Join matching dots and fill every square.')},
+ {id:'stick',cat:'board',ic:'🔥',mode:'stick',name:N2('성냥개비 퍼즐','Matchstick Puzzle'),desc:N2('성냥개비를 옮겨서 틀린 식을 맞는 식으로 바꿔요.','Move matchsticks to turn a wrong equation into a right one.')},
  {id:'tangram',cat:'board',ic:'🔷',mode:'tangram',name:N2('칠교 놀이','Tangram'),desc:N2('일곱 조각을 맞춰 주어진 모양을 완성해요.','Fit the seven pieces together to fill the shape.')},
  {id:'omok',cat:'board',ic:'⚫',mode:'omok',name:N2('오목','Gomoku'),desc:N2('가로, 세로, 대각선으로 돌 다섯 개를 먼저 이으면 이겨요. 컴퓨터나 가족과 대결해요.','Five in a row wins. Play against the computer or each other.')},
  {id:'liar',cat:'board',tool:1,ic:'🕵️',name:N2('라이어 게임','Liar Game')},
@@ -577,7 +588,7 @@ const GAMES=[
  {id:'nunchi',cat:'tool',tool:1,ic:'👀',name:N2('눈치 게임','Nunchi Game')},
  {id:'zero',cat:'tool',tool:1,ic:'👍',name:N2('제로 게임','Zero Game')},
 ];
-const ORDER=['flag','people','place','chosung','emoji','trivia','music','zoom','spot','match','photo','nonsense','capital','idiom','proverb','eprov','scramble','slang','opposite','math','act','chain','egu','shout','twist','tele','balance','omok','chess','janggi','sudoku','tile','hockey','worm','line','water','flow','tangram','liar','bingo','coin','balloon','cup','limbo','ladder','bomb','chair','nunchi','zero'];
+const ORDER=['flag','people','place','chosung','emoji','trivia','music','zoom','spot','match','photo','nonsense','capital','idiom','proverb','eprov','scramble','slang','opposite','math','act','chain','egu','shout','twist','tele','balance','omok','chess','janggi','sudoku','tile','hockey','worm','line','water','flow','tangram','stick','liar','bingo','coin','balloon','cup','limbo','ladder','bomb','chair','nunchi','zero'];
 GAMES.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
 const GBY=Object.fromEntries(GAMES.map(g=>[g.id,g]));
 const gname=g=>g.name[LANG]||g.name.ko;
@@ -671,7 +682,7 @@ function renderTiles(){
   const SECS=isSolo()?[['sb','secSoloBoard'],['sm','secSoloMini']]:[['quiz','secQuiz'],['team','secTeam'],['board','secBoard'],['tool','secTools']];
   if(isSolo()&&!q){box.appendChild(HOUSE.banner());any=true}
   SECS.forEach(([cat,key],si)=>{
-    const all=isSolo()?SOLO_IDS.filter(id=>(cat==='sb')===['chess','omok','janggi','sudoku'].includes(id)).map(id=>GBY[id]).filter(g=>g&&visible().includes(g)):visible().filter(g=>g.cat===cat);
+    const all=isSolo()?SOLO_IDS.filter(id=>(cat==='sb')===['chess','omok','janggi','sudoku','stick'].includes(id)).map(id=>GBY[id]).filter(g=>g&&visible().includes(g)):visible().filter(g=>g.cat===cat);
     const list=all.filter(g=>{if(!q)return true;const hay=(g.name.ko+' '+(g.name.en||'')+' '+g.id).toLowerCase();return hay.includes(q)});
     const numbered=all.map(g=>[g,cat==='tool'?String.fromCharCode(65+letter++):String(++no)]);
     if(!list.length)return;any=true;
@@ -1169,21 +1180,27 @@ const savePR=()=>store.set('kk_pr',PR);
 function lvInfo(x=PR.xp){let l=1,need=60;while(x>=need){x-=need;l++;need=60+25*(l-1)}return {l,cur:x,need}}
 const isSolo=()=>S.app==='solo';
 const glv=id=>PR.gl[id]||1;
-const SOLO_IDS=['chess','omok','janggi','sudoku','tile','hockey','worm','line','water','flow','tangram','spot'];
+const SOLO_IDS=['chess','omok','janggi','sudoku','stick','tile','hockey','worm','line','water','flow','tangram','spot'];
 /* 개인 모드 대기 화면 */
 function soloLobby(g,wrap,redo){const L=glv(g.id);
-  wrap.appendChild(el('div','card sololv',`<div class="lvbig">Lv.${L}</div><p>${esc(t('soloInfo'))}</p><p class="muted">${esc(t('soloReward',15+10*L))}</p>`));
+  wrap.appendChild(el('div','card sololv',`<div class="lvbig">Lv.${L}</div><p>${esc(t('soloInfo'))}</p><p class="muted">${esc(t('soloReward',xpFor('win',L)))} · 🪙 +${coinFor('win',L)}</p>`));
   if(g.id==='chess')wrap.appendChild(optBox(t('chColor'),pills(['w','b','r'],S.ch.color,v=>t({w:'chWhite',b:'chBlack',r:'chRandom'}[v]),v=>{S.ch.color=v;saveS();redo()})));
   if(g.id==='omok')wrap.appendChild(optBox(t('first'),pills(['me','cpu'],S.om.first,v=>v==='me'?t('meFirst'):t('cpuFirst'),v=>{S.om.first=v;saveS();redo()})));
   const go=el('div','row center');const b=el('button','btn pri big',esc(t('soloGo',L)));b.onclick=()=>startGame(g);go.appendChild(b);wrap.appendChild(go)}
 /* 판이 끝났을 때 */
+/* 보상: 하루 8판까지는 100%, 그 뒤로는 1/4 (꾸준히 매일 하는 게 유리해요) */
+const DAY_FULL=8,DAY_REST=.25;
+const xpFor=(o,L)=>o==='win'?15+10*Math.min(L,40):o==='draw'?6+2*Math.min(L,40):3;
+const coinFor=(o,L)=>o==='win'?Math.round(12+6*Math.sqrt(L-1)):o==='draw'?Math.round(4+1.5*Math.sqrt(L-1)):3;
+const lvBonusFor=l=>40+2*Math.min(l,60);
 function soloEnd(outcome){if(!SES||!SES.solo||SES.ended)return;SES.ended=true;const g=SES.g,id=g.id,L=SES.lv||glv(id),before=lvInfo().l;
-  const gain=outcome==='win'?15+10*L:outcome==='draw'?6+2*L:3;PR.xp+=gain;
+  const dk=dayKey();if(!PR.today||PR.today.d!==dk)PR.today={d:dk,n:0};PR.today.n++;const full=PR.today.n<=DAY_FULL,fac=full?1:DAY_REST;
+  const gain=Math.max(1,Math.round(xpFor(outcome,L)*fac));PR.xp+=gain;
   if(outcome==='win'){PR.gl[id]=Math.max(glv(id),L+1);PR.wins[id]=(PR.wins[id]||0)+1}savePR();renderHud();
-  const after=lvInfo().l;const coin=outcome==='win'?40+20*L:outcome==='draw'?15+5*L:8;let lvb=0;for(let l=before+1;l<=after;l++)lvb+=100*l;PR.coins=(PR.coins||0)+coin+lvb;savePR();renderHud();const news=ITEMS.filter(it=>it[2]>before&&it[2]<=after&&fitsG(it)),slots=SLOTS.filter(s=>s[1]>before&&s[1]<=after&&s[1]>1);
+  const after=lvInfo().l;const coin=Math.max(1,Math.round(coinFor(outcome,L)*fac));let lvb=0;for(let l=before+1;l<=after;l++)lvb+=lvBonusFor(l);PR.coins=(PR.coins||0)+coin+lvb;savePR();renderHud();const news=ITEMS.filter(it=>it[2]>before&&it[2]<=after&&fitsG(it)),slots=SLOTS.filter(s=>s[1]>before&&s[1]<=after&&s[1]>1);
   if(outcome==='win'){fanfare();confetti(after>before?240:120)}else if(outcome==='lose')buzz();
   const title=outcome==='win'?t('soloWin'):outcome==='draw'?t('soloDraw'):t('soloLose');
-  const html=`<div class="soloend"><div class="sav">${avatarF()}</div><h2>${esc(title)}</h2><p class="xpgain">+${gain} XP · <span class="cgain">+${coin} 🪙</span></p>${lvb?`<p class="cgain">${esc(t('lvBonus',lvb))}</p>`:''}
+  const html=`<div class="soloend"><div class="sav">${avatarF()}</div><h2>${esc(title)}</h2><p class="xpgain">+${gain} XP · <span class="cgain">+${coin} 🪙</span></p>${lvb?`<p class="cgain">${esc(t('lvBonus',lvb))}</p>`:''}<p class="muted daycap">${esc(full?t('dayFull',PR.today.n,DAY_FULL):t('dayRest',DAY_FULL))}</p>
     ${outcome==='win'?`<p>${esc(gname(g))} Lv.${L} → <b>Lv.${L+1}</b></p>`:`<p>${esc(gname(g))} Lv.${L}</p>`}
     ${after>before?`<div class="lvup">🎉 ${esc(t('levelUp',after))}</div>`:''}
     ${slots.length?`<p class="muted">${esc(t('newSlot'))}: ${slots.map(s=>esc(t('slot_'+s[0]))).join(', ')}</p>`:''}
@@ -1219,6 +1236,7 @@ const ITEM=Object.fromEntries(ITEMS.map(i=>[i[1]+':'+i[0],i]));
 const fitsG=it=>!it[5]||it[5]===(PR.gender==='boy'?'b':'g');
 const BODY={green:['#8fd46a','#5aa63c'],pink:['#ffa9cc','#e2709f'],sky:['#8fd2ff','#4fa2dc'],yellow:['#ffd968','#e0a92a'],peach:['#ffc29a','#e98d5a'],purple:['#bba4ff','#8466e0'],mint:['#7ee6c8','#3cb592'],rainbow:['url(#rbw)','#9a6bff'],gold:['url(#gld)','#c58f12']};
 let AVN=0;
+const avShade=(c,p)=>{if(!c||c[0]!=='#')return c;const n=parseInt(c.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,t=p<0?0:255,k=Math.abs(p);return '#'+[r,g,b].map(v=>Math.round(v+(t-v)*k).toString(16).padStart(2,'0')).join('')};
 function avatarSVG(eq=PR.eq,cls='av',gender=PR.gender){const n=++AVN,id=s=>s+n;const [fill0,line]=BODY[eq.body]||BODY.green;const f=fill0.replace(/url\(#(\w+)\)/,(m,x)=>`url(#${id(x)})`);const D='#2a2340';
   const star=(x,y,r,c,o='')=>{let p='';for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rr=k%2?r*.45:r;p+=(k?'L':'M')+(x+rr*Math.cos(a)).toFixed(1)+' '+(y+rr*Math.sin(a)).toFixed(1)}return `<path d="${p}Z" fill="${c}" ${o}/>`};
   const heart=(x,y,s,c)=>`<path d="M${x} ${y+s*.9}C${x-s*1.4} ${y} ${x-s*.9} ${y-s} ${x} ${y-s*.3}C${x+s*.9} ${y-s} ${x+s*1.4} ${y} ${x} ${y+s*.9}Z" fill="${c}"/>`;
@@ -1237,7 +1255,7 @@ function avatarSVG(eq=PR.eq,cls='av',gender=PR.gender){const n=++AVN,id=s=>s+n;c
   if(eq.acc==='backpack')accBack=`<rect x="16" y="66" width="22" height="34" rx="8" fill="#ff7a59"/><rect x="82" y="66" width="22" height="34" rx="8" fill="#ff7a59"/>`;
   if(eq.hand==='balloon')back=`<path d="M95 86Q102 70 100 46" stroke="#777" stroke-width="1.5" fill="none"/><ellipse cx="100" cy="33" rx="12" ry="14" fill="#ff5c7a"/><ellipse cx="96" cy="28" rx="3" ry="4.5" fill="#fff" opacity=".6"/>`;
   /* 신발 */
-  const shoe=(x,body)=>body.replace(/X/g,x);let feet=`<ellipse cx="47" cy="111" rx="10" ry="5.5" fill="${line}"/><ellipse cx="73" cy="111" rx="10" ry="5.5" fill="${line}"/>`;
+  const shoe=(x,body)=>body.replace(/X/g,x);const ft=fill0[0]==='#'?avShade(fill0,-.12):line;let feet=[47,73].map(x=>`<ellipse cx="${x}" cy="110.5" rx="10.6" ry="6.2" fill="${ft}" stroke="${line}" stroke-width="2.2"/><ellipse cx="${x-2.5}" cy="108.4" rx="4" ry="1.8" fill="#fff" opacity=".4"/>`).join('');
   const S={sneakers:'<path d="M{X-11} 114q0-9 11-9q12 0 12 9z" fill="#ff4d5e"/><rect x="{X-11}" y="112" width="23" height="3.5" rx="1.7" fill="#fff"/><path d="M{X-3} 107l5 0M{X-4} 109.5l6 0" stroke="#fff" stroke-width="1.3"/>',
     maryjane:'<path d="M{X-11} 114q0-8 11-8q12 0 12 8z" fill="#2a2340"/><path d="M{X-7} 107.5h14" stroke="#2a2340" stroke-width="2.2"/><circle cx="{X+5}" cy="110" r="1.2" fill="#fff"/>',
     boots:'<rect x="{X-10}" y="99" width="20" height="15" rx="5" fill="#ffd23f"/><rect x="{X-11}" y="111" width="23" height="4" rx="2" fill="#e0a100"/>',
@@ -1298,15 +1316,15 @@ function avatarSVG(eq=PR.eq,cls='av',gender=PR.gender){const n=++AVN,id=s=>s+n;c
   hat=H[eq.hat]||'';
   /* 얼굴 */
   const eyes=eq.eyes||(gender==='boy'?'dot':'lash'),brows=eq.brows,mouth=eq.mouth||'smile';
-  const oval=(x,rx=4.3,ry=5.6)=>`<ellipse cx="${x}" cy="64" rx="${rx}" ry="${ry}" fill="${D}"/><circle cx="${x+1.6}" cy="61.8" r="1.6" fill="#fff"/>`;
+  const oval=(x,rx=4.9,ry=6.3)=>`<ellipse cx="${x}" cy="64" rx="${rx}" ry="${ry}" fill="url(#${id('eye')})"/><ellipse cx="${x}" cy="67.6" rx="${rx*.62}" ry="${ry*.3}" fill="#6b5bd6" opacity=".45"/><circle cx="${x+1.7}" cy="61.3" r="2" fill="#fff"/><circle cx="${x-1.7}" cy="66.6" r=".95" fill="#fff" opacity=".85"/>`;
   const arc=x=>`<path d="M${x-5} 66Q${x} 59 ${x+5} 66" fill="none" stroke="${D}" stroke-width="2.8" stroke-linecap="round"/>`;
-  const E={dot:()=>oval(47)+oval(73),lash:()=>oval(47)+oval(73)+`<path d="M42 60l-3-3M43.5 58.5l-1.5-4M78 60l3-3M76.5 58.5l1.5-4" stroke="${D}" stroke-width="1.6" stroke-linecap="round"/>`,
+  const E={dot:()=>oval(47)+oval(73),lash:()=>oval(47)+oval(73)+`<path d="M42.2 60.4q-2.6-1.2-4.2-3.6M43.6 58.6q-1.6-2.1-1.8-4.6M77.8 60.4q2.6-1.2 4.2-3.6M76.4 58.6q1.6-2.1 1.8-4.6" fill="none" stroke="${D}" stroke-width="1.7" stroke-linecap="round"/>`,
     happy:()=>arc(47)+arc(73),sparkle:()=>[47,73].map(x=>`<ellipse cx="${x}" cy="64" rx="5.6" ry="7" fill="${D}"/><circle cx="${x+2}" cy="61" r="2.3" fill="#fff"/><circle cx="${x-1.8}" cy="67" r="1.2" fill="#fff"/>`).join('')+`<path d="M41 59l-3-3M79 59l3-3" stroke="${D}" stroke-width="1.6" stroke-linecap="round"/>`,
     cool:()=>[47,73].map(x=>`<path d="M${x-5} 62h10a5 5 0 0 1 -10 0z" fill="${D}"/>`).join(''),wink:()=>oval(47)+arc(73),
     sleepy:()=>[47,73].map(x=>`<path d="M${x-5} 64q5 4 10 0" fill="none" stroke="${D}" stroke-width="2.6" stroke-linecap="round"/>`).join(''),star:()=>star(47,64,6.5,D)+star(73,64,6.5,D),heart:()=>heart(47,64,5.5,'#ff3d7f')+heart(73,64,5.5,'#ff3d7f')};
   const B={soft:`<path d="M41 55q6-4 12 0M67 55q6-4 12 0" fill="none" stroke="${D}" stroke-width="1.8" stroke-linecap="round"/>`,thick:`<path d="M41 55l12-2M67 53l12 2" stroke="${D}" stroke-width="3.8" stroke-linecap="round"/>`,
     round:`<path d="M43 55q4-3 8 0M69 55q4-3 8 0" fill="none" stroke="${D}" stroke-width="3" stroke-linecap="round"/>`,angry:`<path d="M41 52l12 4M79 52l-12 4" stroke="${D}" stroke-width="3.2" stroke-linecap="round"/>`,worried:`<path d="M41 56l12-4M79 56l-12-4" stroke="${D}" stroke-width="2.6" stroke-linecap="round"/>`};
-  const M={smile:`<path d="M53 77Q60 84 67 77" fill="none" stroke="${D}" stroke-width="2.8" stroke-linecap="round"/>`,grin:`<path d="M51 76Q60 89 69 76Z" fill="${D}"/><path d="M55 82Q60 86 65 82Q60 79 55 82Z" fill="#ff7a8a"/>`,
+  const M={smile:`<path d="M53.5 76.6Q60 83.6 66.5 76.6" fill="none" stroke="${D}" stroke-width="2.7" stroke-linecap="round"/>`,grin:`<path d="M51 76Q60 89 69 76Z" fill="${D}"/><path d="M55 82Q60 86 65 82Q60 79 55 82Z" fill="#ff7a8a"/>`,
     tongue:`<path d="M53 77Q60 83 67 77" fill="none" stroke="${D}" stroke-width="2.8" stroke-linecap="round"/><path d="M57 80q3 7 6 0z" fill="#ff7a8a"/>`,oh:`<ellipse cx="60" cy="79" rx="4" ry="5" fill="${D}"/>`,
     cat:`<path d="M52 77q4 5 8 0q4 5 8 0" fill="none" stroke="${D}" stroke-width="2.6" stroke-linecap="round"/>`,teeth:`<path d="M50 76Q60 90 70 76Z" fill="${D}"/><path d="M51.5 77.5h17l-1.5 3h-14z" fill="#fff"/>`,kiss:heart(60,79,4.5,'#ff4d6d')};
   face=(B[brows]||'')+((eq.glasses==='sun'||eq.glasses==='goggles')?'':E[eyes]?E[eyes]():E.dot())+(M[mouth]||M.smile);
@@ -1322,13 +1340,15 @@ function avatarSVG(eq=PR.eq,cls='av',gender=PR.gender){const n=++AVN,id=s=>s+n;c
   if(eq.glasses==='heartg')gl=`${heart(47,64,8,'#ff4d8d')}${heart(73,64,8,'#ff4d8d')}<path d="M55 62h10" stroke="#ff4d8d" stroke-width="2.5"/>`;
   if(eq.glasses==='starg')gl=`${star(47,64,11,'#ffd23f')}${star(73,64,11,'#ffd23f')}<path d="M56 63h8" stroke="#e0a100" stroke-width="2.5"/>`;
   if(eq.glasses==='goggles')gl=`<path d="M26 62h68" stroke="#2f9bff" stroke-width="4"/><rect x="37" y="56" width="20" height="15" rx="7" fill="#7fd3ff" stroke="#1c7ad6" stroke-width="2.5"/><rect x="63" y="56" width="20" height="15" rx="7" fill="#7fd3ff" stroke="#1c7ad6" stroke-width="2.5"/><path d="M41 60l4 0M67 60l4 0" stroke="#fff" stroke-width="2"/>`;
-  return `<svg class="${cls}" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="${id('rbw')}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8fb1"/><stop offset=".35" stop-color="#ffd968"/><stop offset=".65" stop-color="#7ee6c8"/><stop offset="1" stop-color="#9a8bff"/></linearGradient><linearGradient id="${id('gld')}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1a8"/><stop offset=".5" stop-color="#ffc83d"/><stop offset="1" stop-color="#e09a12"/></linearGradient><radialGradient id="${id('spot')}"><stop offset="0" stop-color="#fff6c8" stop-opacity=".95"/><stop offset=".7" stop-color="#ffd2f0" stop-opacity=".35"/><stop offset="1" stop-color="#ffd2f0" stop-opacity="0"/></radialGradient><clipPath id="${id('cl')}"><circle cx="60" cy="60" r="58"/></clipPath><clipPath id="${id('bc')}"><path d="${BODYP}"/></clipPath></defs>
-  <g clip-path="url(#${id('cl')})">${bg}</g><g transform="translate(6 11) scale(.9)">${accBack}${back}${feet}
-  <ellipse cx="25" cy="82" rx="7" ry="10" fill="${f}" stroke="${line}" stroke-width="3" transform="rotate(25 25 82)"/><ellipse cx="95" cy="82" rx="7" ry="10" fill="${f}" stroke="${line}" stroke-width="3" transform="rotate(-25 95 82)"/>
-  <path d="${BODYP}" fill="${f}"/><g ${clip}>${outfit}</g><path d="${BODYP}" fill="none" stroke="${line}" stroke-width="3.2"/>${outer}
-  <ellipse cx="45" cy="42" rx="9" ry="6" fill="#fff" opacity=".35" transform="rotate(-25 45 42)"/>
-  <ellipse cx="38" cy="77" rx="5.5" ry="3.5" fill="#ff8fb1" opacity=".35"/><ellipse cx="82" cy="77" rx="5.5" ry="3.5" fill="#ff8fb1" opacity=".35"/>${acc}
-  ${face}${deco}${gl}${hat}${front}</g></svg>`}
+  return `<svg class="${cls}" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="${id('rbw')}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8fb1"/><stop offset=".35" stop-color="#ffd968"/><stop offset=".65" stop-color="#7ee6c8"/><stop offset="1" stop-color="#9a8bff"/></linearGradient><linearGradient id="${id('gld')}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1a8"/><stop offset=".5" stop-color="#ffc83d"/><stop offset="1" stop-color="#e09a12"/></linearGradient><radialGradient id="${id('spot')}"><stop offset="0" stop-color="#fff6c8" stop-opacity=".95"/><stop offset=".7" stop-color="#ffd2f0" stop-opacity=".35"/><stop offset="1" stop-color="#ffd2f0" stop-opacity="0"/></radialGradient><radialGradient id="${id('bsh')}" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".82" stop-color="#000" stop-opacity=".07"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></radialGradient><linearGradient id="${id('eye')}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3262"/><stop offset="1" stop-color="#140f26"/></linearGradient><radialGradient id="${id('blu')}"><stop offset="0" stop-color="#ff7aa8" stop-opacity=".7"/><stop offset="1" stop-color="#ff7aa8" stop-opacity="0"/></radialGradient><clipPath id="${id('cl')}"><circle cx="60" cy="60" r="58"/></clipPath><clipPath id="${id('bc')}"><path d="${BODYP}"/></clipPath></defs>
+  <g clip-path="url(#${id('cl')})">${bg}</g><g transform="translate(6 11) scale(.9)">${accBack}${back}
+  <ellipse cx="60" cy="114.5" rx="31" ry="4.6" fill="#1d1430" opacity=".16"/>
+  ${feet}
+  ${[[25,82,25],[95,82,-25]].map(([x,y,r])=>`<g transform="rotate(${r} ${x} ${y})"><path d="M${x} ${y-12}c5.2 0 7.6 5 7.6 11.4c0 6.6-3.2 10.6-7.6 10.6s-7.6-4-7.6-10.6c0-6.4 2.4-11.4 7.6-11.4z" fill="${f}"/><path d="M${x} ${y-12}c5.2 0 7.6 5 7.6 11.4c0 6.6-3.2 10.6-7.6 10.6s-7.6-4-7.6-10.6c0-6.4 2.4-11.4 7.6-11.4z" fill="url(#${id('bsh')})" stroke="${line}" stroke-width="2.4"/><ellipse cx="${x-2.4}" cy="${y-5}" rx="2" ry="3.4" fill="#fff" opacity=".45"/></g>`).join('')}
+  <path d="${BODYP}" fill="${f}"/><path d="${BODYP}" fill="url(#${id('bsh')})"/><g ${clip}><ellipse cx="60" cy="96" rx="22" ry="12" fill="#fff" opacity=".13"/>${outfit}<path d="M60 24C86 24 95 46 94 70C93 96 79 109 60 109" fill="none" stroke="#000" stroke-opacity=".1" stroke-width="7"/></g><path d="${BODYP}" fill="none" stroke="${line}" stroke-width="2.7" stroke-linejoin="round"/>${outer}
+  <ellipse cx="44" cy="41" rx="10.5" ry="6.6" fill="#fff" opacity=".42" transform="rotate(-32 44 41)"/><circle cx="53.5" cy="31.5" r="2.4" fill="#fff" opacity=".75"/>
+  <ellipse cx="37.5" cy="76.5" rx="7.2" ry="4.6" fill="url(#${id('blu')})"/><ellipse cx="82.5" cy="76.5" rx="7.2" ry="4.6" fill="url(#${id('blu')})"/>${acc}
+  ${face}${deco}${gl}${hat||hatBack?'':`<g class="sprout"><path d="M60 25.5C60 19 61 15.5 63.5 12" fill="none" stroke="#3f9a4c" stroke-width="2.6" stroke-linecap="round"/><path d="M62.6 13.4C57 7.6 49.6 8.8 47 11.4C51.4 16.4 58.4 16.6 62.6 13.4Z" fill="#62c46f" stroke="#3f9a4c" stroke-width="1.6" stroke-linejoin="round"/><path d="M63.4 12.6C67.4 5.8 75.6 5.2 79 7.6C76.4 13.6 68.6 15.6 63.4 12.6Z" fill="#7ad584" stroke="#3f9a4c" stroke-width="1.6" stroke-linejoin="round"/><path d="M66 11.2q5-2.8 9.6-2.6" stroke="#fff" stroke-width="1.2" opacity=".55" fill="none" stroke-linecap="round"/></g>`}${hat}${front}</g></svg>`}
 const LV_FRAMES=[[200,'diamond','다이아몬드','Diamond'],[150,'emerald','에메랄드','Emerald'],[100,'platinum','플래티넘','Platinum'],[50,'gold','골드','Gold'],[30,'silver','실버','Silver'],[20,'bronze','브론즈','Bronze'],[10,'iron','아이언','Iron']];
 const lvFrame=(l=lvInfo().l)=>LV_FRAMES.find(f=>l>=f[0])||null;
 function avatarF(eq=PR.eq,cls='av',l){const f=lvFrame(l),a=avatarSVG(eq,cls);return f?`<span class="avf f-${f[1]}" title="${f[isEN()?3:2]}">${a}</span>`:a}
@@ -2268,6 +2288,11 @@ const WALLS=[['w_cream',1,0,'크림','Cream','#f4ecdd'],['w_mint',1,80,'민트',
  ['w_star',8,2000,'밤하늘 별','Starry night','#1b2559'],['w_damask',9,2500,'다마스크 골드','Gold damask','#efe4c8'],['w_marble',10,3000,'대리석','Marble','#f1f2f4'],['w_royal',14,6000,'로열 레드 & 금박','Royal red & gold leaf','#7a1622']];
 const FLOORS=[['f_oak',1,0,'오크 원목','Oak planks','#c8955c'],['f_carpet',1,100,'회색 카펫','Grey carpet','#a7a9b0'],['f_walnut',2,150,'월넛 원목','Walnut planks','#6e4327'],['f_white',2,150,'화이트 원목','White oak','#e6dccd'],['f_pink',2,150,'핑크 카펫','Pink carpet','#f2c3cf'],
  ['f_tile',3,300,'체크 타일','Checker tiles','#f4f1ea'],['f_herring',5,800,'헤링본','Herringbone','#b9824f'],['f_marble',8,2000,'화이트 대리석','White marble','#eef0f3'],['f_black',11,3500,'블랙 대리석','Black marble','#26262b'],['f_gold',15,7000,'골드 대리석','Gold marble','#e9d39a']];
+/* 1년 경제: 싼 물건은 더 싸게(처음엔 빨리 바뀌게), 비싼 물건은 더 비싸게. 레벨 조건도 1년에 맞춰 늘려요 */
+const niceP=p=>p<100?Math.max(5,Math.round(p/5)*5):p<1000?Math.round(p/10)*10:p<10000?Math.round(p/50)*50:Math.round(p/500)*500;
+const reP=p=>p?niceP(p*Math.pow(p/1000,.15)*.8):0,reL=l=>Math.max(1,Math.round(Math.pow(l,1.67)));
+CAT.forEach(o=>{if(o.id!=='me'){o.lv=reL(o.lv);o.price=reP(o.price)}});
+[WALLS,FLOORS].forEach(A=>A.forEach(x=>{x[1]=reL(x[1]);x[2]=reP(x[2])}));
 const WBY=Object.fromEntries(WALLS.map(w=>[w[0],w])),FBY=Object.fromEntries(FLOORS.map(f=>[f[0],f]));
 const WH=165,RW=400,RH=250;
 function wallSVG(id){const w=WBY[id]||WALLS[0],c=w[5];let s=R(0,0,RW,WH,0,c);
@@ -2309,8 +2334,8 @@ function roomInner(ri,sel=-1){const rm=HZ.rooms[ri];let s=wallSVG(rm.wall)+floor
   return s+R(0,0,RW,RH,0,'url(#hLight)',' pointer-events="none"')}
 const roomSVG=(ri,sel)=>{defs();return `<svg class="hroom" id="hrsvg" viewBox="0 0 ${RW} ${RH}" xmlns="http://www.w3.org/2000/svg">${roomInner(ri,sel)}</svg>`};
 /* ---------- 집 단계 ---------- */
-const TIERS=[{ko:'아늑한 원룸',en:'Cozy studio',lv:1,price:0,rows:1,cols:1},{ko:'투룸 아파트',en:'Two-room flat',lv:3,price:1000,rows:1,cols:2},{ko:'2층 주택',en:'Two-storey house',lv:6,price:4000,rows:2,cols:2},
- {ko:'정원 있는 저택',en:'Garden house',lv:10,price:10000,rows:2,cols:3},{ko:'대저택',en:'Grand mansion',lv:15,price:25000,rows:3,cols:3},{ko:'콩 궁전',en:'Bean palace',lv:20,price:50000,rows:4,cols:3}];
+const TIERS=[{ko:'아늑한 원룸',en:'Cozy studio',lv:1,price:0,rows:1,cols:1},{ko:'투룸 아파트',en:'Two-room flat',lv:5,price:500,rows:1,cols:2},{ko:'2층 주택',en:'Two-storey house',lv:15,price:2500,rows:2,cols:2},
+ {ko:'정원 있는 저택',en:'Garden house',lv:35,price:7000,rows:2,cols:3},{ko:'대저택',en:'Grand mansion',lv:70,price:16000,rows:3,cols:3},{ko:'콩 궁전',en:'Bean palace',lv:120,price:35000,rows:4,cols:3}];
 const RNAME=[['거실','Living room'],['침실','Bedroom'],['주방','Kitchen'],['아이방','Kids room'],['서재','Study'],['놀이방','Playroom'],['게임룸','Game room'],['음악실','Music room'],['홈시어터','Home theater'],['갤러리','Gallery'],['온실','Greenhouse'],['왕좌의 방','Throne room']];
 const rname=i=>RNAME[i]?(isEN()?RNAME[i][1]:RNAME[i][0]):'#'+(i+1);
 function syncRooms(){const T=TIERS[HZ.tier],n=T.rows*T.cols;while(HZ.rooms.length<n)HZ.rooms.push({wall:'w_cream',floor:'f_oak',items:[]})}
@@ -2393,10 +2418,10 @@ return {houseView,roomView,banner,IT,CAT,TIERS,WALLS,FLOORS,art,roomSVG,houseSVG
 const houseView=()=>HOUSE.houseView(),roomView=i=>HOUSE.roomView(i);
 
 /* ================= 출석 체크 (매일 콩머니 + 연속 출석 보너스) ================= */
-const ATT_M=[[3,200],[5,300],[7,500],[10,800],[15,1200],[20,1800],[25,2500],[30,4000]];
-const ATT_DAILY=100;
+const ATT_M=[[3,30],[5,50],[7,80],[10,120],[15,150],[20,200],[25,250],[30,400]];
+const ATT_DAILY=20;
 const dayKey=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-const attBonusFor=n=>{const m=ATT_M.find(x=>x[0]===n);if(m)return m[1];return n>30&&n%10===0?4000:0};
+const attBonusFor=n=>{const m=ATT_M.find(x=>x[0]===n);if(m)return m[1];return n>30&&n%10===0?300:0};
 const attNext=n=>{const m=ATT_M.find(x=>x[0]>n);return m?m[0]:Math.ceil((n+1)/10)*10};
 function checkIn(){if(window.__noCheckin)return;PR.att=PR.att||{last:'',streak:0,best:0};const A=PR.att,today=dayKey();if(A.last===today)return;
   if($('#ov')&&$('#ov').classList.contains('on')){setTimeout(checkIn,4000);return}
@@ -2488,11 +2513,98 @@ function ladderTool(w){
     $('#ldRs').onclick=()=>{LDS.names=[];closeDlg();render()}}
   gen();render()}
 
+/* ================= 성냥개비 퍼즐 ================= */
+const MS_DIG={0:'abcdef',1:'bc',2:'abdeg',3:'abcdg',4:'bcfg',5:'acdfg',6:'acdefg',7:'abc',8:'abcdefg',9:'abcdfg'};
+const MS_REV=Object.fromEntries(Object.entries(MS_DIG).map(([d,s])=>[s,+d]));
+const MS_SLOTS={d:['a','b','c','d','e','f','g'],o:['h','v'],e:['u','l']};
+let MS=null;
+const msKey=(ci,s)=>ci+':'+s;
+/* 칸 배열 + 놓인 자리(Set) → 식 문자열(틀린 기호면 null) */
+function msRead(cells,on){let out='';for(let ci=0;ci<cells.length;ci++){const k=cells[ci].k,have=MS_SLOTS[k].filter(s=>on.has(msKey(ci,s))).join('');
+    if(k==='d'){const v=MS_REV[have];if(v===undefined)return null;out+=v}else if(k==='o'){if(have==='hv')out+='+';else if(have==='h')out+='-';else return null}else{if(have!=='ul')return null;out+='='}}
+  return out}
+function msTrue(str){if(!str)return false;const m=str.match(/^(\d+)([+-])(\d+)=(\d+)$/)||str.match(/^(\d+)=(\d+)([+-])(\d+)$/);if(!m)return false;
+  const nums=str.split(/[+=-]/);if(nums.some(n=>n.length>1&&n[0]==='0'))return false;
+  if(/^(\d+)([+-])(\d+)=(\d+)$/.test(str)){const [,a,o,b,c]=m;return (o==='+'?+a+ +b:+a-+b)===+c}
+  const [,c,a,o,b]=m;return (o==='+'?+a+ +b:+a-+b)===+c}
+function msAll(cells){const r=[];cells.forEach((c,ci)=>MS_SLOTS[c.k].forEach(s=>r.push(msKey(ci,s))));return r}
+/* 한 번에 성냥 하나를 옮겨 갈 수 있는 모든 상태 */
+function msNext(cells,on){const all=msAll(cells),filled=[...on],empty=all.filter(k=>!on.has(k)),out=[];
+  for(const p of filled)for(const q of empty){const n=new Set(on);n.delete(p);n.add(q);out.push([n,p,q])}return out}
+function msHasSolution(cells,on,depth){if(msTrue(msRead(cells,on)))return true;if(!depth)return false;for(const [n] of msNext(cells,on))if(msTrue(msRead(cells,n)))return true;return false}
+function msMake(L){const R=a=>a[Math.random()*a.length|0],ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+  const k=L<=14?1:L<=30?(L%3===0?2:1):(L%2?2:1);
+  const big=L>=6,bigOp=L>=16,flip=L>=10&&Math.random()<.3;
+  for(let tries=0;tries<600;tries++){
+    const op=R(['+','-']);let a,b,c;
+    if(op==='+'){a=ri(0,bigOp?40:9);b=ri(0,bigOp?40:9);c=a+b;if(!big&&c>9)continue;if(c>99)continue}
+    else{a=ri(0,bigOp?60:(big?18:9));b=ri(0,Math.min(a,bigOp?40:9));c=a-b}
+    const str=flip?`${c}=${a}${op}${b}`:`${a}${op}${b}=${c}`;
+    const cells=[...str].map(ch=>/\d/.test(ch)?{k:'d'}:ch==='='?{k:'e'}:{k:'o'});
+    const on=new Set();[...str].forEach((ch,ci)=>{const ss=/\d/.test(ch)?MS_DIG[ch]:ch==='+'?'hv':ch==='-'?'h':'ul';for(const s of ss)on.add(msKey(ci,s))});
+    /* 맞는 식에서 성냥을 거꾸로 k번 옮겨 틀린 식을 만들어요 */
+    let cur=on,path=[],ok=true;
+    for(let m=0;m<k;m++){const cand=msNext(cells,cur).filter(([n])=>msRead(cells,n)!==null);if(!cand.length){ok=false;break}const [n,p,q]=R(cand);path.push([q,p]);cur=n}
+    if(!ok)continue;const s0=msRead(cells,cur);if(!s0||msTrue(s0))continue;
+    if([...cur].filter(x=>!on.has(x)).length!==k)continue;
+    if(k===2&&msHasSolution(cells,cur,1))continue;
+    return {cells,start:cur,goal:on,k,path:path.reverse(),str:s0}}
+  return msMake(Math.max(1,L-1))}
+/* ---------- 모양: 칸마다 위치 ---------- */
+const MS_W={d:66,o:60,e:56};
+function msGeo(cells){let x=16;const g=[];cells.forEach(c=>{g.push({x,w:MS_W[c.k]});x+=MS_W[c.k]});return {cells:g,W:x+16,H:132}}
+function msSeg(G,ci,s){const c=G.cells[ci],L=c.x+(c.w-44)/2,R=L+44,T=20,M=T+44,B=T+88,cx=c.x+c.w/2;
+  return {a:[L,T,R,T],b:[R,T,R,M],c:[R,M,R,B],d:[L,B,R,B],e:[L,M,L,B],f:[L,T,L,M],g:[L,M,R,M],h:[cx-21,M,cx+21,M],v:[cx,M-21,cx,M+21],u:[cx-19,M-11,cx+19,M-11],l:[cx-19,M+11,cx+19,M+11]}[s]}
+function msStick([x1,y1,x2,y2],cls='',extra=''){const hz=y1===y2,len=hz?x2-x1:y2-y1,pad=4,L=len-pad*2;
+  const tr=hz?`translate(${x1+pad} ${y1})`:`translate(${x1} ${y2-pad}) rotate(-90)`;
+  return `<g class="msst ${cls}" transform="${tr}"${extra}><rect x="0" y="-3.6" width="${L}" height="7.2" rx="2.4" fill="url(#msWood)"/><rect x="0" y="-3.6" width="${L}" height="2.2" rx="1.1" fill="#fff" opacity=".35"/><ellipse cx="${L-3}" cy="0" rx="6.6" ry="5.4" fill="url(#msHead)"/><ellipse cx="${L-4.6}" cy="-1.8" rx="2.2" ry="1.4" fill="#fff" opacity=".55"/><rect x="-4" y="-9" width="${L+12}" height="18" fill="transparent"/></g>`}
+function msSlotEl(seg,key,hot){const [x1,y1,x2,y2]=seg,hz=y1===y2;return `<rect class="msslot${hot?' hot':''}" data-q="${key}" x="${hz?x1+4:x1-6}" y="${hz?y1-6:y1+4}" width="${hz?x2-x1-8:12}" height="${hz?12:y2-y1-8}" rx="6"/>`}
+MODES.stick={lobby(g,wrap,redo){if(!isSolo())lvPills(g,wrap,redo,true)},
+  init(){const L=SES.solo?SES.lv:(S.lv.stick||3)*3-2;const P=msMake(L);MS={L,P,on:new Set(P.start),sel:null,drag:null,done:false,hint:null}},
+  show(){msShow()}};
+function msMoves(){return [...MS.on].filter(x=>!MS.P.start.has(x)).length}
+function msPaint(){const sv=$('#mssv');if(!sv)return;const G=msGeo(MS.P.cells);sv.setAttribute('viewBox',`0 0 ${G.W} ${G.H}`);
+  let s=`<defs><linearGradient id="msWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2a8"/><stop offset=".55" stop-color="#e2ac63"/><stop offset="1" stop-color="#b9783a"/></linearGradient><radialGradient id="msHead" cx=".38" cy=".35" r=".75"><stop offset="0" stop-color="#ff8a6a"/><stop offset=".55" stop-color="#e3262b"/><stop offset="1" stop-color="#8e0f17"/></radialGradient><filter id="msSh" x="-20%" y="-50%" width="140%" height="220%"><feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-color="#000" flood-opacity=".45"/></filter></defs>`;
+  const holding=MS.sel||(MS.drag&&MS.drag.p);
+  /* 빈 자리 (성냥을 들었을 때만 보여요) */
+  for(const k of msAll(MS.P.cells)){if(MS.on.has(k)&&k!==holding)continue;const [ci,sl]=k.split(':');const seg=msSeg(G,+ci,sl);
+    if(!MS.on.has(k)&&(holding||MS.hint&&MS.hint.q===k))s+=msSlotEl(seg,k,(MS.drag&&MS.drag.over===k)||(MS.hint&&MS.hint.q===k));
+    else if(!MS.on.has(k))s+=`<rect x="${seg[1]===seg[3]?seg[0]+6:seg[0]-1.5}" y="${seg[1]===seg[3]?seg[1]-1.5:seg[1]+6}" width="${seg[1]===seg[3]?seg[2]-seg[0]-12:3}" height="${seg[1]===seg[3]?3:seg[3]-seg[1]-12}" rx="1.5" fill="#fff" opacity=".06"/>`}
+  for(const k of MS.on){if(MS.drag&&MS.drag.p===k&&MS.drag.moved)continue;const [ci,sl]=k.split(':');const moved=!MS.P.start.has(k);
+    s+=`<g filter="url(#msSh)">${msStick(msSeg(G,+ci,sl),(MS.sel===k?'sel ':'')+(moved?'moved ':'')+(MS.hint&&MS.hint.p===k?'hint ':'')+(MS.done?'win':''),` data-p="${k}"`)}</g>`}
+  if(MS.drag&&MS.drag.moved){const d=MS.drag,hz=d.hz,len=hz?44:44;const seg=hz?[d.x-len/2,d.y,d.x+len/2,d.y]:[d.x,d.y-len/2,d.x,d.y+len/2];s+=`<g filter="url(#msSh)" opacity=".95">${msStick(seg,'sel')}</g>`}
+  sv.innerHTML=s;const mv=$('#msMv');if(mv){const n=msMoves();mv.textContent=t('msMoved',n,MS.P.k);mv.classList.toggle('full',n>=MS.P.k)}}
+function msShow(){const sc=gameBar(SES.solo?`<span class="lvchip">Lv.${MS.L}</span>`:'');const w=el('div','msw');
+  w.innerHTML=`<div class="sdinfo"><span>🔥 ${esc(t('msGoal',MS.P.k))}</span><span class="msmv" id="msMv"></span></div><div class="msbox"><svg id="mssv" class="mssv"></svg></div>`;
+  const tools=el('div','row center');const mk=(lab,fn)=>{const b=el('button','btn sm',esc(lab));b.onclick=fn;tools.appendChild(b);return b};
+  mk('↺ '+t('msReset'),()=>{if(MS.done)return;pop();MS.on=new Set(MS.P.start);MS.sel=null;MS.hint=null;msPaint()});
+  mk('💡 '+t('msHint'),()=>{if(MS.done)return;pop();MS.on=new Set(MS.P.start);MS.sel=null;const [p,q]=MS.P.path[0];MS.hint={p,q};msPaint();toast(t('msHintTx'))});
+  if(!SES.solo)mk('🎲 '+t('sdNew'),()=>{pop();MODES.stick.init();msShow()});
+  w.appendChild(tools);w.appendChild(el('p','muted center',esc(t('msHelp'))));sc.appendChild(w);show('play');msPaint();
+  const sv=$('#mssv');const pt=e=>{const m=sv.getScreenCTM().inverse();return [e.clientX*m.a+e.clientY*m.c+m.e,e.clientX*m.b+e.clientY*m.d+m.f]};
+  const G=()=>msGeo(MS.P.cells);
+  const canLift=k=>!MS.P.start.has(k)||msMoves()<MS.P.k;
+  const nearest=(x,y,except)=>{let best=null,bd=34;for(const k of msAll(MS.P.cells)){if(MS.on.has(k)&&k!==except)continue;const [ci,sl]=k.split(':');const [x1,y1,x2,y2]=msSeg(G(),+ci,sl);const d=Math.hypot((x1+x2)/2-x,(y1+y2)/2-y);if(d<bd){bd=d;best=k}}return best};
+  const place=(p,q)=>{if(!q||q===p){msPaint();return}MS.on.delete(p);MS.on.add(q);MS.sel=null;if(MS.hint&&MS.hint.p===p){const nx=MS.P.path[MS.P.path.findIndex(x=>x[0]===p)+1];MS.hint=nx&&MS.on.has(nx[0])?{p:nx[0],q:nx[1]}:null}else MS.hint=null;beep(760,.05,'triangle',.08);msPaint();check()};
+  const check=()=>{const str=msRead(MS.P.cells,MS.on);if(msMoves()<=MS.P.k&&msTrue(str)){MS.done=true;msPaint();if(SES.solo)return soloEnd('win');fanfare();confetti(140);toast(t('msWin'))}};
+  sv.addEventListener('pointerdown',e=>{if(MS.done||MS.drag)return;const st=e.target.closest('[data-p]'),sl=e.target.closest('[data-q]');
+    if(sl&&MS.sel){e.preventDefault();place(MS.sel,sl.dataset.q);return}
+    if(!st){if(MS.sel){MS.sel=null;msPaint()}return}
+    e.preventDefault();const k=st.dataset.p;if(!canLift(k)){buzz();toast(t('msLimit',MS.P.k));return}
+    const [x,y]=pt(e);const [ci,s]=k.split(':');const seg=msSeg(G(),+ci,s);MS.drag={p:k,id:e.pointerId,sx:x,sy:y,moved:false,hz:seg[1]===seg[3],x,y,over:null};try{sv.setPointerCapture(e.pointerId)}catch(_){}});
+  sv.addEventListener('pointermove',e=>{const d=MS.drag;if(!d||e.pointerId!==d.id)return;e.preventDefault();const [x,y]=pt(e);if(!d.moved&&Math.hypot(x-d.sx,y-d.sy)<6)return;
+    if(!d.moved){d.moved=true;MS.sel=null}d.x=x;d.y=y;d.over=nearest(x,y,d.p);if(d.over){const [ci,s]=d.over.split(':');const sg=msSeg(G(),+ci,s);d.hz=sg[1]===sg[3]}msPaint()});
+  const up=e=>{const d=MS.drag;if(!d||(e&&e.pointerId!==d.id))return;MS.drag=null;
+    if(!d.moved){MS.sel=MS.sel===d.p?null:d.p;pop();msPaint();return}
+    place(d.p,d.over)};
+  sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up)}
+
 /* 새 기능 문구 */
 Object.assign(T.ko,{
- attTitle:'출석 체크!',attStreak:n=>`${n}일 연속 출석 중 🔥`,attDaily:'오늘의 출석 콩머니',attBonus:n=>`${n}일 연속 출석 보너스!`,attDay:'일',attNext:(d,k)=>`${k}일 더 출석하면 ${d}일 연속 보너스!`,attKeep:'계속 출석하면 10일마다 보너스 🪙4,000!',attOk:'받았어요!',attBroke:'연속 출석이 끊겨서 1일부터 다시 시작해요',
+ dayFull:(n,m)=>`오늘 ${n}/${m}판 · 보상 100%`,dayRest:m=>`오늘 ${m}판이 넘어서 보상이 1/4이에요. 내일 다시 100%!`,msGoal:n=>`성냥개비 ${n}개를 옮겨서 식을 맞게 만들어요`,msMoved:(a,b)=>`옮긴 성냥 ${a}/${b}`,msReset:'처음으로',msHint:'힌트',msHintTx:'반짝이는 성냥을 빛나는 자리로 옮겨 보세요',msLimit:n=>`성냥개비는 ${n}개만 옮길 수 있어요. 옮긴 성냥을 다시 움직이거나 '처음으로'를 눌러요`,msWin:'정답! 식이 맞았어요 🎉',msHelp:'성냥개비를 끌어서 빈 자리에 놓거나, 눌러서 고른 뒤 빈 자리를 눌러요.',
+ attTitle:'출석 체크!',attStreak:n=>`${n}일 연속 출석 중 🔥`,attDaily:'오늘의 출석 콩머니',attBonus:n=>`${n}일 연속 출석 보너스!`,attDay:'일',attNext:(d,k)=>`${k}일 더 출석하면 ${d}일 연속 보너스!`,attKeep:'계속 출석하면 10일마다 보너스 🪙300!',attOk:'받았어요!',attBroke:'연속 출석이 끊겨서 1일부터 다시 시작해요',
  ldTap:'위의 콩을 누르면 사다리를 타고 내려가요!',ldAll:'모두 출발 🚀',ldNew:'새 사다리',ldNames:'이름 바꾸기',ldHide:'사다리 가리기',ldShow:'사다리 보이기',ld_order:'순서 정하기',ld_win:'당첨 1명',ld_pen:'벌칙 1명',ldPrize:'당첨',ldBlank:'꽝',ldPen:'벌칙',ldPass:'통과',ldResult:'순서 결과',ldWinner:n=>`당첨은 ${n}!`,ldLoser:n=>`벌칙은 ${n}!`,ldSave:'저장',ldReset:'처음 이름으로',
- myHouse:'내 집',hTap:'방을 누르면 꾸밀 수 있어요',hNext:'다음 집',hRooms:n=>`방 ${n}개`,hUpgrade:'집 넓히기',hUpgraded:n=>`🎉 ${n}(으)로 이사했어요!`,hNeedLv:n=>`Lv.${n}이 되면 살 수 있어요`,hNeedCoin:n=>`콩머니가 🪙${n} 더 필요해요`,hMax:'최고의 집, 콩 궁전에 살고 있어요!',hEarn:'개인 모드 게임을 하면 콩머니를 벌어요. 이기면 더 많이, 높은 단계일수록 더 많이 받아요. 매일 접속하면 출석 콩머니, 연속으로 출석하면 보너스도 받아요!',hDaily:n=>`출석 보너스 🪙${n}!`,
+ myHouse:'내 집',hTap:'방을 누르면 꾸밀 수 있어요',hNext:'다음 집',hRooms:n=>`방 ${n}개`,hUpgrade:'집 넓히기',hUpgraded:n=>`🎉 ${n}(으)로 이사했어요!`,hNeedLv:n=>`Lv.${n}이 되면 살 수 있어요`,hNeedCoin:n=>`콩머니가 🪙${n} 더 필요해요`,hMax:'최고의 집, 콩 궁전에 살고 있어요!',hEarn:'개인 모드 게임을 하면 콩머니를 벌어요. 이기면 더 많이, 높은 단계일수록 더 많이 받아요. 하루 8판까지는 보상이 100%예요. 매일 접속하면 출석 콩머니, 연속으로 출석하면 보너스도 받아요!',hDaily:n=>`출석 보너스 🪙${n}!`,
  hHint:'물건을 눌러 고르고, 끌어서 옮겨요',hFlip:'뒤집기',hFront:'맨 앞으로',hStore:'보관함에 넣기',hSell:n=>`팔기 +🪙${n}`,hFull:'방이 꽉 찼어요. 보관함에 넣어 뒀어요',hUsing:'사용 중',hOwned:'가지고 있음',hInvEmpty:'보관함이 비어 있어요',hBought:n=>`${n} 샀어요!`,
  hc_furn:'가구',hc_appl:'가전',hc_light:'조명',hc_wall:'액자·벽',hc_deco:'장식',hc_wallp:'벽지',hc_floor:'바닥',hc_inv:'보관함',coinGain:n=>`+${n} 🪙`,lvBonus:n=>`레벨 업 보너스 +🪙${n}`,
  frameNow:n=>`${n} 프레임`,frameNext:(n,l)=>`Lv.${l}에 ${n} 프레임`,frames:'캐릭터 프레임',goHouse:'🏠 내 집 꾸미기',
@@ -2515,9 +2627,10 @@ Object.assign(T.ko,{
  spTime:'외우는 시간',spSec:n=>`${n}초`,spMin:'1분',spCredit:'그림: Wikimedia Commons (퍼블릭 도메인 명화)',spLoading:'명화를 불러오는 중…',spFail:'그림을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.',spRetry:'다른 그림으로 다시',
  spMemo:'그림을 잘 기억하세요!',spFind:'달라진 곳을 모두 찾아 누르세요',spTap:'바뀐 곳을 누르세요',spReady:'다 외웠어요',spHint:n=>`힌트 (${n})`,spGive:'정답 보기',spOrig:'원래 그림 보기',spChanged:'바뀐 그림 보기',spNext:'다음 그림'});
 Object.assign(T.en,{
- attTitle:'Daily check-in!',attStreak:n=>`${n}-day streak 🔥`,attDaily:"Today's Kong coins",attBonus:n=>`${n}-day streak bonus!`,attDay:'d',attNext:(d,k)=>`Check in ${k} more day${k>1?'s':''} for the ${d}-day bonus!`,attKeep:'Keep it up: 🪙4,000 bonus every 10 days!',attOk:'Got it!',attBroke:'Your streak was broken, so it starts again from day 1',
+ dayFull:(n,m)=>`Today ${n}/${m} games · full rewards`,dayRest:m=>`Over ${m} games today, so rewards are 1/4. Full rewards again tomorrow!`,msGoal:n=>`Move ${n} matchstick${n>1?'s':''} to make the equation true`,msMoved:(a,b)=>`Moved ${a}/${b}`,msReset:'Start over',msHint:'Hint',msHintTx:'Move the glowing matchstick to the glowing spot',msLimit:n=>`You can only move ${n} matchstick${n>1?'s':''}. Move one you already moved, or tap Start over`,msWin:'Correct! The equation works 🎉',msHelp:'Drag a matchstick to an empty spot, or tap one and then tap a spot.',
+ attTitle:'Daily check-in!',attStreak:n=>`${n}-day streak 🔥`,attDaily:"Today's Kong coins",attBonus:n=>`${n}-day streak bonus!`,attDay:'d',attNext:(d,k)=>`Check in ${k} more day${k>1?'s':''} for the ${d}-day bonus!`,attKeep:'Keep it up: 🪙300 bonus every 10 days!',attOk:'Got it!',attBroke:'Your streak was broken, so it starts again from day 1',
  ldTap:'Tap a bean at the top to send it down!',ldAll:'Everyone go! 🚀',ldNew:'New ladder',ldNames:'Edit names',ldHide:'Hide the ladder',ldShow:'Show the ladder',ld_order:'Pick the order',ld_win:'1 winner',ld_pen:'1 forfeit',ldPrize:'Prize',ldBlank:'Miss',ldPen:'Forfeit',ldPass:'Safe',ldResult:'The order',ldWinner:n=>`The prize goes to ${n}!`,ldLoser:n=>`${n} gets the forfeit!`,ldSave:'Save',ldReset:'Default names',
- myHouse:'My house',hTap:'Tap a room to decorate it',hNext:'Next home',hRooms:n=>`${n} rooms`,hUpgrade:'Move up',hUpgraded:n=>`🎉 You moved into the ${n}!`,hNeedLv:n=>`Unlocks at level ${n}`,hNeedCoin:n=>`You need 🪙${n} more Kong coins`,hMax:'You live in the finest home: the Bean palace!',hEarn:'Earn Kong coins by playing solo games. Wins and higher levels pay more. Check in every day for daily coins, plus bonuses for streaks!',hDaily:n=>`Daily bonus 🪙${n}!`,
+ myHouse:'My house',hTap:'Tap a room to decorate it',hNext:'Next home',hRooms:n=>`${n} rooms`,hUpgrade:'Move up',hUpgraded:n=>`🎉 You moved into the ${n}!`,hNeedLv:n=>`Unlocks at level ${n}`,hNeedCoin:n=>`You need 🪙${n} more Kong coins`,hMax:'You live in the finest home: the Bean palace!',hEarn:'Earn Kong coins by playing solo games. Wins and higher levels pay more. Your first 8 games each day pay full rewards. Check in every day for daily coins, plus bonuses for streaks!',hDaily:n=>`Daily bonus 🪙${n}!`,
  hHint:'Tap an item to select it, drag to move it',hFlip:'Flip',hFront:'Bring to front',hStore:'Put in storage',hSell:n=>`Sell +🪙${n}`,hFull:'This room is full, so it went to storage',hUsing:'In use',hOwned:'Owned',hInvEmpty:'Your storage is empty',hBought:n=>`Bought: ${n}!`,
  hc_furn:'Furniture',hc_appl:'Appliances',hc_light:'Lights',hc_wall:'Wall art',hc_deco:'Decor',hc_wallp:'Wallpaper',hc_floor:'Floors',hc_inv:'Storage',coinGain:n=>`+${n} 🪙`,lvBonus:n=>`Level-up bonus +🪙${n}`,
  frameNow:n=>`${n} frame`,frameNext:(n,l)=>`${n} frame at level ${l}`,frames:'Character frames',goHouse:'🏠 Decorate my house',
