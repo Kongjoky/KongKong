@@ -1,0 +1,96 @@
+{
+  "rules": {
+    "profiles": {
+      "$uid": {
+        ".read": "auth != null",
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['n']) && newData.child('n').isString() && newData.child('n').val().length <= 12"
+      }
+    },
+    "codes": {
+      "$code": {
+        ".read": "auth != null",
+        ".write": "auth != null && ((!data.exists() && newData.val() === auth.uid) || (data.val() === auth.uid && !newData.exists()))",
+        ".validate": "$code.length === 6"
+      }
+    },
+    "status": {
+      "$uid": {
+        ".read": "auth != null",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "requests": {
+      "$to": {
+        ".read": "auth != null && auth.uid === $to",
+        ".write": "auth != null && auth.uid === $to && !newData.exists()",
+        "$from": {
+          ".read": "auth != null && auth.uid === $from",
+          ".write": "auth != null && ((auth.uid === $from && $to !== $from && newData.exists() && !root.child('blocks/' + $to + '/' + $from).exists()) || ((auth.uid === $to || auth.uid === $from) && !newData.exists()))"
+        }
+      }
+    },
+    "friends": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        "$fid": {
+          ".read": "auth != null && auth.uid === $fid",
+          ".write": "auth != null && auth.uid === $fid && (!newData.exists() || root.child('requests/' + $fid + '/' + $uid).exists())"
+        }
+      }
+    },
+    "blocks": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "inbox": {
+      "$owner": {
+        ".read": "auth != null && auth.uid === $owner",
+        ".write": "auth != null && auth.uid === $owner",
+        "$peer": {
+          "$mid": {
+            ".write": "auth != null && auth.uid === $peer && newData.exists() && !data.exists() && root.child('friends/' + $owner + '/' + $peer).exists() && !root.child('blocks/' + $owner + '/' + $peer).exists()",
+            ".validate": "newData.hasChildren(['f', 't', 'at']) && newData.child('f').val() === auth.uid && newData.child('t').isString() && newData.child('t').val().length >= 1 && newData.child('t').val().length <= 200"
+          }
+        }
+      }
+    },
+    "visits": {
+      "$host": {
+        ".read": "auth != null && auth.uid === $host",
+        ".write": "auth != null && auth.uid === $host",
+        "$vid": {
+          ".write": "auth != null && newData.exists() && !data.exists() && root.child('friends/' + $host + '/' + auth.uid).exists() && !root.child('blocks/' + $host + '/' + auth.uid).exists()",
+          ".validate": "newData.child('f').val() === auth.uid"
+        }
+      }
+    },
+    "invites": {
+      "$to": {
+        ".read": "auth != null && auth.uid === $to",
+        ".write": "auth != null && auth.uid === $to && !newData.exists()",
+        "$from": {
+          ".write": "auth != null && ((auth.uid === $from && newData.exists() && root.child('friends/' + $to + '/' + $from).exists() && !root.child('blocks/' + $to + '/' + $from).exists()) || ((auth.uid === $to || auth.uid === $from) && !newData.exists()))"
+        }
+      }
+    },
+    "rooms": {
+      "$rid": {
+        ".read": "auth != null",
+        ".write": "auth != null && (!data.exists() ? newData.child('h').val() === auth.uid : (data.child('h').val() === auth.uid || data.child('gu').val() === auth.uid || (!data.child('gu').exists() && newData.child('gu').val() === auth.uid)))"
+      }
+    },
+    "stats": {
+      ".read": "auth != null",
+      "$gid": {
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 100000"
+        }
+      }
+    }
+  }
+}
