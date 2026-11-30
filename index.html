@@ -410,6 +410,16 @@ html,body,button,.tmb,.tt,canvas,svg{touch-action:manipulation}
 .msslot{fill:rgba(255,255,255,.08);stroke:rgba(255,255,255,.55);stroke-width:1.4;stroke-dasharray:4 3;cursor:pointer}.msslot.hot{fill:rgba(255,212,59,.35);stroke:#ffd43b;stroke-dasharray:none}
 .msmv{font-weight:900;color:#7a3df0}.msmv.full{color:#e2571e}
 .daycap{font-size:12.5px;margin-top:-4px}
+/* ---------- 오델로 · 커넥트 포 ---------- */
+.otwrap,.c4wrap{width:min(92vw,calc(100dvh - 150px),620px);margin:0 auto}
+.otsvg,.c4svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.otsvg [data-i]{cursor:pointer}.otcnt{margin-left:auto;font-size:20px;font-weight:900}
+.otd{transform-box:fill-box;transform-origin:center}.otd.flip{animation:otFlip .42s ease-in-out}.otd.new{animation:ldpop .3s cubic-bezier(.3,1.6,.5,1)}
+@keyframes otFlip{0%{transform:scaleX(1)}45%{transform:scaleX(.05)}100%{transform:scaleX(1)}}
+.othint{pointer-events:none;animation:otPulse 1.4s ease-in-out infinite}@keyframes otPulse{50%{opacity:.6}}
+.c4col{cursor:default}.c4col.can{cursor:pointer}.c4ghost{opacity:0;transition:opacity .15s}@media (hover:hover){.c4col.can:hover .c4ghost{opacity:.85}}
+.c4d.drop{animation:c4Drop .42s cubic-bezier(.5,0,.6,1.35)}@keyframes c4Drop{from{transform:translateY(var(--dy))}to{transform:translateY(0)}}
+.c4d.win circle:first-child{stroke:#fff;stroke-width:5;animation:c4Win .8s ease-in-out infinite}@keyframes c4Win{50%{stroke-opacity:.3}}
 
 </style>
 </head>
@@ -545,7 +555,6 @@ const GAMES=[
  {id:'trivia',cat:'quiz',ic:'🧠',kind:'text',name:N2('상식 퀴즈','Trivia'),desc:N2('주관식과 OX 문제가 섞여 나와요.','A mix of questions and true-or-false.'),data:()=>ox(P(D.TRIVIA,E.TRIVIA))},
  {id:'music',cat:'quiz',ic:'🎵',mode:'music',name:N2('음악 퀴즈','Music Quiz'),desc:N2('점수 패널만 있어요. 노래는 진행자가 직접 틀어 주세요. 칸마다 1~3점이에요.','A score board only: the host plays the songs. Each square is worth 1 to 3 points.')},
  {id:'zoom',cat:'quiz',ic:'🔍',kind:'zoom',name:N2('확대 사진 퀴즈','Zoom Quiz'),desc:N2('아주 크게 확대한 사진이 무엇인지 맞혀요. 힌트를 누르면 조금씩 멀어져요.','What is this close-up photo? Each hint zooms out a little.'),data:zoomData},
- {id:'match',cat:'quiz',ic:'🔥',kind:'match',name:N2('성냥개비 문제','Matchstick Puzzles'),desc:N2('성냥개비 하나만 옮겨서 올바른 식을 만들어요.','Move one matchstick to make the equation true.'),data:()=>MATCH},
  {id:'balance',cat:'team',ic:'⚖️',kind:'balance',name:N2('밸런스 게임','Would You Rather'),desc:N2('둘 중 하나만 골라요. 정답은 없어요!','Pick one of two. There is no right answer!'),data:()=>P(D.BALANCE,E.BALANCE)},
  {id:'photo',cat:'quiz',ic:'🖼️',mode:'photo',kind:'photo',name:N2('포스터 퀴즈','Photo Quiz'),desc:N2('내 기기에 있는 포스터나 사진으로 퀴즈를 만들어요. 한 번 고르면 이 기기에 저장돼서 다음부터는 바로 시작할 수 있어요.','Make a quiz from posters or photos on your device. They stay saved on this device, so next time you can start right away.')},
  {id:'nonsense',cat:'quiz',ic:'🤪',kind:'text',name:N2('넌센스 퀴즈','Riddles'),desc:N2('재치로 푸는 수수께끼예요.','Classic riddles and jokes.'),data:()=>P(D.NONSENSE,E.RIDDLES)},
@@ -575,6 +584,8 @@ const GAMES=[
  {id:'stick',cat:'board',ic:'🔥',mode:'stick',name:N2('성냥개비 퍼즐','Matchstick Puzzle'),desc:N2('성냥개비를 옮겨서 틀린 식을 맞는 식으로 바꿔요.','Move matchsticks to turn a wrong equation into a right one.')},
  {id:'tangram',cat:'board',ic:'🔷',mode:'tangram',name:N2('칠교 놀이','Tangram'),desc:N2('일곱 조각을 맞춰 주어진 모양을 완성해요.','Fit the seven pieces together to fill the shape.')},
  {id:'omok',cat:'board',ic:'⚫',mode:'omok',name:N2('오목','Gomoku'),desc:N2('가로, 세로, 대각선으로 돌 다섯 개를 먼저 이으면 이겨요. 컴퓨터나 가족과 대결해요.','Five in a row wins. Play against the computer or each other.')},
+ {id:'othello',cat:'board',ic:'⚪',mode:'othello',name:N2('오델로','Othello'),desc:N2('상대 돌을 내 돌 사이에 끼우면 내 색으로 뒤집혀요. 마지막에 돌이 많은 쪽이 이겨요.','Trap your rival\'s discs between yours to flip them. Most discs at the end wins.')},
+ {id:'c4',cat:'board',ic:'🔴',mode:'c4',name:N2('커넥트 포','Connect Four'),desc:N2('칸에 동전을 떨어뜨려 가로, 세로, 대각선으로 4개를 먼저 이으면 이겨요.','Drop discs and be first to line up four in a row.')},
  {id:'liar',cat:'board',tool:1,ic:'🕵️',name:N2('라이어 게임','Liar Game')},
  {id:'coin',cat:'tool',tool:1,ic:'🪙',name:N2('동전 던지기','Coin Toss')},
  {id:'balloon',cat:'tool',tool:1,ic:'🎈',w:'timer',name:N2('풍선 터트리기','Balloon Pop')},
@@ -588,7 +599,7 @@ const GAMES=[
  {id:'nunchi',cat:'tool',tool:1,ic:'👀',name:N2('눈치 게임','Nunchi Game')},
  {id:'zero',cat:'tool',tool:1,ic:'👍',name:N2('제로 게임','Zero Game')},
 ];
-const ORDER=['flag','people','place','chosung','emoji','trivia','music','zoom','spot','match','photo','nonsense','capital','idiom','proverb','eprov','scramble','slang','opposite','math','act','chain','egu','shout','twist','tele','balance','omok','chess','janggi','sudoku','tile','hockey','worm','line','water','flow','tangram','stick','liar','bingo','coin','balloon','cup','limbo','ladder','bomb','chair','nunchi','zero'];
+const ORDER=['flag','people','place','chosung','emoji','trivia','music','zoom','spot','photo','nonsense','capital','idiom','proverb','eprov','scramble','slang','opposite','math','act','chain','egu','shout','twist','tele','balance','omok','othello','c4','chess','janggi','sudoku','tile','hockey','worm','line','water','flow','tangram','stick','liar','bingo','coin','balloon','cup','limbo','ladder','bomb','chair','nunchi','zero'];
 GAMES.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
 const GBY=Object.fromEntries(GAMES.map(g=>[g.id,g]));
 const gname=g=>g.name[LANG]||g.name.ko;
@@ -664,7 +675,7 @@ function home(){
   document.documentElement.lang=LANG;document.title=isEN()?'Kong Kong Party Game':'콩콩 Party Game';$('.brand .w1').textContent=isEN()?'Kong Kong':'콩콩';$('.brand').setAttribute('aria-label',document.title);
   document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===LANG));
   $('#q').placeholder=t('search');$('#fsBtn').title=t('fs');
-  document.querySelectorAll('[data-app]').forEach(b=>{b.classList.toggle('on',b.dataset.app===S.app);b.textContent=t(b.dataset.app)});$('#teams').style.display=isSolo()?'none':'';
+  document.querySelectorAll('[data-app]').forEach(b=>{b.classList.toggle('on',b.dataset.app===S.app);b.textContent=t(b.dataset.app)});$('#teams').style.display=isSolo()?'none':'';{const sb=$('#q').closest('.search');if(sb)sb.style.display=isSolo()?'none':'';if(isSolo())$('#q').value='';}
   renderHud();renderTeams();renderTiles();show('home');
 }
 function renderTeams(){
@@ -678,11 +689,11 @@ function renderTeams(){
   box.append(r1,r2);
 }
 function renderTiles(){
-  const q=$('#q').value.trim().toLowerCase();const box=$('#sections');box.innerHTML='';let any=false,no=0,letter=0;
+  const q=isSolo()?'':$('#q').value.trim().toLowerCase();const box=$('#sections');box.innerHTML='';let any=false,no=0,letter=0;
   const SECS=isSolo()?[['sb','secSoloBoard'],['sm','secSoloMini']]:[['quiz','secQuiz'],['team','secTeam'],['board','secBoard'],['tool','secTools']];
   if(isSolo()&&!q){box.appendChild(HOUSE.banner());any=true}
   SECS.forEach(([cat,key],si)=>{
-    const all=isSolo()?SOLO_IDS.filter(id=>(cat==='sb')===['chess','omok','janggi','sudoku','stick'].includes(id)).map(id=>GBY[id]).filter(g=>g&&visible().includes(g)):visible().filter(g=>g.cat===cat);
+    const all=isSolo()?SOLO_IDS.filter(id=>(cat==='sb')===SOLO_BRAIN.includes(id)).map(id=>GBY[id]).filter(g=>g&&visible().includes(g)):visible().filter(g=>g.cat===cat);
     const list=all.filter(g=>{if(!q)return true;const hay=(g.name.ko+' '+(g.name.en||'')+' '+g.id).toLowerCase();return hay.includes(q)});
     const numbered=all.map(g=>[g,cat==='tool'?String.fromCharCode(65+letter++):String(++no)]);
     if(!list.length)return;any=true;
@@ -1180,27 +1191,26 @@ const savePR=()=>store.set('kk_pr',PR);
 function lvInfo(x=PR.xp){let l=1,need=60;while(x>=need){x-=need;l++;need=60+25*(l-1)}return {l,cur:x,need}}
 const isSolo=()=>S.app==='solo';
 const glv=id=>PR.gl[id]||1;
-const SOLO_IDS=['chess','omok','janggi','sudoku','stick','tile','hockey','worm','line','water','flow','tangram','spot'];
+const SOLO_IDS=['chess','omok','janggi','othello','c4','sudoku','stick','line','water','tangram','flow','tile','hockey','worm','spot'];
+const SOLO_BRAIN=['chess','omok','janggi','othello','c4','sudoku','stick','line','water','tangram','flow'];
 /* 개인 모드 대기 화면 */
 function soloLobby(g,wrap,redo){const L=glv(g.id);
   wrap.appendChild(el('div','card sololv',`<div class="lvbig">Lv.${L}</div><p>${esc(t('soloInfo'))}</p><p class="muted">${esc(t('soloReward',xpFor('win',L)))} · 🪙 +${coinFor('win',L)}</p>`));
   if(g.id==='chess')wrap.appendChild(optBox(t('chColor'),pills(['w','b','r'],S.ch.color,v=>t({w:'chWhite',b:'chBlack',r:'chRandom'}[v]),v=>{S.ch.color=v;saveS();redo()})));
   if(g.id==='omok')wrap.appendChild(optBox(t('first'),pills(['me','cpu'],S.om.first,v=>v==='me'?t('meFirst'):t('cpuFirst'),v=>{S.om.first=v;saveS();redo()})));
+  if(g.id==='othello'||g.id==='c4'){const k=g.id==='othello'?'ot':'c4';wrap.appendChild(optBox(t('first'),pills(['me','cpu'],S[k].first,v=>v==='me'?t('meFirst'):t('cpuFirst'),v=>{S[k].first=v;saveS();redo()})))}
   const go=el('div','row center');const b=el('button','btn pri big',esc(t('soloGo',L)));b.onclick=()=>startGame(g);go.appendChild(b);wrap.appendChild(go)}
 /* 판이 끝났을 때 */
-/* 보상: 하루 8판까지는 100%, 그 뒤로는 1/4 (꾸준히 매일 하는 게 유리해요) */
-const DAY_FULL=8,DAY_REST=.25;
 const xpFor=(o,L)=>o==='win'?15+10*Math.min(L,40):o==='draw'?6+2*Math.min(L,40):3;
 const coinFor=(o,L)=>o==='win'?Math.round(12+6*Math.sqrt(L-1)):o==='draw'?Math.round(4+1.5*Math.sqrt(L-1)):3;
 const lvBonusFor=l=>40+2*Math.min(l,60);
 function soloEnd(outcome){if(!SES||!SES.solo||SES.ended)return;SES.ended=true;const g=SES.g,id=g.id,L=SES.lv||glv(id),before=lvInfo().l;
-  const dk=dayKey();if(!PR.today||PR.today.d!==dk)PR.today={d:dk,n:0};PR.today.n++;const full=PR.today.n<=DAY_FULL,fac=full?1:DAY_REST;
-  const gain=Math.max(1,Math.round(xpFor(outcome,L)*fac));PR.xp+=gain;
+  const gain=xpFor(outcome,L);PR.xp+=gain;
   if(outcome==='win'){PR.gl[id]=Math.max(glv(id),L+1);PR.wins[id]=(PR.wins[id]||0)+1}savePR();renderHud();
-  const after=lvInfo().l;const coin=Math.max(1,Math.round(coinFor(outcome,L)*fac));let lvb=0;for(let l=before+1;l<=after;l++)lvb+=lvBonusFor(l);PR.coins=(PR.coins||0)+coin+lvb;savePR();renderHud();const news=ITEMS.filter(it=>it[2]>before&&it[2]<=after&&fitsG(it)),slots=SLOTS.filter(s=>s[1]>before&&s[1]<=after&&s[1]>1);
+  const after=lvInfo().l;const coin=coinFor(outcome,L);let lvb=0;for(let l=before+1;l<=after;l++)lvb+=lvBonusFor(l);PR.coins=(PR.coins||0)+coin+lvb;savePR();renderHud();const news=ITEMS.filter(it=>it[2]>before&&it[2]<=after&&fitsG(it)),slots=SLOTS.filter(s=>s[1]>before&&s[1]<=after&&s[1]>1);
   if(outcome==='win'){fanfare();confetti(after>before?240:120)}else if(outcome==='lose')buzz();
   const title=outcome==='win'?t('soloWin'):outcome==='draw'?t('soloDraw'):t('soloLose');
-  const html=`<div class="soloend"><div class="sav">${avatarF()}</div><h2>${esc(title)}</h2><p class="xpgain">+${gain} XP · <span class="cgain">+${coin} 🪙</span></p>${lvb?`<p class="cgain">${esc(t('lvBonus',lvb))}</p>`:''}<p class="muted daycap">${esc(full?t('dayFull',PR.today.n,DAY_FULL):t('dayRest',DAY_FULL))}</p>
+  const html=`<div class="soloend"><div class="sav">${avatarF()}</div><h2>${esc(title)}</h2><p class="xpgain">+${gain} XP · <span class="cgain">+${coin} 🪙</span></p>${lvb?`<p class="cgain">${esc(t('lvBonus',lvb))}</p>`:''}
     ${outcome==='win'?`<p>${esc(gname(g))} Lv.${L} → <b>Lv.${L+1}</b></p>`:`<p>${esc(gname(g))} Lv.${L}</p>`}
     ${after>before?`<div class="lvup">🎉 ${esc(t('levelUp',after))}</div>`:''}
     ${slots.length?`<p class="muted">${esc(t('newSlot'))}: ${slots.map(s=>esc(t('slot_'+s[0]))).join(', ')}</p>`:''}
@@ -1213,6 +1223,10 @@ function lvPills(g,wrap,redo,ten){const k=g.id;if(ten){wrap.appendChild(optBox(t
   else wrap.appendChild(optBox(t('level'),pills([2,5,8],S.lv[k]||5,v=>t({2:'easy',5:'normal',8:'hard'}[v]),v=>{S.lv[k]=v;saveS();redo()})))}
 function gameBar(right){const sc=$('#play');sc.innerHTML='';sc.classList.toggle('tight',!!SES&&['sudoku','janggi','water','tangram','flow'].includes(SES.type));sc.appendChild(topBar(gname(SES.g),SES.g.ic,right!==undefined?right:(SES.solo?`<span class="lvchip">Lv.${SES.lv}</span>`:'')));return sc}
 const onPlay=type=>SES&&SES.type===type&&$('#play').classList.contains('on');
+
+/* 힌트: 개인 모드에서는 게임마다 하루 1번만 (너무 쉽게 레벨이 오르지 않게) */
+const hintLeft=id=>{if(!SES||!SES.solo)return 99;return (PR.hints||{})[id]===dayKey()?0:1};
+function useHint(id){if(!SES||!SES.solo)return true;if(!hintLeft(id)){buzz();toast(t('hintUsed'));return false}PR.hints=PR.hints||{};PR.hints[id]=dayKey();savePR();return true}
 
 /* ===== 콩 캐릭터: 칸, 아이템, 그리기 ===== */
 PR.name=PR.name||'';PR.gender=PR.gender||'girl';
@@ -1525,7 +1539,7 @@ function sdFull(){const g=new Array(81).fill(0);(function fill(i){if(i===81)retu
 function sdMake(L){const clues=Math.max(23,[0,46,42,38,35,32,30,28,27,26,25][Math.min(L,10)]-Math.max(0,L-10));const sol=sdFull(),p=[...sol];let n=81;
   for(const i of shuffle([...Array(81).keys()])){if(n<=clues)break;const v=p[i];p[i]=0;if(sdSolve([...p],2)!==1)p[i]=v;else n--}return {p,sol}}
 MODES.sudoku={lobby(g,wrap,redo){if(!isSolo())lvPills(g,wrap,redo,true)},
- init(){const L=SES.solo?SES.lv:(S.lv.sudoku||3);const {p,sol}=sdMake(L);SD={L,p,sol,v:[...p],notes:Array.from({length:81},()=>new Set()),sel:-1,note:false,miss:0,hints:3,t0:Date.now(),done:false}},
+ init(){const L=SES.solo?SES.lv:(S.lv.sudoku||3);const {p,sol}=sdMake(L);SD={L,p,sol,v:[...p],notes:Array.from({length:81},()=>new Set()),sel:-1,note:false,miss:0,hints:SES.solo?hintLeft('sudoku'):3,t0:Date.now(),done:false}},
  show(){sdShow()}};
 function sdShow(){const sc=gameBar(`<span class="lvchip">Lv.${SD.L}</span>`);const w=el('div','sdk');
   const info=el('div','sdinfo',`<span>❌ ${SD.miss} / 3</span><span id="sdT">⏱ 0:00</span><span>💡 ${SD.hints}</span>`);w.appendChild(info);
@@ -1540,7 +1554,7 @@ function sdShow(){const sc=gameBar(`<span class="lvchip">Lv.${SD.L}</span>`);con
   const tools=el('div','row center');const mk=(lab,fn,on)=>{const b=el('button','btn sm'+(on?' pri':''),esc(lab));b.onclick=fn;tools.appendChild(b)};
   mk(t('sdErase'),()=>{if(SD.sel<0||SD.p[SD.sel]||SD.done)return;SD.v[SD.sel]=0;SD.notes[SD.sel].clear();pop();sdShow()});
   mk(t('sdNote')+(SD.note?' ON':' OFF'),()=>{SD.note=!SD.note;pop();sdShow()},SD.note);
-  mk(t('sdHint'),()=>{if(!SD.hints||SD.done)return;let i=SD.sel>=0&&SD.v[SD.sel]!==SD.sol[SD.sel]?SD.sel:-1;if(i<0){const e=[...Array(81).keys()].filter(k=>SD.v[k]!==SD.sol[k]);if(!e.length)return;i=rnd(e)}SD.hints--;SD.v[i]=SD.sol[i];SD.sel=i;ding();sdCheck();sdShow()});
+  mk(t('sdHint'),()=>{if(SD.done)return;if(!SD.hints){if(SES.solo)toast(t('hintUsed'));return}if(SES.solo&&!useHint('sudoku'))return;let i=SD.sel>=0&&SD.v[SD.sel]!==SD.sol[SD.sel]?SD.sel:-1;if(i<0){const e=[...Array(81).keys()].filter(k=>SD.v[k]!==SD.sol[k]);if(!e.length)return;i=rnd(e)}SD.hints--;SD.v[i]=SD.sol[i];SD.sel=i;ding();sdCheck();sdShow()});
   if(!SES.solo)mk(t('sdNew'),()=>{pop();MODES.sudoku.init();sdShow()});
   w.appendChild(tools);sc.appendChild(w);show('play');
   clearInterval(SD.tm);SD.tm=setInterval(()=>{const e=$('#sdT');if(!e||!onPlay('sudoku')){clearInterval(SD.tm);return}if(SD.done)return;const s=((Date.now()-SD.t0)/1000)|0;e.textContent=`⏱ ${(s/60)|0}:${String(s%60).padStart(2,'0')}`},1000)}
@@ -1698,7 +1712,7 @@ let SP=null;
 MODES.spot={lobby(g,wrap,redo){if(!isSolo())wrap.appendChild(optBox(t('spTime'),pills([20,30,60],S.spT,v=>v===60?t('spMin'):t('spSec',v),v=>{S.spT=v;saveS();redo()})));wrap.appendChild(el('p','muted center small',esc(t('spCredit'))))},
  init(){const L=SES.solo?SES.lv:3;let seen=store.get('kk_sp',[]);let pool=PAINT.map((_,i)=>i).filter(i=>!seen.includes(i));if(!pool.length){seen=[];pool=PAINT.map((_,i)=>i)}
    const pi=rnd(pool);seen.push(pi);store.set('kk_sp',seen.slice(-20));
-   SP={L,pi,time:SES.solo?(L<=2?60:L<=4?30:20):S.spT,phase:'load',found:[],wrong:0,hints:SES.solo?1:3,reveal:false,cmp:false,tok:Math.random()};spLoad()},
+   SP={L,pi,time:SES.solo?(L<=2?60:L<=4?30:20):S.spT,phase:'load',found:[],wrong:0,hints:SES.solo?hintLeft('spot'):3,reveal:false,cmp:false,tok:Math.random()};spLoad()},
  show(){spShow()}};
 function spLoad(){const p=PAINT[SP.pi],tok=SP.tok,path=`${p[4]}/${p[5]}/960px-${p[5]}`;let tried=0;const im=new Image();im.crossOrigin='anonymous';
   im.onload=()=>{if(!SP||SP.tok!==tok)return;try{const A=document.createElement('canvas');A.width=im.naturalWidth;A.height=im.naturalHeight;A.getContext('2d').drawImage(im,0,0);
@@ -1791,7 +1805,7 @@ function spShow(){const sc=gameBar(SES.solo?`<span class="lvchip">Lv.${SP.L}</sp
    ${memo?`<div class="spbar"><i id="spBar"></i></div>`:''}<div class="spbox" id="spBox"></div><p class="muted center small">${esc(memo?title:SP.phase==='done'?t('spCredit'):t('spTap'))}</p>`;
   const tools=el('div','row center');const mk=(lab,fn,pri)=>{const b=el('button','btn sm'+(pri?' pri':''),esc(lab));b.onclick=fn;tools.appendChild(b);return b};
   if(memo)mk(t('spReady'),()=>{SP.phase='find';pop();spShow()},true);
-  else if(SP.phase==='find'){const h=mk(t('spHint',SP.hints),()=>{const d=SP.diffs.find(x=>!SP.found.includes(x));if(!d||!SP.hints)return;SP.hints--;SP.hintD=d;pop();spShow();setTimeout(()=>{if(SP)SP.hintD=null;if(onPlay('spot'))spShow()},1600)});h.disabled=!SP.hints;
+  else if(SP.phase==='find'){const h=mk(t('spHint',SP.hints),()=>{const d=SP.diffs.find(x=>!SP.found.includes(x));if(!d)return;if(!SP.hints){if(SES.solo)toast(t('hintUsed'));return}if(SES.solo&&!useHint('spot'))return;SP.hints--;SP.hintD=d;pop();spShow();setTimeout(()=>{if(SP)SP.hintD=null;if(onPlay('spot'))spShow()},1600)});h.disabled=!SP.hints;
     mk(t('spGive'),()=>{SP.reveal=true;SP.phase='done';if(SES.solo)soloEnd('lose');spShow()})}
   else{mk(SP.cmp?t('spChanged'):t('spOrig'),()=>{SP.cmp=!SP.cmp;pop();spShow()});if(!SES.solo)mk(t('spNext'),()=>{pop();MODES.spot.init();spShow()},true)}
   w.appendChild(tools);sc.appendChild(w);show('play');
@@ -1895,7 +1909,7 @@ function wsMake(L){const n=Math.min(12,[0,3,4,4,5,5,6,7,8,9,10,11][Math.min(L,11
     if(tubes.some(t=>t.length===cap&&t.every(c=>c===t[0])))continue;const r=wsSolvable(tubes.map(t=>t.slice()),cap,n<=8?60000:20000);if(r===false)continue;return {tubes,cap,n}}
   const tubes=[];for(let i=0;i<n;i++)tubes.push([...Array(cap)].map((_,k)=>(i+k)%n));tubes.push([],[]);return {tubes,cap,n}}
 MODES.water={lobby(g,wrap,redo){if(!isSolo())lvPills(g,wrap,redo,true)},
- init(){const L=SES.solo?SES.lv:(S.lv.water||3);const m=wsMake(L);WS={L,...m,start:m.tubes.map(t=>t.slice()),sel:-1,hist:[],moves:0,extra:1,done:false,anim:null}},show(){wsShow()}};
+ init(){const L=SES.solo?SES.lv:(S.lv.water||3);const m=wsMake(L);WS={L,...m,start:m.tubes.map(t=>t.slice()),sel:-1,hist:[],moves:0,extra:SES.solo?hintLeft('water'):1,done:false,anim:null}},show(){wsShow()}};
 const WS_T=[130,210,120];/* 기울이기 · 붓기 · 돌아오기 (ms) */
 function wsDone(){return WS.tubes.every(t=>!t.length||(t.length===WS.cap&&t.every(c=>c===t[0])))}
 function wsFull(tb){return tb.length===WS.cap&&tb.every(c=>c===tb[0])}
@@ -1911,14 +1925,14 @@ function wsTube(tb,i,lay){const full=wsFull(tb),u=100/WS.cap;let segs='';tb.forE
 function wsDraw(){const box=$('#wsbox');if(!box)return;const lay=wsLayout();WS.lay=lay;
   box.style.cssText=`--pr:${lay.pr};--tw:${lay.tw}px;--gx:${lay.gx}px`;box.innerHTML=WS.tubes.map((tb,i)=>wsTube(tb,i,lay)).join('');
   const mv=$('#wsMv');if(mv)mv.textContent='🧪 '+t('wsMoves',WS.moves);
-  const u=$('#wsUndo');if(u)u.disabled=!WS.hist.length||WS.done;const r=$('#wsReset');if(r)r.disabled=WS.done;const x=$('#wsExtra');if(x){x.disabled=!WS.extra||WS.done;x.textContent=t('wsExtra',WS.extra)}}
+  const u=$('#wsUndo');if(u)u.disabled=!WS.hist.length||WS.done;const r=$('#wsReset');if(r)r.disabled=WS.done;const x=$('#wsExtra');if(x){x.disabled=(!WS.extra&&!SES.solo)||WS.done;x.textContent=t('wsExtra',WS.extra)}}
 function wsShow(){const sc=gameBar(`<span class="lvchip">Lv.${WS.L}</span>`);const w=el('div','wsw');
   w.appendChild(el('div','sdinfo',`<span id="wsMv"></span><span>${esc(t('wsGoal'))}</span>`));
   const box=el('div','wsbox');box.id='wsbox';box.addEventListener('click',e=>{const b=e.target.closest('.wst');if(b)wsTap(+b.dataset.i)});w.appendChild(box);
   const tools=el('div','row center');const mk=(id,lab,fn)=>{const b=el('button','btn sm',esc(lab));b.id=id;b.onclick=fn;tools.appendChild(b)};
   mk('wsUndo',t('undo'),()=>{wsFinish();const h=WS.hist.pop();if(!h)return;WS.tubes=h;WS.moves=Math.max(0,WS.moves-1);WS.sel=-1;pop();wsDraw()});
-  mk('wsReset',t('tgReset'),()=>{wsFinish();WS.tubes=WS.start.map(t=>t.slice());WS.hist=[];WS.moves=0;WS.sel=-1;WS.extra=1;pop();wsDraw()});
-  mk('wsExtra',t('wsExtra',WS.extra),()=>{wsFinish();if(!WS.extra||WS.done)return;WS.extra--;WS.hist.push(WS.tubes.map(t=>t.slice()));WS.tubes.push([]);pop();wsDraw()});
+  mk('wsReset',t('tgReset'),()=>{wsFinish();WS.tubes=WS.start.map(t=>t.slice());WS.hist=[];WS.moves=0;WS.sel=-1;WS.extra=SES.solo?hintLeft('water'):1;pop();wsDraw()});
+  mk('wsExtra',t('wsExtra',WS.extra),()=>{wsFinish();if(WS.done)return;if(!WS.extra){if(SES.solo)toast(t('hintUsed'));return}if(SES.solo&&!useHint('water'))return;WS.extra--;WS.hist.push(WS.tubes.map(t=>t.slice()));WS.tubes.push([]);pop();wsDraw()});
   if(!SES.solo)mk('wsNew',t('sdNew'),()=>{wsFinish();pop();MODES.water.init();wsShow()});
   w.appendChild(tools);w.appendChild(el('p','muted center',esc(t('wsHelp'))));sc.appendChild(w);show('play');wsDraw()}
 addEventListener('resize',()=>{if(typeof onPlay==='function'&&onPlay('water')&&WS&&!WS.anim)wsDraw()});
@@ -2578,7 +2592,7 @@ function msShow(){const sc=gameBar(SES.solo?`<span class="lvchip">Lv.${MS.L}</sp
   w.innerHTML=`<div class="sdinfo"><span>🔥 ${esc(t('msGoal',MS.P.k))}</span><span class="msmv" id="msMv"></span></div><div class="msbox"><svg id="mssv" class="mssv"></svg></div>`;
   const tools=el('div','row center');const mk=(lab,fn)=>{const b=el('button','btn sm',esc(lab));b.onclick=fn;tools.appendChild(b);return b};
   mk('↺ '+t('msReset'),()=>{if(MS.done)return;pop();MS.on=new Set(MS.P.start);MS.sel=null;MS.hint=null;msPaint()});
-  mk('💡 '+t('msHint'),()=>{if(MS.done)return;pop();MS.on=new Set(MS.P.start);MS.sel=null;const [p,q]=MS.P.path[0];MS.hint={p,q};msPaint();toast(t('msHintTx'))});
+  mk('💡 '+t('msHint')+(SES.solo?` (${t('hintToday',MS.hu?1:hintLeft('stick'))})`:''),()=>{if(MS.done)return;if(!MS.hu){if(!useHint('stick'))return;MS.hu=true}pop();MS.on=new Set(MS.P.start);MS.sel=null;const [p,q]=MS.P.path[0];MS.hint={p,q};msPaint();toast(t('msHintTx'))});
   if(!SES.solo)mk('🎲 '+t('sdNew'),()=>{pop();MODES.stick.init();msShow()});
   w.appendChild(tools);w.appendChild(el('p','muted center',esc(t('msHelp'))));sc.appendChild(w);show('play');msPaint();
   const sv=$('#mssv');const pt=e=>{const m=sv.getScreenCTM().inverse();return [e.clientX*m.a+e.clientY*m.c+m.e,e.clientX*m.b+e.clientY*m.d+m.f]};
@@ -2599,12 +2613,140 @@ function msShow(){const sc=gameBar(SES.solo?`<span class="lvchip">Lv.${MS.L}</sp
     place(d.p,d.over)};
   sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up)}
 
+/* ================= 오델로 ================= */
+S.ot=Object.assign({mode:'cpu',level:'normal',first:'me'},S.ot||{});
+let OT=null;
+const OT_D=[[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[-1,1],[0,1],[1,1]];
+const OT_W=[100,-20,10,5,5,10,-20,100,-20,-50,-2,-2,-2,-2,-50,-20,10,-2,1,1,1,1,-2,10,5,-2,1,0,0,1,-2,5,5,-2,1,0,0,1,-2,5,10,-2,1,1,1,1,-2,10,-20,-50,-2,-2,-2,-2,-50,-20,100,-20,10,5,5,10,-20,100];
+function otFlips(b,i,c){if(b[i])return [];const x=i%8,y=i>>3,res=[];
+  for(const [dx,dy] of OT_D){let cx=x+dx,cy=y+dy;const line=[];while(cx>=0&&cx<8&&cy>=0&&cy<8&&b[cy*8+cx]===3-c){line.push(cy*8+cx);cx+=dx;cy+=dy}
+    if(line.length&&cx>=0&&cx<8&&cy>=0&&cy<8&&b[cy*8+cx]===c)res.push(...line)}return res}
+function otMoves(b,c){const m=[];for(let i=0;i<64;i++)if(!b[i]&&otFlips(b,i,c).length)m.push(i);return m}
+function otApply(b,i,c){const f=otFlips(b,i,c);b[i]=c;for(const j of f)b[j]=c;return f}
+const otCount=(b,c)=>b.reduce((s,v)=>s+(v===c),0);
+function otEval(b,me){let s=0,emp=0,disc=0;for(let i=0;i<64;i++){const v=b[i];if(!v){emp++;continue}const w=OT_W[i];if(v===me){s+=w;disc++}else{s-=w;disc--}}
+  /* 모서리를 차지하면 옆 칸 감점은 없애요 */
+  for(const [c,xs] of [[0,[1,8,9]],[7,[6,14,15]],[56,[48,49,57]],[63,[54,55,62]]])if(b[c])for(const x of xs)if(b[x])s+=(b[x]===me?1:-1)*-OT_W[x];
+  const mob=otMoves(b,me).length-otMoves(b,3-me).length;
+  return emp<12?s*.4+disc*12+mob*4:s+mob*7}
+function otSearch(b,c,me,d,a,be){if(!d)return otEval(b,me);const ms=otMoves(b,c);
+  if(!ms.length){if(!otMoves(b,3-c).length){const x=otCount(b,me)-otCount(b,3-me);return x*1000}return otSearch(b,3-c,me,d-1,a,be)}
+  ms.sort((p,q)=>OT_W[q]-OT_W[p]);
+  if(c===me){let v=-1e9;for(const m of ms){const n=b.slice();otApply(n,m,c);v=Math.max(v,otSearch(n,3-c,me,d-1,a,be));a=Math.max(a,v);if(a>=be)break}return v}
+  let v=1e9;for(const m of ms){const n=b.slice();otApply(n,m,c);v=Math.min(v,otSearch(n,3-c,me,d-1,a,be));be=Math.min(be,v);if(a>=be)break}return v}
+/* 레벨이 오를수록 더 깊이 생각하고, 실수(무작위)가 줄어요 */
+function otAI(b,c,L){const ms=otMoves(b,c);if(!ms.length)return -1;
+  const depth=L<=2?0:L<=4?1:L<=8?2:L<=14?3:4,noise=L<=2?260:L<=4?90:L<=8?28:L<=14?8:0;
+  let best=ms[0],bv=-1e18;for(const m of ms){const n=b.slice();otApply(n,m,c);let v=depth?otSearch(n,3-c,c,depth,-1e9,1e9):otEval(n,c);v+=(Math.random()-.5)*noise;if(v>bv){bv=v;best=m}}return best}
+const otLv=()=>SES.solo?SES.lv:({easy:2,normal:6,hard:16})[S.ot.level]||6;
+MODES.othello={lobby(g,wrap,redo){if(isSolo())return;
+    wrap.appendChild(optBox(t('omMode'),pills(['cpu','two'],S.ot.mode,v=>v==='cpu'?t('vsCpu'):t('vs2'),v=>{S.ot.mode=v;saveS();redo()})));
+    if(S.ot.mode==='cpu'){wrap.appendChild(optBox(t('level'),pills(['easy','normal','hard'],S.ot.level,v=>t(v),v=>{S.ot.level=v;saveS();redo()})));
+      wrap.appendChild(optBox(t('first'),pills(['me','cpu'],S.ot.first,v=>v==='me'?t('meFirst'):t('cpuFirst'),v=>{S.ot.first=v;saveS();redo()})))}},
+  init(){SES.rec=SES.rec||[0,0];const b=Array(64).fill(0);b[27]=b[36]=2;b[28]=b[35]=1;
+    OT={b,turn:1,mode:SES.solo?'cpu':S.ot.mode,human:S.ot.first==='me'?1:2,over:false,busy:false,hist:[],last:-1,flip:[],L:otLv()}},
+  show(){otShow();otCpu()}};
+const otName=c=>OT.mode==='cpu'?(c===OT.human?t('me'):t('cpu')):teamName(c-1);
+function otBoard(){const C=64,M=22,W=C*8+M*2,mine=OT.mode!=='cpu'||OT.turn===OT.human,ms=!OT.over&&!OT.busy&&mine?otMoves(OT.b,OT.turn):[];
+  let s=`<defs><radialGradient id="otFelt" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#2fae6a"/><stop offset="1" stop-color="#14794a"/></radialGradient>
+<radialGradient id="otB" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#6a6f7c"/><stop offset=".45" stop-color="#25272f"/><stop offset="1" stop-color="#08090c"/></radialGradient>
+<radialGradient id="otWh" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#eef0f4"/><stop offset="1" stop-color="#b9bfca"/></radialGradient>
+<filter id="otSh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.4" stdDeviation="2" flood-color="#032b16" flood-opacity=".55"/></filter></defs>
+<rect x="0" y="0" width="${W}" height="${W}" rx="22" fill="#5b3a22"/><rect x="6" y="6" width="${W-12}" height="${W-12}" rx="18" fill="#7a5132"/><rect x="${M}" y="${M}" width="${C*8}" height="${C*8}" rx="6" fill="url(#otFelt)"/>`;
+  for(let k=1;k<8;k++)s+=`<line x1="${M+k*C}" y1="${M}" x2="${M+k*C}" y2="${M+C*8}" stroke="#0b5531" stroke-width="2"/><line x1="${M}" y1="${M+k*C}" x2="${M+C*8}" y2="${M+k*C}" stroke="#0b5531" stroke-width="2"/>`;
+  for(const [x,y] of [[2,2],[6,2],[2,6],[6,6]])s+=`<circle cx="${M+x*C}" cy="${M+y*C}" r="4" fill="#0b5531"/>`;
+  for(let i=0;i<64;i++){const x=M+(i%8)*C+C/2,y=M+(i>>3)*C+C/2,v=OT.b[i];
+    if(v)s+=`<g class="otd${OT.flip.includes(i)?' flip':''}${i===OT.last&&OT.fresh?' new':''}" filter="url(#otSh)"><circle cx="${x}" cy="${y}" r="${C*.4}" fill="url(#${v===1?'otB':'otWh'})"/>${i===OT.last?`<circle cx="${x}" cy="${y}" r="5" fill="#ff4d5e"/>`:''}</g>`;
+    else if(ms.includes(i))s+=`<circle class="othint" cx="${x}" cy="${y}" r="${C*.14}" fill="${OT.turn===1?'#0b1a12':'#fff'}" opacity=".35"/>`;
+    s+=`<rect data-i="${i}" x="${x-C/2}" y="${y-C/2}" width="${C}" height="${C}" fill="transparent"/>`}
+  return `<svg class="otsvg" viewBox="0 0 ${W} ${W}">${s}</svg>`}
+function otShow(){const sc=gameBar(SES.solo?`<span class="lvchip">Lv.${SES.lv}</span>`:'');const wrap=el('div','omok');
+  const bw=el('div','otwrap');bw.innerHTML=otBoard();wrap.appendChild(bw);
+  const side=el('div','card side');const st=c=>`<div class="pl${!OT.over&&OT.turn===c?' on':''}"><span class="stone ${c===1?'b':'w'}"></span>${esc(otName(c))}<b class="otcnt">${otCount(OT.b,c)}</b></div>`;
+  const cpuM=OT.mode==='cpu';const nb=otCount(OT.b,1),nw=otCount(OT.b,2);
+  const msg=OT.over?(nb===nw?t('drawMsg'):(()=>{const w=nb>nw?1:2;return cpuM?(w===OT.human?t('youWin'):t('cpuWin')):t('winMsg',otName(w))})()):(OT.busy?t('thinking'):(cpuM&&OT.turn===OT.human?t('yourTurn'):t('turn',otName(OT.turn))));
+  side.innerHTML=`${st(1)}${st(2)}<div class="msg">${esc(msg)}</div><p class="muted" style="font-size:14px;line-height:1.6">${esc(t('otHelp'))}</p><p class="muted" style="font-weight:800">${esc(t('record'))}: ${esc(otName(1))} ${SES.rec[0]} : ${SES.rec[1]} ${esc(otName(2))}</p>`;
+  const r=el('div','row');const u=el('button','btn sm',esc(t('undo')));u.onclick=otUndo;const n=el('button','btn sm pri',esc(t('restart')));
+  n.onclick=()=>{if(SES.solo&&!OT.over&&OT.hist.length)return startGame(SES.g,true);SES.ended=false;MODES.othello.init();otShow();otCpu()};if(!SES.solo)r.append(u);r.append(n);side.appendChild(r);wrap.appendChild(side);sc.appendChild(wrap);
+  bw.querySelector('svg').addEventListener('click',e=>{const c=e.target.closest('[data-i]');if(c)otHuman(+c.dataset.i)});OT.flip=[];OT.fresh=false;show('play')}
+function otPlay(i){OT.hist.push({b:OT.b.slice(),turn:OT.turn,last:OT.last});const f=otApply(OT.b,i,OT.turn);OT.last=i;OT.flip=f;OT.fresh=true;beep(OT.turn===1?330:460,.06,'triangle',.22);OT.turn=3-OT.turn;otAdvance()}
+function otAdvance(){if(otMoves(OT.b,OT.turn).length)return;if(otMoves(OT.b,3-OT.turn).length){toast(t('otPass',otName(OT.turn)));OT.turn=3-OT.turn;return}
+  OT.over=true;const nb=otCount(OT.b,1),nw=otCount(OT.b,2),w=nb===nw?0:nb>nw?1:2;if(w)SES.rec[w-1]++;
+  if(SES.solo)return soloEnd(!w?'draw':w===OT.human?'win':'lose');if(w&&(OT.mode!=='cpu'||w===OT.human)){fanfare();confetti(120)}else if(w)buzz();else ding()}
+function otHuman(i){if(OT.over||OT.busy)return;if(OT.mode==='cpu'&&OT.turn!==OT.human)return;if(!otFlips(OT.b,i,OT.turn).length)return;otPlay(i);if(SES.solo&&SES.ended)return;otShow();otCpu()}
+function otCpu(){if(OT.mode!=='cpu'||OT.over||OT.turn===OT.human||OT.busy)return;OT.busy=true;otShow();
+  later(()=>{const m=otAI(OT.b,OT.turn,OT.L);OT.busy=false;if(m>=0)otPlay(m);if(SES.solo&&SES.ended)return;otShow();otCpu()},450)}
+function otUndo(){if(OT.busy||!OT.hist.length)return;do{const h=OT.hist.pop();OT.b=h.b;OT.turn=h.turn;OT.last=h.last}while(OT.mode==='cpu'&&OT.hist.length&&OT.turn!==OT.human);OT.flip=[];OT.over=false;otShow();otCpu()}
+
+/* ================= 커넥트 포 (4목 떨어뜨리기) ================= */
+S.c4=Object.assign({mode:'cpu',level:'normal',first:'me'},S.c4||{});
+let C4=null;
+const C4C=7,C4R=6;
+const c4Row=(b,c)=>{for(let r=C4R-1;r>=0;r--)if(!b[r*C4C+c])return r;return -1};
+function c4Line(b,i){const p=b[i];if(!p)return null;const r=(i/C4C)|0,c=i%C4C;
+  for(const [dr,dc] of [[0,1],[1,0],[1,1],[1,-1]]){const cells=[i];for(const s of [1,-1]){let rr=r+dr*s,cc=c+dc*s;while(rr>=0&&rr<C4R&&cc>=0&&cc<C4C&&b[rr*C4C+cc]===p){cells.push(rr*C4C+cc);rr+=dr*s;cc+=dc*s}}if(cells.length>=4)return cells}return null}
+const C4_ORD=[3,2,4,1,5,0,6];
+function c4Score(b,me){let s=0;const op=3-me;for(let r=0;r<C4R;r++)if(b[r*C4C+3]===me)s+=3;else if(b[r*C4C+3]===op)s-=3;
+  const win=(a,o,e)=>a===4?1e5:a===3&&e===1?6:a===2&&e===2?2:0;
+  for(let r=0;r<C4R;r++)for(let c=0;c<C4C;c++)for(const [dr,dc] of [[0,1],[1,0],[1,1],[1,-1]]){const er=r+dr*3,ec=c+dc*3;if(er<0||er>=C4R||ec<0||ec>=C4C)continue;
+    let a=0,o=0,e=0;for(let k=0;k<4;k++){const v=b[(r+dr*k)*C4C+c+dc*k];if(v===me)a++;else if(v===op)o++;else e++}
+    if(!o)s+=win(a,o,e);if(!a){if(o===3&&e===1)s-=8;else if(o===2&&e===2)s-=2}}return s}
+function c4Neg(b,turn,me,d,a,be){const moves=C4_ORD.filter(c=>c4Row(b,c)>=0);if(!moves.length)return 0;
+  if(!d)return (turn===me?1:-1)*c4Score(b,me);
+  let best=-1e9;for(const c of moves){const r=c4Row(b,c),i=r*C4C+c;b[i]=turn;let v;
+    if(c4Line(b,i))v=1e6+d;else v=-c4Neg(b,3-turn,me,d-1,-be,-a);b[i]=0;if(v>best)best=v;if(best>a)a=best;if(a>=be)break}return best}
+/* 레벨이 오를수록 더 멀리 내다봐요 */
+function c4AI(b,turn,L){const moves=C4_ORD.filter(c=>c4Row(b,c)>=0);
+  const sloppy=L<=2?.45:L<=4?.15:0;
+  for(const c of moves){const n=b.slice(),i=c4Row(n,c)*C4C+c;n[i]=turn;if(c4Line(n,i))return c}
+  if(Math.random()>=sloppy)for(const c of moves){const n=b.slice(),i=c4Row(n,c)*C4C+c;n[i]=3-turn;if(c4Line(n,i))return c}
+  if(L<=2&&Math.random()<.5)return moves[Math.random()*moves.length|0];
+  const depth=L<=2?1:L<=5?2:L<=10?4:L<=18?6:7;let best=moves[0],bv=-1e18;
+  for(const c of moves){const n=b.slice(),i=c4Row(n,c)*C4C+c;n[i]=turn;const v=-c4Neg(n,3-turn,turn,depth-1,-1e9,1e9)+(Math.random()-.5)*(L<=5?6:1);if(v>bv){bv=v;best=c}}return best}
+const c4Lv=()=>SES.solo?SES.lv:({easy:2,normal:6,hard:16})[S.c4.level]||6;
+MODES.c4={lobby(g,wrap,redo){if(isSolo())return;
+    wrap.appendChild(optBox(t('omMode'),pills(['cpu','two'],S.c4.mode,v=>v==='cpu'?t('vsCpu'):t('vs2'),v=>{S.c4.mode=v;saveS();redo()})));
+    if(S.c4.mode==='cpu'){wrap.appendChild(optBox(t('level'),pills(['easy','normal','hard'],S.c4.level,v=>t(v),v=>{S.c4.level=v;saveS();redo()})));
+      wrap.appendChild(optBox(t('first'),pills(['me','cpu'],S.c4.first,v=>v==='me'?t('meFirst'):t('cpuFirst'),v=>{S.c4.first=v;saveS();redo()})))}},
+  init(){SES.rec=SES.rec||[0,0];C4={b:Array(C4C*C4R).fill(0),turn:1,mode:SES.solo?'cpu':S.c4.mode,human:S.c4.first==='me'?1:2,over:false,busy:false,hist:[],last:-1,win:null,drop:-1,L:c4Lv()}},
+  show(){c4Show();c4Cpu()}};
+const c4Name=c=>C4.mode==='cpu'?(c===C4.human?t('me'):t('cpu')):teamName(c-1);
+const C4COL=['','#ff4d5e','#ffcc33'];
+function c4Board(){const S0=76,M=14,W=S0*C4C+M*2,H=S0*C4R+M*2+40;let holes='',discs='';
+  for(let i=0;i<C4C*C4R;i++){const r=(i/C4C)|0,c=i%C4C,x=M+c*S0+S0/2,y=40+M+r*S0+S0/2;holes+=`<circle cx="${x}" cy="${y}" r="${S0*.39}" fill="#000"/>`;
+    const v=C4.b[i];if(v){const fall=i===C4.drop?` style="--dy:${-(y+10)}px"`:'';const w=C4.win&&C4.win.includes(i);
+      discs+=`<g class="c4d${i===C4.drop?' drop':''}${w?' win':''}"${fall}><circle cx="${x}" cy="${y}" r="${S0*.4}" fill="${C4COL[v]}"/><circle cx="${x}" cy="${y}" r="${S0*.4}" fill="url(#c4Sh)"/><circle cx="${x}" cy="${y}" r="${S0*.27}" fill="none" stroke="#000" stroke-opacity=".14" stroke-width="3"/></g>`}}
+  const mine=!C4.over&&!C4.busy&&(C4.mode!=='cpu'||C4.turn===C4.human);
+  let cols='';for(let c=0;c<C4C;c++){const x=M+c*S0;cols+=`<g class="c4col${mine&&c4Row(C4.b,c)>=0?' can':''}" data-c="${c}"><rect x="${x}" y="0" width="${S0}" height="${H}" fill="transparent"/><circle class="c4ghost" cx="${x+S0/2}" cy="22" r="${S0*.3}" fill="${C4COL[C4.turn]}"/></g>`}
+  return `<svg class="c4svg" viewBox="0 0 ${W} ${H}"><defs><radialGradient id="c4Sh" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient>
+<linearGradient id="c4Bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d7cf0"/><stop offset="1" stop-color="#1d4fc4"/></linearGradient>
+<mask id="c4Mk"><rect width="${W}" height="${H}" fill="#fff"/>${holes}</mask></defs>
+<rect x="${M}" y="${40+M}" width="${S0*C4C}" height="${S0*C4R}" fill="#0f1a44" opacity=".78"/>${discs}
+<rect x="0" y="40" width="${W}" height="${H-40}" rx="20" fill="url(#c4Bd)" mask="url(#c4Mk)"/><rect x="0" y="40" width="${W}" height="${H-40}" rx="20" fill="none" stroke="#163b97" stroke-width="3"/>${cols}</svg>`}
+function c4Show(){const sc=gameBar(SES.solo?`<span class="lvchip">Lv.${SES.lv}</span>`:'');const wrap=el('div','omok');
+  const bw=el('div','c4wrap');bw.innerHTML=c4Board();wrap.appendChild(bw);const cpuM=C4.mode==='cpu';
+  const side=el('div','card side');const st=c=>`<div class="pl${!C4.over&&C4.turn===c?' on':''}"><span class="stone" style="background:${C4COL[c]};border-color:${c===1?'#c22b3a':'#d9a400'}"></span>${esc(c4Name(c))}<span class="muted" style="margin-left:auto;font-weight:700">${esc(t(c===1?'c4Red':'c4Yellow'))}</span></div>`;
+  const msg=C4.over?(C4.win?(cpuM?(C4.turn===C4.human?t('youWin'):t('cpuWin')):t('winMsg',c4Name(C4.turn))):t('drawMsg')):(C4.busy?t('thinking'):(cpuM&&C4.turn===C4.human?t('yourTurn'):t('turn',c4Name(C4.turn))));
+  side.innerHTML=`${st(1)}${st(2)}<div class="msg">${esc(msg)}</div><p class="muted" style="font-size:14px;line-height:1.6">${esc(t('c4Help'))}</p><p class="muted" style="font-weight:800">${esc(t('record'))}: ${esc(c4Name(1))} ${SES.rec[0]} : ${SES.rec[1]} ${esc(c4Name(2))}</p>`;
+  const r=el('div','row');const u=el('button','btn sm',esc(t('undo')));u.onclick=c4Undo;const n=el('button','btn sm pri',esc(t('restart')));
+  n.onclick=()=>{if(SES.solo&&!C4.over&&C4.hist.length)return startGame(SES.g,true);SES.ended=false;MODES.c4.init();c4Show();c4Cpu()};if(!SES.solo)r.append(u);r.append(n);side.appendChild(r);wrap.appendChild(side);sc.appendChild(wrap);
+  bw.querySelector('svg').addEventListener('click',e=>{const g=e.target.closest('[data-c]');if(g)c4Human(+g.dataset.c)});C4.drop=-1;show('play')}
+function c4Play(c){const r=c4Row(C4.b,c);if(r<0)return false;const i=r*C4C+c;C4.hist.push(i);C4.b[i]=C4.turn;C4.last=i;C4.drop=i;beep(C4.turn===1?300:440,.07,'triangle',.22);
+  const w=c4Line(C4.b,i);if(w){C4.over=true;C4.win=w;SES.rec[C4.turn-1]++;if(SES.solo){soloEnd(C4.turn===C4.human?'win':'lose');return true}if(C4.mode!=='cpu'||C4.turn===C4.human){fanfare();confetti(120)}else buzz();return true}
+  if(C4.b.every(v=>v)){C4.over=true;if(SES.solo){soloEnd('draw');return true}ding();return true}C4.turn=3-C4.turn;return true}
+function c4Human(c){if(C4.over||C4.busy)return;if(C4.mode==='cpu'&&C4.turn!==C4.human)return;if(!c4Play(c))return;if(SES.solo&&SES.ended)return;c4Show();c4Cpu()}
+function c4Cpu(){if(C4.mode!=='cpu'||C4.over||C4.turn===C4.human||C4.busy)return;C4.busy=true;
+  later(()=>{const c=c4AI(C4.b,C4.turn,C4.L);C4.busy=false;c4Play(c);if(SES.solo&&SES.ended)return;c4Show();c4Cpu()},520)}
+function c4Undo(){if(C4.busy||!C4.hist.length)return;do{const i=C4.hist.pop();C4.b[i]=0;C4.turn=C4.hist.length%2===0?1:2}while(C4.mode==='cpu'&&C4.hist.length&&C4.turn!==C4.human);C4.over=false;C4.win=null;C4.drop=-1;c4Show();c4Cpu()}
+
 /* 새 기능 문구 */
 Object.assign(T.ko,{
+ otHelp:'상대 돌을 내 돌 두 개 사이에 끼우면 내 색으로 뒤집혀요. 놓을 수 있는 곳에 작은 점이 보여요. 둘 곳이 없으면 차례가 넘어가요.',otPass:n=>`${n}: 놓을 곳이 없어서 차례를 넘겨요`,c4Help:'줄을 눌러 동전을 떨어뜨려요. 가로, 세로, 대각선으로 4개를 먼저 이으면 이겨요.',c4Red:'빨강',c4Yellow:'노랑',
+ hintUsed:'힌트는 게임마다 하루 1번만 쓸 수 있어요. 내일 다시 쓸 수 있어요!',hintToday:n=>`오늘 ${n}번`,
  dayFull:(n,m)=>`오늘 ${n}/${m}판 · 보상 100%`,dayRest:m=>`오늘 ${m}판이 넘어서 보상이 1/4이에요. 내일 다시 100%!`,msGoal:n=>`성냥개비 ${n}개를 옮겨서 식을 맞게 만들어요`,msMoved:(a,b)=>`옮긴 성냥 ${a}/${b}`,msReset:'처음으로',msHint:'힌트',msHintTx:'반짝이는 성냥을 빛나는 자리로 옮겨 보세요',msLimit:n=>`성냥개비는 ${n}개만 옮길 수 있어요. 옮긴 성냥을 다시 움직이거나 '처음으로'를 눌러요`,msWin:'정답! 식이 맞았어요 🎉',msHelp:'성냥개비를 끌어서 빈 자리에 놓거나, 눌러서 고른 뒤 빈 자리를 눌러요.',
  attTitle:'출석 체크!',attStreak:n=>`${n}일 연속 출석 중 🔥`,attDaily:'오늘의 출석 콩머니',attBonus:n=>`${n}일 연속 출석 보너스!`,attDay:'일',attNext:(d,k)=>`${k}일 더 출석하면 ${d}일 연속 보너스!`,attKeep:'계속 출석하면 10일마다 보너스 🪙300!',attOk:'받았어요!',attBroke:'연속 출석이 끊겨서 1일부터 다시 시작해요',
  ldTap:'위의 콩을 누르면 사다리를 타고 내려가요!',ldAll:'모두 출발 🚀',ldNew:'새 사다리',ldNames:'이름 바꾸기',ldHide:'사다리 가리기',ldShow:'사다리 보이기',ld_order:'순서 정하기',ld_win:'당첨 1명',ld_pen:'벌칙 1명',ldPrize:'당첨',ldBlank:'꽝',ldPen:'벌칙',ldPass:'통과',ldResult:'순서 결과',ldWinner:n=>`당첨은 ${n}!`,ldLoser:n=>`벌칙은 ${n}!`,ldSave:'저장',ldReset:'처음 이름으로',
- myHouse:'내 집',hTap:'방을 누르면 꾸밀 수 있어요',hNext:'다음 집',hRooms:n=>`방 ${n}개`,hUpgrade:'집 넓히기',hUpgraded:n=>`🎉 ${n}(으)로 이사했어요!`,hNeedLv:n=>`Lv.${n}이 되면 살 수 있어요`,hNeedCoin:n=>`콩머니가 🪙${n} 더 필요해요`,hMax:'최고의 집, 콩 궁전에 살고 있어요!',hEarn:'개인 모드 게임을 하면 콩머니를 벌어요. 이기면 더 많이, 높은 단계일수록 더 많이 받아요. 하루 8판까지는 보상이 100%예요. 매일 접속하면 출석 콩머니, 연속으로 출석하면 보너스도 받아요!',hDaily:n=>`출석 보너스 🪙${n}!`,
+ myHouse:'내 집',hTap:'방을 누르면 꾸밀 수 있어요',hNext:'다음 집',hRooms:n=>`방 ${n}개`,hUpgrade:'집 넓히기',hUpgraded:n=>`🎉 ${n}(으)로 이사했어요!`,hNeedLv:n=>`Lv.${n}이 되면 살 수 있어요`,hNeedCoin:n=>`콩머니가 🪙${n} 더 필요해요`,hMax:'최고의 집, 콩 궁전에 살고 있어요!',hEarn:'개인 모드 게임을 하면 콩머니를 벌어요. 이기면 더 많이, 높은 단계일수록 더 많이 받아요. 매일 접속하면 출석 콩머니, 연속으로 출석하면 보너스도 받아요!',hDaily:n=>`출석 보너스 🪙${n}!`,
  hHint:'물건을 눌러 고르고, 끌어서 옮겨요',hFlip:'뒤집기',hFront:'맨 앞으로',hStore:'보관함에 넣기',hSell:n=>`팔기 +🪙${n}`,hFull:'방이 꽉 찼어요. 보관함에 넣어 뒀어요',hUsing:'사용 중',hOwned:'가지고 있음',hInvEmpty:'보관함이 비어 있어요',hBought:n=>`${n} 샀어요!`,
  hc_furn:'가구',hc_appl:'가전',hc_light:'조명',hc_wall:'액자·벽',hc_deco:'장식',hc_wallp:'벽지',hc_floor:'바닥',hc_inv:'보관함',coinGain:n=>`+${n} 🪙`,lvBonus:n=>`레벨 업 보너스 +🪙${n}`,
  frameNow:n=>`${n} 프레임`,frameNext:(n,l)=>`Lv.${l}에 ${n} 프레임`,frames:'캐릭터 프레임',goHouse:'🏠 내 집 꾸미기',
@@ -2627,10 +2769,12 @@ Object.assign(T.ko,{
  spTime:'외우는 시간',spSec:n=>`${n}초`,spMin:'1분',spCredit:'그림: Wikimedia Commons (퍼블릭 도메인 명화)',spLoading:'명화를 불러오는 중…',spFail:'그림을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.',spRetry:'다른 그림으로 다시',
  spMemo:'그림을 잘 기억하세요!',spFind:'달라진 곳을 모두 찾아 누르세요',spTap:'바뀐 곳을 누르세요',spReady:'다 외웠어요',spHint:n=>`힌트 (${n})`,spGive:'정답 보기',spOrig:'원래 그림 보기',spChanged:'바뀐 그림 보기',spNext:'다음 그림'});
 Object.assign(T.en,{
+ otHelp:'Trap the rival\'s discs between two of yours to flip them. Small dots show where you can play. With no move, your turn is skipped.',otPass:n=>`${n} has no move, so the turn passes`,c4Help:'Tap a column to drop a disc. First to connect four in a row, column or diagonal wins.',c4Red:'Red',c4Yellow:'Yellow',
+ hintUsed:'You can use one hint per game each day. Try again tomorrow!',hintToday:n=>`${n} left today`,
  dayFull:(n,m)=>`Today ${n}/${m} games · full rewards`,dayRest:m=>`Over ${m} games today, so rewards are 1/4. Full rewards again tomorrow!`,msGoal:n=>`Move ${n} matchstick${n>1?'s':''} to make the equation true`,msMoved:(a,b)=>`Moved ${a}/${b}`,msReset:'Start over',msHint:'Hint',msHintTx:'Move the glowing matchstick to the glowing spot',msLimit:n=>`You can only move ${n} matchstick${n>1?'s':''}. Move one you already moved, or tap Start over`,msWin:'Correct! The equation works 🎉',msHelp:'Drag a matchstick to an empty spot, or tap one and then tap a spot.',
  attTitle:'Daily check-in!',attStreak:n=>`${n}-day streak 🔥`,attDaily:"Today's Kong coins",attBonus:n=>`${n}-day streak bonus!`,attDay:'d',attNext:(d,k)=>`Check in ${k} more day${k>1?'s':''} for the ${d}-day bonus!`,attKeep:'Keep it up: 🪙300 bonus every 10 days!',attOk:'Got it!',attBroke:'Your streak was broken, so it starts again from day 1',
  ldTap:'Tap a bean at the top to send it down!',ldAll:'Everyone go! 🚀',ldNew:'New ladder',ldNames:'Edit names',ldHide:'Hide the ladder',ldShow:'Show the ladder',ld_order:'Pick the order',ld_win:'1 winner',ld_pen:'1 forfeit',ldPrize:'Prize',ldBlank:'Miss',ldPen:'Forfeit',ldPass:'Safe',ldResult:'The order',ldWinner:n=>`The prize goes to ${n}!`,ldLoser:n=>`${n} gets the forfeit!`,ldSave:'Save',ldReset:'Default names',
- myHouse:'My house',hTap:'Tap a room to decorate it',hNext:'Next home',hRooms:n=>`${n} rooms`,hUpgrade:'Move up',hUpgraded:n=>`🎉 You moved into the ${n}!`,hNeedLv:n=>`Unlocks at level ${n}`,hNeedCoin:n=>`You need 🪙${n} more Kong coins`,hMax:'You live in the finest home: the Bean palace!',hEarn:'Earn Kong coins by playing solo games. Wins and higher levels pay more. Your first 8 games each day pay full rewards. Check in every day for daily coins, plus bonuses for streaks!',hDaily:n=>`Daily bonus 🪙${n}!`,
+ myHouse:'My house',hTap:'Tap a room to decorate it',hNext:'Next home',hRooms:n=>`${n} rooms`,hUpgrade:'Move up',hUpgraded:n=>`🎉 You moved into the ${n}!`,hNeedLv:n=>`Unlocks at level ${n}`,hNeedCoin:n=>`You need 🪙${n} more Kong coins`,hMax:'You live in the finest home: the Bean palace!',hEarn:'Earn Kong coins by playing solo games. Wins and higher levels pay more. Check in every day for daily coins, plus bonuses for streaks!',hDaily:n=>`Daily bonus 🪙${n}!`,
  hHint:'Tap an item to select it, drag to move it',hFlip:'Flip',hFront:'Bring to front',hStore:'Put in storage',hSell:n=>`Sell +🪙${n}`,hFull:'This room is full, so it went to storage',hUsing:'In use',hOwned:'Owned',hInvEmpty:'Your storage is empty',hBought:n=>`Bought: ${n}!`,
  hc_furn:'Furniture',hc_appl:'Appliances',hc_light:'Lights',hc_wall:'Wall art',hc_deco:'Decor',hc_wallp:'Wallpaper',hc_floor:'Floors',hc_inv:'Storage',coinGain:n=>`+${n} 🪙`,lvBonus:n=>`Level-up bonus +🪙${n}`,
  frameNow:n=>`${n} frame`,frameNext:(n,l)=>`${n} frame at level ${l}`,frames:'Character frames',goHouse:'🏠 Decorate my house',
