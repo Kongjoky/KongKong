@@ -452,6 +452,7 @@ html,body,button,.tmb,.tt,canvas,svg{touch-action:manipulation}
 .netspin{font-size:44px;animation:ldbob 1.2s ease-in-out infinite}
 .pctl{font-weight:900;color:#7a3df0}
 .choff{display:flex;flex-direction:column;align-items:center;gap:6px}
+.frintro{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}.frintro .frbig{font-size:54px}.frintro ul{text-align:left;font-weight:700;color:var(--muted);margin:0 0 6px}
 
 </style>
 </head>
@@ -2817,7 +2818,7 @@ function netMock(url){return new Promise((res,rej)=>{const ws=new WebSocket(url)
     login:()=>call({op:'login',uid:sessionStorage.getItem('kk_mock_uid')}).then(m=>{sessionStorage.setItem('kk_mock_uid',m.uid);return m.uid}),
     set:(p,v)=>call({op:'set',p,v}),update:(p,v)=>call({op:'update',p,v}),remove:p=>call({op:'remove',p}),key:()=>'k'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),
     get:p=>call({op:'get',p}).then(m=>m.v),on:(p,cb)=>sub(p,'value',cb),added:(p,cb,n)=>sub(p,'added',cb,n),onDisc:(p,v)=>call({op:'onDisc',p,v}),conn:cb=>cb(true),delUser:()=>null})})}
-async function netStart(){if(NET.st==='on'||NET.st==='loading'||PR.netOff)return;NET.st='loading';netBadge();
+async function netStart(){if(NET.st==='on'||NET.st==='loading'||!PR.netOn)return;NET.st='loading';netBadge();
   try{DB=NETQ.get('mock')?await netMock(NETQ.get('mock')):await netFirebase();NET.uid=await DB.login();NET.st='on'}catch(e){console.warn('net off',e);NET.st='off';netBadge();return}
   NET.t0=Date.now()-5000;try{await netCode()}catch(e){console.warn('code',e)}
   netPresence();netListen();netSync();setInterval(netSync,15000);netStatsLoad();setInterval(netStatsLoad,600000);netBadge();netRefresh()}
@@ -2858,7 +2859,8 @@ function netBadge(){const b=$('#frBtn');if(!b)return;const on=Object.keys(NET.fr
 function netRefresh(){if(!$('#lobby').classList.contains('on')||!history.state)return;clearTimeout(NET._rt);NET._rt=setTimeout(()=>{const v=history.state&&history.state.v;if(v==='friends')friendsView();},120)}
 /* ---------- 친구 화면 ---------- */
 function friendsView(){const sc=$('#lobby');const keep=document.activeElement&&document.activeElement.id==='frCode'?$('#frCode').value:null;sc.innerHTML='';sc.appendChild(topBar(t('friends'),'👫'));const wrap=el('div','frwrap');
-  if(NET.st!=='on'){wrap.appendChild(el('div','card frcard center',`<p>${esc(NET.st==='loading'?t('netLoading'):t('netOff'))}</p>`));if(NET.st!=='loading'){const b=el('button','btn pri',esc(t('netRetry')));b.onclick=()=>{PR.netOff=false;savePR();netStart();later(friendsView,1500)};wrap.lastChild.appendChild(b)}sc.appendChild(wrap);return show('lobby')}
+  if(!PR.netOn){const c=el('div','card frcard frintro');c.innerHTML=`<div class="frbig">👫</div><h3>${esc(t('netIntroT'))}</h3><p>${esc(t('netIntro'))}</p><ul>${t('netIntroL').map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;const b=el('button','btn pri big',esc(t('netIntroBtn')));b.onclick=()=>{if(!netAdult())return;PR.netOn=true;savePR();netStart();setTimeout(friendsView,300);setTimeout(friendsView,2500)};c.appendChild(b);wrap.appendChild(c);sc.appendChild(wrap);return show('lobby')}
+  if(NET.st!=='on'){wrap.appendChild(el('div','card frcard center',`<p>${esc(NET.st==='loading'?t('netLoading'):t('netOff'))}</p>`));if(NET.st!=='loading'){const b=el('button','btn pri',esc(t('netRetry')));b.onclick=()=>{netStart();setTimeout(friendsView,1500)};wrap.lastChild.appendChild(b)}else setTimeout(()=>{if(history.state&&history.state.v==='friends')friendsView()},1500);sc.appendChild(wrap);return show('lobby')}
   if(!PR.name){const c=el('div','card frcard');c.innerHTML=`<h3>${esc(t('frNameAsk'))}</h3><div class="row"><input id="frNm" maxlength="10" placeholder="${esc(t('frNamePh'))}"><button class="btn pri" id="frNmOk">${esc(t('ldSave'))}</button></div>`;wrap.appendChild(c);
     sc.appendChild(wrap);show('lobby');$('#frNmOk').onclick=()=>{const v=chatClean($('#frNm').value).replace(/[🔒♥]/g,'').trim().slice(0,10);if(!v)return;PR.name=v;savePR();renderHud();netSync();friendsView()};return}
   const me=el('div','card frme');me.innerHTML=`<div class="frav">${avatarF()}</div><div class="frinfo"><b>${esc(myName())}</b><span class="muted">Lv.${lvInfo().l}</span><div class="frcode"><small>${esc(t('frMyCode'))}</small><code>${esc(NET.code||'······')}</code><button class="btn sm" id="frCopy">📋 ${esc(t('frCopy'))}</button></div></div>`;wrap.appendChild(me);
@@ -2897,7 +2899,7 @@ async function netDeleteAll(){if(!confirm(t('frDelQ')))return;if(!netAdult())ret
   try{for(const fid of Object.keys(NET.fr))await netUnfriend(fid).catch(()=>{});
     const ups={['profiles/'+u]:null,['status/'+u]:null,['inbox/'+u]:null,['visits/'+u]:null,['blocks/'+u]:null,['invites/'+u]:null,['requests/'+u]:null,['friends/'+u]:null};if(NET.code)ups['codes/'+NET.code]=null;
     for(const id of SOLO_IDS)ups['stats/'+id+'/'+u]=null;await DB.update('',ups);try{await DB.delUser()}catch(e){}
-    PR.netOff=true;savePR();toast(t('frDeleted'));setTimeout(()=>location.reload(),1200)}catch(e){console.warn(e);toast(t('frFail'))}}
+    PR.netOn=false;PR.chatOn=false;savePR();toast(t('frDeleted'));setTimeout(()=>location.reload(),1200)}catch(e){console.warn(e);toast(t('frFail'))}}
 /* ---------- 채팅 ---------- */
 function chatView(fid){if(NET.st!=='on'||!NET.fr[fid])return nav('friends',null,true);const sc=$('#lobby');sc.innerHTML='';const p=NET.prof[fid]||{};sc.appendChild(topBar(netName(p),'💬'));
   const wrap=el('div','chwrap');wrap.innerHTML=`<div class="chlist" id="chList"></div><div class="chemo">${['👋','😀','😂','❤️','👍','🎉','😮','😢','🙏','🏆'].map(e=>`<button data-e="${e}">${e}</button>`).join('')}</div>
@@ -2974,10 +2976,11 @@ function netInvitePop(){if(NET.st!=='on'||$('#ov')&&$('#ov').classList.contains(
 /* 시작 */
 {const b=document.createElement('button');b.id='frBtn';b.className='frbtn off';b.type='button';b.setAttribute('aria-label','Friends');b.innerHTML='👫<b style="display:none"></b><i style="display:none"></i>';const hud=$('#hud');if(hud)hud.after(b);b.onclick=()=>{pop();nav('friends')}}
 window.addEventListener("online",()=>setTimeout(netStart,800));
-setTimeout(()=>{if(navigator.onLine!==false)netStart()},NETQ.get('mock')?200:1500);
+setTimeout(()=>{if(PR.netOn&&navigator.onLine!==false)netStart()},NETQ.get('mock')?200:1500);
 
 /* 새 기능 문구 */
 Object.assign(T.ko,{
+ netIntroT:'친구 기능',netIntro:'친구 코드를 주고받은 친구와 함께 게임하고, 집에 놀러 가고, 이모티콘을 주고받을 수 있어요. 켜면 아래 정보가 친구들에게 보이도록 서버에 저장돼요.',netIntroL:['닉네임, 콩 캐릭터 모습, 레벨, 집 꾸미기','접속 중인지와 하고 있는 게임','게임별 단계 (순위 계산용)'],netIntroBtn:'👪 부모님 확인 후 켜기',
  friend:'친구',friends:'친구',agoNow:'방금',agoMin:n=>`${n}분 전`,agoHour:n=>`${n}시간 전`,agoDay:n=>`${n}일 전`,frReqNew:n=>`📨 ${n}이(가) 친구 신청을 했어요!`,visNew:(n,e)=>`${e} ${n}이(가) 우리 집에 놀러 왔어요!`,frOnline:n=>`🟢 ${n}이(가) 들어왔어요`,
  netLoading:'친구 서버에 연결하고 있어요…',netOff:'인터넷에 연결되면 친구 기능을 쓸 수 있어요.',netRetry:'다시 연결하기',frNameAsk:'친구들에게 보일 이름을 정해요',frNamePh:'이름 (10자까지)',frMyCode:'내 친구 코드',frCopy:'코드 보내기',frCopied:'친구 코드를 복사했어요',frShareTx:c=>`콩콩 파티게임에서 친구 해요! 내 친구 코드: ${c}`,
  frAdd:'친구 추가',frCodePh:'친구 코드 6자리',frSend:'친구 신청',frReqs:'받은 친구 신청',frAccept:'수락',frDecline:'거절',frList:'내 친구',frNone:'아직 친구가 없어요. 친구 코드를 주고받아 친구를 맺어요!',frOn:'접속 중',frPlaying:n=>`${n} 하는 중`,frPending:'친구가 수락하기를 기다리는 중',
@@ -3017,6 +3020,7 @@ Object.assign(T.ko,{
  spTime:'외우는 시간',spSec:n=>`${n}초`,spMin:'1분',spCredit:'그림: Wikimedia Commons (퍼블릭 도메인 명화)',spLoading:'명화를 불러오는 중…',spFail:'그림을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.',spRetry:'다른 그림으로 다시',
  spMemo:'그림을 잘 기억하세요!',spFind:'달라진 곳을 모두 찾아 누르세요',spTap:'바뀐 곳을 누르세요',spReady:'다 외웠어요',spHint:n=>`힌트 (${n})`,spGive:'정답 보기',spOrig:'원래 그림 보기',spChanged:'바뀐 그림 보기',spNext:'다음 그림'});
 Object.assign(T.en,{
+ netIntroT:'Friends',netIntro:'Play games with friends you swapped codes with, visit their houses and send emoji. Turning this on stores the following on the server so your friends can see it.',netIntroL:['Nickname, bean character, level and house','Whether you are online and which game you are playing','Your level in each game (for rankings)'],netIntroBtn:'👪 Grown-up: turn on',
  friend:'Friend',friends:'Friends',agoNow:'just now',agoMin:n=>`${n} min ago`,agoHour:n=>`${n} h ago`,agoDay:n=>`${n} d ago`,frReqNew:n=>`📨 ${n} sent you a friend request!`,visNew:(n,e)=>`${e} ${n} visited your house!`,frOnline:n=>`🟢 ${n} is online`,
  netLoading:'Connecting to the friends server…',netOff:'Friends work when you are online.',netRetry:'Try again',frNameAsk:'Pick the name your friends will see',frNamePh:'Name (up to 10 letters)',frMyCode:'My friend code',frCopy:'Send code',frCopied:'Friend code copied',frShareTx:c=>`Be my friend in Kong Kong Party Game! My friend code: ${c}`,
  frAdd:'Add a friend',frCodePh:'6-letter friend code',frSend:'Send request',frReqs:'Friend requests',frAccept:'Accept',frDecline:'Decline',frList:'My friends',frNone:'No friends yet. Swap friend codes to become friends!',frOn:'Online',frPlaying:n=>`playing ${n}`,frPending:'Waiting for your friend to accept',
