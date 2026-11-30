@@ -2802,7 +2802,7 @@ function chatClean(s){s=String(s||'').replace(/[\u0000-\u001f\u007f]/g,' ').repl
 /* ---------- 서버 연결 (Firebase, 또는 시험용 가짜 서버) ---------- */
 function netLoadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
 async function netFirebase(){await netLoadScript('fb.js');const F=window.KKFB;const app=F.initializeApp(FB_CFG);
-  const auth=NETQ.get('net')==='t2'?F.initializeAuth(app,{persistence:F.inMemoryPersistence}):F.getAuth(app);const db=F.getDatabase(app);const R=p=>F.ref(db,p);
+  const auth=NETQ.get('net')==='t2'?F.initializeAuth(app,{persistence:F.inMemoryPersistence}):F.getAuth(app);const db=F.getDatabase(app);const R=p=>p?F.ref(db,p):F.ref(db);
   const err=p=>e=>console.warn('net',p,e&&e.message);
   return {TS:F.serverTimestamp(),
     login:()=>new Promise((res,rej)=>{const un=F.onAuthStateChanged(auth,u=>{if(u){un();res(u.uid)}else F.signInAnonymously(auth).catch(rej)})}),
