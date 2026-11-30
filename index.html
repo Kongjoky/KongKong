@@ -451,6 +451,7 @@ html,body,button,.tmb,.tt,canvas,svg{touch-action:manipulation}
 #play{position:relative}.netov{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:rgba(245,242,255,.78);backdrop-filter:blur(3px)}.netov .card{padding:22px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;max-width:340px}
 .netspin{font-size:44px;animation:ldbob 1.2s ease-in-out infinite}
 .pctl{font-weight:900;color:#7a3df0}
+.choff{display:flex;flex-direction:column;align-items:center;gap:6px}
 
 </style>
 </head>
@@ -2876,13 +2877,13 @@ function friendsView(){const sc=$('#lobby');const keep=document.activeElement&&d
     mk('⋯','','',()=>netFriendMenu(fid));row.appendChild(btns);list.appendChild(row)});
   wrap.appendChild(list);
   const par=el('div','card frcard frpar');par.innerHTML=`<h3>👪 ${esc(t('frParent'))}</h3><p class="muted">${esc(t('frSafe'))}</p>`;const rowp=el('div','row');
-  const ch=el('button','btn sm',esc(PR.chatOff?t('frChatTurnOn'):t('frChatTurnOff')));ch.onclick=()=>{if(PR.chatOff){if(!netAdult())return;PR.chatOff=false}else PR.chatOff=true;savePR();pop();friendsView()};
+  const ch=el('button','btn sm',esc(PR.chatOn?t('frChatTurnOff'):t('frChatTurnOn')));ch.onclick=()=>{if(!PR.chatOn){if(!netAdult())return;PR.chatOn=true}else PR.chatOn=false;savePR();pop();friendsView()};
   const del=el('button','btn sm',esc(t('frDelAll')));del.onclick=netDeleteAll;rowp.append(ch,del);par.appendChild(rowp);wrap.appendChild(par);
   sc.appendChild(wrap);show('lobby');
   $('#frCopy').onclick=()=>{pop();const txt=t('frShareTx',NET.code||'');if(navigator.share)navigator.share({text:txt}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(NET.code||'').then(()=>toast(t('frCopied')),()=>{})};
   const ci=$('#frCode');if(keep!==null){ci.value=keep;ci.focus()}ci.oninput=()=>{ci.value=ci.value.toUpperCase().replace(/[^A-Z0-9]/g,'')};
   $('#frAddBtn').onclick=()=>netAddFriend(ci.value)}
-function netAdult(){const a=4+(Math.random()*5|0),b=6+(Math.random()*4|0),r=prompt(t('frAdultQ',a,b));if(r===null)return false;if(+r===a*b)return true;buzz();toast(t('frAdultNo'));return false}
+function netAdult(){const a=12+(Math.random()*14|0),b=6+(Math.random()*4|0),r=prompt(t('frAdultQ',a,b));if(r===null)return false;if(+r===a*b)return true;buzz();toast(t('frAdultNo'));return false}
 async function netAddFriend(code){code=String(code||'').toUpperCase().trim();if(code.length!==6)return toast(t('frCodeBad'));if(code===NET.code)return toast(t('frSelf'));
   try{const uid=await DB.get('codes/'+code);if(!uid)return toast(t('frNotFound'));if(NET.fr[uid])return toast(t('frAlready'));
     if(NET.req[uid])return netAccept(uid);
@@ -2900,9 +2901,10 @@ async function netDeleteAll(){if(!confirm(t('frDelQ')))return;if(!netAdult())ret
 /* ---------- 채팅 ---------- */
 function chatView(fid){if(NET.st!=='on'||!NET.fr[fid])return nav('friends',null,true);const sc=$('#lobby');sc.innerHTML='';const p=NET.prof[fid]||{};sc.appendChild(topBar(netName(p),'💬'));
   const wrap=el('div','chwrap');wrap.innerHTML=`<div class="chlist" id="chList"></div><div class="chemo">${['👋','😀','😂','❤️','👍','🎉','😮','😢','🙏','🏆'].map(e=>`<button data-e="${e}">${e}</button>`).join('')}</div>
-    ${PR.chatOff?`<p class="muted center">${esc(t('chOffNote'))}</p>`:`<div class="chin"><input id="chTx" maxlength="200" placeholder="${esc(t('chPh'))}" autocomplete="off"><button class="btn pri" id="chSend">${esc(t('chSend'))}</button></div>`}<p class="muted chsafe">🔒 ${esc(t('chSafe'))}</p>`;
+    ${!PR.chatOn?`<div class="center choff"><p class="muted">${esc(t('chOffNote'))}</p><button class="btn sm" id="chOnBtn">👪 ${esc(t('frChatTurnOn'))}</button></div>`:`<div class="chin"><input id="chTx" maxlength="200" placeholder="${esc(t('chPh'))}" autocomplete="off"><button class="btn pri" id="chSend">${esc(t('chSend'))}</button></div>`}<p class="muted chsafe">🔒 ${esc(t('chSafe'))}</p>`;
   sc.appendChild(wrap);show('lobby');chatPaint(fid);netMarkRead(fid);
   wrap.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>chatSend(fid,b.dataset.e));
+  {const ob=$('#chOnBtn');if(ob)ob.onclick=()=>{if(!netAdult())return;PR.chatOn=true;savePR();chatView(fid)}}
   const tx=$('#chTx');if(tx){const go=()=>{const v=tx.value;tx.value='';chatSend(fid,v)};$('#chSend').onclick=go;tx.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)go()}}}
 function chatPaint(fid){const box=$('#chList');if(!box)return;const L=NET.msgs[fid]||[];
   box.innerHTML=L.length?L.map(m=>`<div class="chm${m.f===NET.uid?' me':''}"><span>${esc(m.t)}</span><small>${esc(ago(m.at))}</small></div>`).join(''):`<p class="muted center">${esc(t('chEmpty'))}</p>`;box.scrollTop=box.scrollHeight}
@@ -2979,11 +2981,11 @@ Object.assign(T.ko,{
  friend:'친구',friends:'친구',agoNow:'방금',agoMin:n=>`${n}분 전`,agoHour:n=>`${n}시간 전`,agoDay:n=>`${n}일 전`,frReqNew:n=>`📨 ${n}이(가) 친구 신청을 했어요!`,visNew:(n,e)=>`${e} ${n}이(가) 우리 집에 놀러 왔어요!`,frOnline:n=>`🟢 ${n}이(가) 들어왔어요`,
  netLoading:'친구 서버에 연결하고 있어요…',netOff:'인터넷에 연결되면 친구 기능을 쓸 수 있어요.',netRetry:'다시 연결하기',frNameAsk:'친구들에게 보일 이름을 정해요',frNamePh:'이름 (10자까지)',frMyCode:'내 친구 코드',frCopy:'코드 보내기',frCopied:'친구 코드를 복사했어요',frShareTx:c=>`콩콩 파티게임에서 친구 해요! 내 친구 코드: ${c}`,
  frAdd:'친구 추가',frCodePh:'친구 코드 6자리',frSend:'친구 신청',frReqs:'받은 친구 신청',frAccept:'수락',frDecline:'거절',frList:'내 친구',frNone:'아직 친구가 없어요. 친구 코드를 주고받아 친구를 맺어요!',frOn:'접속 중',frPlaying:n=>`${n} 하는 중`,frPending:'친구가 수락하기를 기다리는 중',
- frChat:'채팅',frVisit:'놀러가기',frJoin:'같이 하기',frChallenge:'도전하기',frPlay:'같이 하기',frNotOn:n=>`${n}이(가) 지금 접속해 있지 않아요`,frParent:'부모님 설정',frSafe:'친구 코드를 서로 주고받은 친구하고만 대화하고 놀 수 있어요. 욕설과 전화번호·주소·링크는 자동으로 가려져요.',
+ frChat:'채팅',frVisit:'놀러가기',frJoin:'같이 하기',frChallenge:'도전하기',frPlay:'같이 하기',frNotOn:n=>`${n}이(가) 지금 접속해 있지 않아요`,frParent:'부모님 설정',frSafe:'친구 코드를 서로 주고받은 친구하고만 놀 수 있어요. 글자 채팅은 처음엔 꺼져 있고, 부모님이 켤 수 있어요. 욕설과 전화번호·주소·링크는 자동으로 가려져요.',
  frChatTurnOn:'💬 글자 채팅 켜기',frChatTurnOff:'💬 글자 채팅 끄기',frDelAll:'🗑️ 내 온라인 정보 모두 지우기',frAdultQ:(a,b)=>`어른 확인: ${a} × ${b} = ?`,frAdultNo:'답이 틀렸어요',frCodeBad:'친구 코드는 6자리예요',frSelf:'내 코드예요!',frNotFound:'그런 친구 코드가 없어요',frAlready:'이미 친구예요',frSent:'친구 신청을 보냈어요! 친구가 수락하면 친구가 돼요',
  frFail:'잠깐 연결이 안 됐어요. 다시 해 볼래요?',frNowFriends:'🎉 이제 친구가 됐어요!',frRemove:'친구 끊기',frBlock:'차단하기',frRemoveQ:n=>`${n}와(과) 친구를 끊을까요?`,frRemoved:'친구를 끊었어요',frBlockQ:n=>`${n}을(를) 차단할까요? 다시 친구 신청을 할 수 없어요.`,frBlocked:'차단했어요',
  frDelQ:'친구, 채팅, 순위 기록 등 내 온라인 정보를 모두 지울까요? 되돌릴 수 없어요. (게임 기록과 집은 이 폰에 그대로 남아요)',frDeleted:'온라인 정보를 모두 지웠어요',
- chOffNote:'부모님 설정으로 글자 채팅이 꺼져 있어요. 이모티콘은 보낼 수 있어요.',chPh:'메시지를 써요',chSend:'보내기',chSafe:'모르는 사람에게 이름, 학교, 주소, 전화번호를 알려주지 마세요. 기분 나쁜 말을 들으면 부모님께 말해요.',chEmpty:'첫 인사를 보내 봐요 👋',chFail:'메시지를 못 보냈어요. 친구가 수락했는지 확인해요',
+ chOffNote:'글자 채팅은 부모님이 켜 주셔야 쓸 수 있어요. 이모티콘은 지금도 보낼 수 있어요!',chPh:'메시지를 써요',chSend:'보내기',chSafe:'모르는 사람에게 이름, 학교, 주소, 전화번호를 알려주지 마세요. 기분 나쁜 말을 들으면 부모님께 말해요.',chEmpty:'첫 인사를 보내 봐요 👋',chFail:'메시지를 못 보냈어요. 친구가 수락했는지 확인해요',
  visTitle:n=>`${n}네 집`,visNone:'아직 집 정보가 없어요',visEmo:'놀러 온 김에 마음을 남겨요!',visTap:'방을 누르면 크게 볼 수 있어요',visWho:'놀러 온 친구들',visClear:'기록 지우기',frPickGame:n=>`${n}와(과) 무슨 게임을 할까요?`,
  netGone:'그 게임은 이미 끝났어요',netFull:'이미 다른 친구랑 하고 있어요',netStart:n=>`🎮 ${n}와(과) 게임 시작!`,netRematch:'🔄 새 판을 시작해요!',netLeft:n=>`${n}이(가) 나갔어요`,netVs:n=>`온라인 대전: 나 vs ${n}`,netWait:'기다리는 중',netWaitFor:n=>`${n}을(를) 기다리고 있어요…`,netWaitTx:'친구가 초대를 수락하면 바로 시작해요.',netNotOver:'판이 끝나면 다시 할 수 있어요',
  invTitle:(n,g)=>`${n}이(가) ${g} 같이 하재요!`,invYes:'같이 하기',invNo:'다음에',rank1:'1등 👑',rankOf:(n,r)=>`${n}명 중 ${r}등`,topPct:n=>`상위 ${n}%`,rankLine:(n,r)=>`${n}명 중 ${r}등`,
@@ -3018,11 +3020,11 @@ Object.assign(T.en,{
  friend:'Friend',friends:'Friends',agoNow:'just now',agoMin:n=>`${n} min ago`,agoHour:n=>`${n} h ago`,agoDay:n=>`${n} d ago`,frReqNew:n=>`📨 ${n} sent you a friend request!`,visNew:(n,e)=>`${e} ${n} visited your house!`,frOnline:n=>`🟢 ${n} is online`,
  netLoading:'Connecting to the friends server…',netOff:'Friends work when you are online.',netRetry:'Try again',frNameAsk:'Pick the name your friends will see',frNamePh:'Name (up to 10 letters)',frMyCode:'My friend code',frCopy:'Send code',frCopied:'Friend code copied',frShareTx:c=>`Be my friend in Kong Kong Party Game! My friend code: ${c}`,
  frAdd:'Add a friend',frCodePh:'6-letter friend code',frSend:'Send request',frReqs:'Friend requests',frAccept:'Accept',frDecline:'Decline',frList:'My friends',frNone:'No friends yet. Swap friend codes to become friends!',frOn:'Online',frPlaying:n=>`playing ${n}`,frPending:'Waiting for your friend to accept',
- frChat:'Chat',frVisit:'Visit',frJoin:'Join',frChallenge:'Challenge',frPlay:'Play',frNotOn:n=>`${n} isn't online right now`,frParent:'Parent settings',frSafe:'Kids can only chat and play with friends they swapped codes with. Bad words, phone numbers, addresses and links are hidden automatically.',
+ frChat:'Chat',frVisit:'Visit',frJoin:'Join',frChallenge:'Challenge',frPlay:'Play',frNotOn:n=>`${n} isn't online right now`,frParent:'Parent settings',frSafe:'Kids can only play with friends they swapped codes with. Text chat starts off and a grown-up can turn it on. Bad words, phone numbers, addresses and links are hidden automatically.',
  frChatTurnOn:'💬 Turn text chat on',frChatTurnOff:'💬 Turn text chat off',frDelAll:'🗑️ Delete all my online data',frAdultQ:(a,b)=>`Grown-up check: ${a} × ${b} = ?`,frAdultNo:'That answer is not right',frCodeBad:'Friend codes have 6 letters',frSelf:"That's your own code!",frNotFound:'No one has that friend code',frAlready:'You are already friends',frSent:'Request sent! You become friends when they accept',
  frFail:'Could not connect just now. Try again?',frNowFriends:'🎉 You are friends now!',frRemove:'Unfriend',frBlock:'Block',frRemoveQ:n=>`Unfriend ${n}?`,frRemoved:'Unfriended',frBlockQ:n=>`Block ${n}? They won't be able to send you requests again.`,frBlocked:'Blocked',
  frDelQ:'Delete all your online data (friends, chats, rankings)? This cannot be undone. Your games and house stay on this phone.',frDeleted:'All your online data was deleted',
- chOffNote:'Text chat is turned off in parent settings. You can still send emoji.',chPh:'Write a message',chSend:'Send',chSafe:"Never share your name, school, address or phone number with people you don't know. If someone says something mean, tell a grown-up.",chEmpty:'Say hi 👋',chFail:"Couldn't send. Check that your friend accepted",
+ chOffNote:'A grown-up needs to turn on text chat. You can send emoji right now!',chPh:'Write a message',chSend:'Send',chSafe:"Never share your name, school, address or phone number with people you don't know. If someone says something mean, tell a grown-up.",chEmpty:'Say hi 👋',chFail:"Couldn't send. Check that your friend accepted",
  visTitle:n=>`${n}'s house`,visNone:'No house to see yet',visEmo:'Leave a little love while you visit!',visTap:'Tap a room to see it up close',visWho:'Friends who visited',visClear:'Clear',frPickGame:n=>`What do you want to play with ${n}?`,
  netGone:'That game has already ended',netFull:'They are already playing with someone else',netStart:n=>`🎮 Game on with ${n}!`,netRematch:'🔄 New round!',netLeft:n=>`${n} left the game`,netVs:n=>`Online: me vs ${n}`,netWait:'waiting',netWaitFor:n=>`Waiting for ${n}…`,netWaitTx:'The game starts as soon as your friend accepts.',netNotOver:'You can play again when this round ends',
  invTitle:(n,g)=>`${n} wants to play ${g} with you!`,invYes:"Let's play",invNo:'Not now',rank1:'#1 👑',rankOf:(n,r)=>`#${r} of ${n}`,topPct:n=>`Top ${n}%`,rankLine:(n,r)=>`#${r} of ${n} players`,
