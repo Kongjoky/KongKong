@@ -539,6 +539,7 @@ body.wmfull{overflow:hidden}
 .jgset .optrow.setup{flex-direction:column;gap:4px}.jgset .optrow.setup .ol{width:auto;padding-top:0}
 .jgset .jgline{flex-direction:column;align-items:flex-start;gap:4px}.jgset .jgline b{width:auto}
 .jgset .row.sm .pill{padding:6px 9px;font-size:13px}
+.tile .lvb{position:static;order:5;margin-top:5px;font-size:11.5px;padding:2px 9px;background:#f4f0ff;box-shadow:none;white-space:nowrap}
 
 </style>
 </head>
@@ -3551,8 +3552,8 @@ async function netStatsLoad(){if(NET.st!=='on')return;try{NET.stats=(await DB.ge
 const RTIER=[[1,'👑','왕관','Crown'],[5,'💎','다이아','Diamond'],[15,'🏆','트로피','Trophy'],[35,'⭐','별','Star'],[60,'🥇','금메달','Gold'],[80,'🥈','은메달','Silver'],[100,'🥉','동메달','Bronze']];
 const rTier=top=>RTIER.find(r=>top<=r[0])||RTIER[RTIER.length-1];
 function netPct(){const s=NET.stats||{};NET.pct={};for(const id of SOLO_IDS){const m=Object.assign({},s[id]||{});if(NET.uid)m[NET.uid]=glv(id);const vals=Object.values(m).filter(v=>typeof v==='number');if(!vals.length)continue;const me=glv(id),above=vals.filter(v=>v>me).length;NET.pct[id]={n:vals.length,rank:above+1,top:Math.min(100,Math.max(1,Math.ceil(above/vals.length*100)))}}}
-function pctLabel(id){if(typeof NET==='undefined'||!NET||!NET.pct)return '';const p=NET.pct[id];if(!p)return '';return rTier(p.top)[1]+' '+t('topPct',p.top)}
-function pctLine(id){if(typeof NET==='undefined'||!NET||!NET.pct)return '';const p=NET.pct[id];if(!p)return '';const r=rTier(p.top);return `${r[1]} ${t('topPct',p.top)} · ${isEN()?r[3]:r[2]}`}
+function pctLabel(id){if(typeof NET==='undefined'||!NET||!NET.pct)return '';const p=NET.pct[id];if(!p)return '';return p.top+'%'+rTier(p.top)[1]}
+function pctLine(id){if(typeof NET==='undefined'||!NET||!NET.pct)return '';const p=NET.pct[id];if(!p)return '';const r=rTier(p.top);return `${p.top}%${r[1]} · ${isEN()?r[3]:r[2]}`}
 /* ---------- 실시간 듣기 ---------- */
 function netListen(){const u=NET.uid;
   DB.on('friends/'+u,v=>{const ids=Object.keys(v||{});for(const id of Object.keys(NET.fr))if(!ids.includes(id))netUnwatch(id);ids.forEach(id=>{if(!NET.fr[id])netWatch(id)});netBadge();netRefresh()});
