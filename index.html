@@ -541,6 +541,12 @@ body.wmfull{overflow:hidden}
 .jgset .row.sm .pill{padding:6px 9px;font-size:13px}
 .tile .lvb{position:static;order:5;margin-top:5px;font-size:11.5px;padding:2px 9px;background:#f4f0ff;box-shadow:none;white-space:nowrap}
 
+.msrow.tap{cursor:pointer;transition:transform .12s,background .12s}.msrow.tap:active{transform:scale(.98);background:#ece6ff}
+.msarr{flex:none;font-size:24px;line-height:1;font-weight:800;color:#9b8ae6;margin-left:-2px}
+.mstap{text-align:center;font-size:13px;margin:10px 0 0}
+.tile.msglow{animation:msglow .85s ease 3 both}
+@keyframes msglow{0%,100%{box-shadow:var(--shadow);transform:none}50%{box-shadow:0 0 0 4px rgba(124,92,255,.55),0 12px 28px rgba(124,92,255,.32);transform:translateY(-3px)}}
+
 </style>
 </head>
 <body>
@@ -822,10 +828,10 @@ function renderTiles(){
     const list=all.filter(g=>{if(!q)return true;const hay=(g.name.ko+' '+(g.name.en||'')+' '+g.id).toLowerCase();return hay.includes(q)});
     const numbered=all.map(g=>[g,cat==='tool'?String.fromCharCode(65+letter++):String(++no)]);
     if(!list.length)return;any=true;
-    const h=el('div','sect',`<h2>${esc(t(key))}</h2><span>${list.length}</span>`);box.appendChild(h);
-    const grid=el('div','grid');
+    const h=el('div','sect',`<h2>${esc(t(key))}</h2><span>${list.length}</span>`);h.dataset.cat=cat;box.appendChild(h);
+    const grid=el('div','grid');grid.dataset.cat=cat;
     numbered.filter(([g])=>list.includes(g)).forEach(([g,label],k)=>{const b=el('button','tile',`<span class="no">${label}</span>${isSolo()?`<span class="lvb">Lv.${glv(g.id)}${pctLabel(g.id)?` · ${esc(pctLabel(g.id))}`:''}</span>`:''}<span class="ic${/[ㄱ-ㅎ]/.test(g.ic)?' txt':''}">${g.ic}</span><span class="nm">${esc(gname(g))}</span>`);
-      b.style.setProperty('--tint',TINTS[(k+si*3)%TINTS.length]);b.onclick=()=>{pop();g.tool?nav('tool',g.id):nav('lobby',g.id)};grid.appendChild(b)});
+      b.dataset.g=g.id;b.style.setProperty('--tint',TINTS[(k+si*3)%TINTS.length]);b.onclick=()=>{pop();g.tool?nav('tool',g.id):nav('lobby',g.id)};grid.appendChild(b)});
     box.appendChild(grid)});
   if(!any)box.appendChild(el('div','card empty',esc(t('none'))));
 }
@@ -1078,7 +1084,7 @@ function tool(g){
 
 /* ================= 오목 ================= */
 const N=15,DIRS=[[1,0],[0,1],[1,1],[1,-1]];let O=null;
-function omokNew(){const so=SES&&SES.solo,L=so?SES.lv:0,Dd=so?soloDiff(L):0;O={b:Array(N*N).fill(0),turn:1,moves:[],over:false,win:null,mode:SES&&SES.net?'net':so?'cpu':S.om.mode,level:so?(Dd<=1?'baby':Dd<=2?'easy':Dd<=4?'normal':'hard'):S.om.level,human:SES&&SES.net?SES.net.seat:S.om.first==='me'?1:2,busy:false};if(O.mode==='cpu'&&O.human===2){O.b[7*N+7]=1;O.moves.push(7*N+7);O.turn=2}}
+function omokNew(){const so=SES&&SES.solo,L=so?SES.lv:0,Dd=so?aiDiff(L):0;O={b:Array(N*N).fill(0),turn:1,moves:[],over:false,win:null,mode:SES&&SES.net?'net':so?'cpu':S.om.mode,level:so?(Dd<=1?'baby':Dd<=2.5?'easy':Dd<=4.5?'normal':'hard'):S.om.level,st:so?Dd:0,human:SES&&SES.net?SES.net.seat:S.om.first==='me'?1:2,busy:false};if(O.mode==='cpu'&&O.human===2){O.b[7*N+7]=1;O.moves.push(7*N+7);O.turn=2}}
 function pname(c){if(O.mode==='net')return c===O.human?t('me'):netOpp();if(O.mode==='cpu')return c===O.human?t('me'):t('cpu');return c===1?`${teamName(0)}`:`${teamName(1)}`}
 function omokShow(){
   const sc=gameBar();
@@ -1111,15 +1117,24 @@ function lineStr(i,dx,dy,col){let s='';const x0=i%N,y0=i/N|0;for(let k=-5;k<=5;k
 function dirScore(s){let best=0;for(const [p,v] of PATS){if(v<=best)continue;let j=s.indexOf(p);while(j!==-1){if(j<=5&&j+p.length>5){best=v;break}j=s.indexOf(p,j+1)}}return best}
 function cellScore(i,col){let s=0;for(const [dx,dy] of DIRS)s+=dirScore(lineStr(i,dx,dy,col));return s}
 function candidates(){const c=new Set();O.b.forEach((v,i)=>{if(!v)return;const x=i%N,y=i/N|0;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){const nx=x+dx,ny=y+dy;if(nx>=0&&ny>=0&&nx<N&&ny<N&&!O.b[ny*N+nx])c.add(ny*N+nx)}});if(!c.size)c.add(7*N+7);return [...c]}
-function aiMove(me){
+function aiMove(me){if(O.st)return aiSolo(me,O.st);
   const opp=3-me,lv=O.level,W={baby:.3,easy:.55,normal:.9,hard:1}[lv];
   let scored=candidates().map(i=>{const x=i%N,y=i/N|0;return {i,v:cellScore(i,me)+cellScore(i,opp)*W-(Math.abs(x-7)+Math.abs(y-7))*.5}}).sort((a,b)=>b.v-a.v);
   if(lv==='baby'){if(Math.random()<.72)return rnd(scored.slice(0,12)).i;return scored[0].i}
-  if(lv==='easy'){const top=scored.filter(s=>s.v>=scored[0].v*.4).slice(0,6);if(scored[0].v<1e5&&Math.random()<.55)return rnd(top).i;return scored[0].i}
+  if(lv==='easy'){const top=scored.filter(s=>s.v>=scored[0].v-Math.abs(scored[0].v)*.6).slice(0,6);if(scored[0].v<1e5&&top.length&&Math.random()<.55)return rnd(top).i;return scored[0].i}
   if(lv==='hard'&&scored[0].v<1e5){scored=scored.slice(0,8).map(s=>{O.b[s.i]=me;let worst=0;for(const j of candidates()){const r=cellScore(j,opp)+cellScore(j,me)*.8;if(r>worst)worst=r}O.b[s.i]=0;return {i:s.i,v:s.v-.55*worst}}).sort((a,b)=>b.v-a.v)}
-  if(lv==='normal'){const close=scored.filter(s=>s.v>=scored[0].v*.92).slice(0,3);return rnd(close).i}
+  if(lv==='normal'){const close=scored.filter(s=>s.v>=scored[0].v-Math.abs(scored[0].v)*.08).slice(0,3);return close.length?rnd(close).i:scored[0].i}
   return scored[0].i;
 }
+/* 개인 모드 오목: 난이도(D)가 낮을수록 막을 곳을 놓치고, 다 이긴 수도 가끔 놓쳐요 */
+function aiSolo(me,D){const opp=3-me,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const mist=cl(.88-(D-1)*.2,.05,.88),W=Math.min(1,.3+(D-1)*.15),pool=Math.max(3,Math.round(15-D*2.2)),missWin=cl(.5-(D-1)*.35,0,.5),missBlock=cl(.6-(D-1)*.2,0,.6);
+  let sc=candidates().map(i=>{const x=i%N,y=i/N|0,a=cellScore(i,me),d=cellScore(i,opp);return {i,a,d,v:a+d*W-(Math.abs(x-7)+Math.abs(y-7))*.5}}).sort((p,q)=>q.v-p.v);
+  const win=sc.find(s=>s.a>=1e6);if(win&&Math.random()>=missWin)return win.i;
+  const must=sc.filter(s=>s.d>=1.1e4).sort((p,q)=>q.d-p.d)[0];if(must&&Math.random()>=missBlock)return must.i;
+  if(Math.random()<mist){const top=sc.filter(s=>s.i!==(must&&must.i)&&s.a<1e6).slice(0,pool);if(top.length)return rnd(top).i}
+  if(D>=6&&sc[0].v<1e5){sc=sc.slice(0,8).map(s=>{O.b[s.i]=me;let worst=0;for(const j of candidates()){const r=cellScore(j,opp)+cellScore(j,me)*.8;if(r>worst)worst=r}O.b[s.i]=0;return {i:s.i,v:s.v-.55*worst}}).sort((p,q)=>q.v-p.v)}
+  return sc[0].i}
 
 /* ================= 체스 ================= */
 function CHESS(){
@@ -1225,12 +1240,12 @@ function ab(depth,alpha,beta,ply){if(tick())return 0;const c=turn,chk=attacked(K
 function pick(L,score){let bi=0;for(let i=1;i<L.length;i++)if(score[i]>score[bi])bi=i;return L[bi]}
 function best(level,ms){const L=legal();if(!L.length)return null;if(L.length===1)return L[0];stopped=false;nodes=0;
   for(let i=L.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[L[i],L[j]]=[L[j],L[i]]}
-  if(level==='baby'){stopT=Date.now()+400;if(Math.random()<.5)return L[0];
+  if(level==='baby'){stopT=Date.now()+400;if(Math.random()<.6)return L[0];
     return pick(L,L.map(m=>{make(m);const v=-qs(-INF,INF,0);unmake(m);return v+(Math.random()*2-1)*650}))}
-  if(level==='easy'){stopT=Date.now()+600;if(Math.random()<.2)return L[0];
-    return pick(L,L.map(m=>{make(m);const v=-qs(-INF,INF,0);unmake(m);return v+(Math.random()*2-1)*220}))}
+  if(level==='easy'){stopT=Date.now()+600;if(Math.random()<.3)return L[0];
+    return pick(L,L.map(m=>{make(m);const v=-qs(-INF,INF,0);unmake(m);return v+(Math.random()*2-1)*300}))}
   if(level==='normal'){stopT=Date.now()+(ms||1500);const sc=[];
-    for(const m of L){make(m);const v=-ab(1,-INF,INF,1);unmake(m);if(stopped)break;sc.push(v+(Math.random()*2-1)*35)}
+    for(const m of L){make(m);const v=-ab(1,-INF,INF,1);unmake(m);if(stopped)break;sc.push(v+(Math.random()*2-1)*60)}
     return pick(L.slice(0,sc.length),sc)}
   stopT=Date.now()+(ms||2200);rootBest=null;let bm=L[0];lastDepth=0;
   for(let d=1;d<=7;d++){rootCur=null;const v=ab(d,-INF,INF,0);if(stopped)break;if(rootCur){bm=rootCur;rootBest=rootCur;lastDepth=d}if(Math.abs(v)>MATE-100)break}
@@ -1246,7 +1261,7 @@ const CE=CHESS();let CH=null,CW=null,CWok=true,CEF=null;
 const GLY=['','♟','♞','♝','♜','♛','♚'],gly=k=>GLY[k]+'︎';
 function chessNew(){if(CH&&CH.busy&&CW){try{CW.terminate()}catch(e){}CW=null}
   const h=S.ch.color==='r'?(Math.random()<.5?1:-1):S.ch.color==='b'?-1:1;CE.load(CSTART);const so=SES&&SES.solo,L=so?SES.lv:0;
-  const Dd=so?soloDiff(L):0;CH={ms:so?(Dd<=4?Math.round(400+Dd*150):Math.round(Math.min(2500,300+(Dd-4.5)*500))):0,mode:so?'cpu':S.ch.mode,level:so?(Dd<=1?'baby':Dd<=2?'easy':Dd<=4?'normal':'hard'):S.ch.level,human:h,flip:S.ch.mode==='cpu'&&h<0,sel:null,tg:null,last:null,anim:null,busy:false,res:null,promo:null,token:0};if(SES&&SES.net){CH.mode='net';CH.human=SES.net.seat===1?1:-1;CH.flip=CH.human<0;CH.ms=0}}
+  const Dd=so?aiDiff(L):0;CH={ms:so?(Dd<=4?Math.round(400+Dd*150):Math.round(Math.min(2500,300+(Dd-4.5)*500))):0,mode:so?'cpu':S.ch.mode,level:so?(Dd<=1?'baby':Dd<=2.5?'easy':Dd<=4.5?'normal':'hard'):S.ch.level,human:h,flip:S.ch.mode==='cpu'&&h<0,sel:null,tg:null,last:null,anim:null,busy:false,res:null,promo:null,token:0};if(SES&&SES.net){CH.mode='net';CH.human=SES.net.seat===1?1:-1;CH.flip=CH.human<0;CH.ms=0}}
 const cslot=c=>CH.mode!=='two'?(c===CH.human?0:1):(c>0?0:1);
 const cname=c=>CH.mode==='net'?(c===CH.human?t('me'):netOpp()):CH.mode==='cpu'?(c===CH.human?t('me'):t('cpu')):teamName(c>0?0:1);
 const cpuTurn=()=>CH.mode==='cpu'&&!CH.res&&CE.turn!==CH.human;
@@ -1355,6 +1370,9 @@ const onPlay=type=>SES&&SES.type===type&&$('#play').classList.contains('on');
 /* 힌트: 개인 모드에서는 게임마다 하루 1번만 (너무 쉽게 레벨이 오르지 않게) */
 /* 개인 모드 난이도: Lv1~5→1, 6~10→2, 11~20→3~3.5, 21~30→4~4.5 ... (5레벨마다 조금씩) */
 const soloDiff=L=>L<=5?1:L<=10?2:Math.min(10,3+Math.floor((L-11)/5)*.5);
+/* 실제 세기: 레벨표(soloDiff)보다 반 단계 약하게. 퍼즐은 레벨이 오르는 속도를 70%로 */
+const aiDiff=L=>L<=5?1:Math.max(1,soloDiff(L)-.75);
+const ezL=L=>L<=2?L:Math.round(2+(L-2)*.7);
 const HINT_MAX={sudoku:3,tangram:3};
 const hintUsedN=id=>{const v=(PR.hints||{})[id];if(!v)return 0;if(typeof v==='string')return v===dayKey()?1:0;return v.d===dayKey()?v.n:0};
 const hintLeft=id=>{if(!SES||!SES.solo)return 99;return Math.max(0,(HINT_MAX[id]||1)-hintUsedN(id))};
@@ -1854,8 +1872,8 @@ function ab(depth,a,be,pl){if(tick())return 0;if(depth<=0)return qs(a,be,0);cons
   if(!n)return inCheck(c)?-MATE+pl:0;if(pl===0)rootCur=bm;return best}
 function best(L){const ms=legal();if(!ms.length)return null;if(ms.length===1)return ms[0];stopped=false;nodes=0;
   for(let i=ms.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[ms[i],ms[j]]=[ms[j],ms[i]]}
-  if(L<=1&&Math.random()<.62)return ms[0];
-  if(L<=4){stopT=Date.now()+1500;const noise=[0,160,90,45,20][L],d=L<=2?0:1;let bi=0,bv=-INF;
+  if(L<=1&&Math.random()<.7)return ms[0];
+  if(L<=4){stopT=Date.now()+1500;const noise=[0,220,130,70,35][L],d=L<=2?0:1;let bi=0,bv=-INF;
     for(let i=0;i<ms.length;i++){const m=ms[i];make(m);const v=-(d?ab(d,-INF,INF,1):qs(-INF,INF,0))+(Math.random()*2-1)*noise;unmake(m);if(stopped)break;if(v>bv){bv=v;bi=i}}return ms[bi]}
   stopT=Date.now()+[0,0,0,0,0,500,800,1200,1700,2300,2800][Math.min(L,10)];rootBest=null;let bm=ms[0];
   for(let d=1;d<=8;d++){rootCur=null;const v=ab(d,-INF,INF,0);if(stopped)break;if(rootCur){bm=rootCur;rootBest=rootCur}if(Math.abs(v)>MATE-100)break}return bm}
@@ -1885,7 +1903,7 @@ MODES.janggi={
    const pk=v=>(!v||v==='rand')?rnd(JG_FM):v,my=S.jg.fm||JG_FM[0];let cf,hf;
    if(mode==='cpu'){const op=pk(S.jg.fm2||'rand');if(human>0){cf=my;hf=op}else{hf=my;cf=op}}else{cf=my;hf=(S.jg.fm2&&S.jg.fm2!=='rand')?S.jg.fm2:JG_FM[0]}
    if(SES.net){const rd=NET.rd||{},a=rd.fmH||JG_FM[0],b=rd.fmG||JG_FM[0];cf=rd.hs===1?a:b;hf=rd.hs===1?b:a}
-   JE.load(jgFen(cf,hf)+' w');JG={mode,human,flip:mode==='cpu'&&human<0,sel:null,tg:null,last:null,busy:false,res:null,token:0,lv:solo?Math.max(1,Math.floor(soloDiff(SES.lv))):(S.lv.janggi||3),note:''};if(SES.net){JG.mode='net';JG.human=SES.net.seat===1?1:-1;JG.flip=JG.human<0}SES.rec=SES.rec||[0,0]},
+   JE.load(jgFen(cf,hf)+' w');JG={mode,human,flip:mode==='cpu'&&human<0,sel:null,tg:null,last:null,busy:false,res:null,token:0,lv:solo?Math.max(1,Math.floor(aiDiff(SES.lv))):(S.lv.janggi||3),note:''};if(SES.net){JG.mode='net';JG.human=SES.net.seat===1?1:-1;JG.flip=JG.human<0}SES.rec=SES.rec||[0,0]},
  show(){jgShow()}};
 const SES_solo=()=>isSolo()&&true;
 const JG_FM=['마상상마','마상마상','상마상마','상마마상'];
@@ -1957,7 +1975,7 @@ function sdFull(){const g=new Array(81).fill(0);(function fill(i){if(i===81)retu
 function sdMake(L,D){const clues=D!=null?(D<=1?50:D<=2?46:Math.max(25,Math.round(42-(D-3)*4))):Math.max(23,[0,46,42,38,35,32,30,28,27,26,25][Math.min(L,10)]-Math.max(0,L-10));const sol=sdFull(),p=[...sol];let n=81;
   for(const i of shuffle([...Array(81).keys()])){if(n<=clues)break;const v=p[i];p[i]=0;if(sdSolve([...p],2)!==1)p[i]=v;else n--}return {p,sol}}
 MODES.sudoku={lobby(g,wrap,redo){if(!isSolo())lvPills(g,wrap,redo,true)},
- init(){const L=SES.solo?SES.lv:(S.lv.sudoku||3);const {p,sol}=sdMake(L,SES.solo?soloDiff(L):null);SD={L,p,sol,v:[...p],notes:Array.from({length:81},()=>new Set()),sel:-1,note:false,miss:0,hints:SES.solo?hintLeft('sudoku'):3,t0:Date.now(),done:false}},
+ init(){const L=SES.solo?SES.lv:(S.lv.sudoku||3);const {p,sol}=sdMake(L,SES.solo?aiDiff(L):null);SD={L,p,sol,v:[...p],notes:Array.from({length:81},()=>new Set()),sel:-1,note:false,miss:0,hints:SES.solo?hintLeft('sudoku'):3,t0:Date.now(),done:false}},
  show(){sdShow()}};
 function sdShow(){const sc=gameBar(`<span class="lvchip">Lv.${SD.L}</span>`);const w=el('div','sdk');
   const info=el('div','sdinfo',`<span>❌ ${SD.miss} / 3</span><span id="sdT">⏱ 0:00</span><span>💡 ${SD.hints}</span>`);w.appendChild(info);
@@ -2003,7 +2021,7 @@ function tmMake(L){const cols=6,rows=7,layers=Math.min(2+(L/2|0),5),kinds=Math.m
     if(canNew&&(!cont.length||Math.random()<pNew)){const used=new Set(open.keys());k=rnd([...Array(kinds).keys()].filter(i=>!used.has(i)))}else k=rnd(cont);
     tt.k=k;open.set(k,(open.get(k)||0)+1);occ++;if(open.get(k)===3){open.delete(k);occ-=3}left--}
   return tiles}
-MODES.tile={lobby(g,wrap,redo){if(!isSolo())lvPills(g,wrap,redo)},init(){const L=SES.solo?SES.lv:(S.lv.tile||5);TM={L,tiles:tmMake(L),tray:[],undo:1,done:false,last:null}},show(){tmShow()}};
+MODES.tile={lobby(g,wrap,redo){if(!isSolo())lvPills(g,wrap,redo)},init(){const L=SES.solo?SES.lv:(S.lv.tile||5);TM={L,tiles:tmMake(SES.solo?ezL(L):L),tray:[],undo:1,done:false,last:null}},show(){tmShow()}};
 function tmFree(tt){return !TM.tiles.some(o=>!o.gone&&o!==tt&&o.z>tt.z&&Math.abs(o.x-tt.x)<1&&Math.abs(o.y-tt.y)<1)}
 function tmShow(){const sc=gameBar(`<span class="lvchip">Lv.${TM.L}</span>`);const w=el('div','tmw');
   const left=TM.tiles.filter(x=>!x.gone).length;w.appendChild(el('div','sdinfo',`<span>🧩 ${left}</span><span>${esc(t('tmGoal'))}</span>`));
@@ -2022,7 +2040,7 @@ function tmTap(tt){if(TM.done||tt.gone||!tmFree(tt))return;if(TM.tray.length>=7)
 /* ================= 에어하키 ================= */
 let HK=null;
 MODES.hockey={lobby(g,wrap,redo){if(!isSolo()){wrap.appendChild(optBox(t('omMode'),pills(['cpu','two'],S.hk,v=>v==='cpu'?t('vsCpu'):t('vs2'),v=>{S.hk=v;saveS();redo()})));if(S.hk==='cpu')lvPills(g,wrap,redo)}},
- init(){const L=SES.solo?SES.lv:(S.lv.hockey||5);HK={L,D:SES.solo?soloDiff(L):L,two:!SES.solo&&S.hk==='two',W:360,H:600,goal:SES.solo?Math.round(130+Math.max(0,4-soloDiff(L))*16):130,s:[0,0],to:SES.solo?5:7,run:true,
+ init(){const L=SES.solo?SES.lv:(S.lv.hockey||5);HK={L,D:SES.solo?aiDiff(L):L,two:!SES.solo&&S.hk==='two',W:360,H:600,goal:SES.solo?Math.round(130+Math.max(0,4-aiDiff(L))*16):130,s:[0,0],to:SES.solo?5:7,run:true,
    puck:{x:180,y:300,vx:0,vy:0,r:15},me:{x:180,y:520,vx:0,vy:0,r:28,tx:180,ty:520},op:{x:180,y:80,vx:0,vy:0,r:28,tx:180,ty:80},pause:60,done:false,tok:Math.random()}},
  show(){hkShow()}};
 function hkShow(){const sc=gameBar(HK.two?'':`<span class="lvchip">Lv.${HK.L}</span>`);const w=el('div','hkw');
@@ -2068,7 +2086,7 @@ const WM_NE=['Wiggly','Squishy','Noodle','Jelly','Rainbow','Bolt','Cotton','Choc
 const WM_SK=[['#ff5c8a','#ffd1e0'],['#4f9dff','#d4e8ff'],['#ffb020','#fff0b8'],['#2fd08a','#c8f7df'],['#9b6bff','#e6dcff'],['#ff7a3d','#ffdcc8'],['#16c2d5','#c4f4fa'],['#e84393','#ffd1ea'],['#7ed957','#e6fbd9'],['#5c6bff','#d9ddff'],['#ff4d4d','#ffe08a'],['#00b894','#ffeaa7']];
 const WM_FOOD=['#ff6b9a','#ffd23f','#5fe0ff','#7dff8a','#b88cff','#ff9b4a','#ffffff','#ff5ce1'];
 MODES.worm={lobby(g,wrap,redo){if(!isSolo())lvPills(g,wrap,redo)},
- init(){const L=SES.solo?SES.lv:(S.lv.worm||5);WM=wmNew(L)},
+ init(){const L=SES.solo?SES.lv:(S.lv.worm||5);WM=wmNew(SES.solo?ezL(L):L);WM.disp=L},
  show(){wmShow()}};
 const wmR=m=>7+Math.sqrt(m)*1.15,wmLen=m=>Math.round(10+m*.85),WSP=5.2;
 function wmWorm(x,y,m,sk,name,bot,L){const a=Math.random()*6.283,m0=bot?3:m,n=wmLen(m0),pts=[];for(let i=0;i<n;i++)pts.push([x,y]);
@@ -2084,7 +2102,7 @@ function wmSpawnBot(W,i){let x,y,k=0;const far=Math.min(720,W.R*.62);do{[x,y]=wm
   W.worms.push(wmWorm(x,y,m,wskBot(),names[(i+W.worms.length*3)%names.length],true,L))}
 function wmFoodAt(W,x,y,v=1+Math.random()*1.6,c){W.food.push({x,y,v,r:3+v*1.6,c:c||WM_FOOD[Math.random()*WM_FOOD.length|0],ph:Math.random()*6})}
 function wmPower(W){const [x,y]=wmRand(W.R-150);W.pw.push({x,y,k:['mag','x2','spd'][Math.random()*3|0],ph:0})}
-function wmShow(){const sc=gameBar(`<span class="lvchip">Lv.${WM.L}</span>`);const w=el('div','wmw io');
+function wmShow(){const sc=gameBar(`<span class="lvchip">Lv.${WM.disp||WM.L}</span>`);const w=el('div','wmw io');
   w.innerHTML=`<div class="wmstage"><canvas id="wmc"></canvas><button class="wmboost" id="wmB" aria-label="boost">⚡</button><button class="wmx" id="wmX" aria-label="close">✕</button><div class="wmstart" id="wmS"><div class="wmlogo">🪱</div><b>${esc(t('wmTap'))}</b><p>${esc(t('wmGoal',WM.goal))}</p><small>${esc(t('wmHelp'))}</small></div></div>`;
   sc.appendChild(w);show('play');const cv=$('#wmc'),st=w.querySelector('.wmstage');
   const fit=()=>{const r=st.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);cv.style.width=r.width+'px';cv.style.height=r.height+'px';if(WM)WM.dpr=d};fit();addEventListener('resize',fit);
@@ -2194,7 +2212,7 @@ function ldMake(L){const W=Math.min(3+((L)/3|0),5),H=Math.min(3+((L+1)/3|0),6),s
     if(used.size>=steps-1||used.size>=Math.max(4,steps*.8)){const nodes=[...new Set(path)];const pts={};nodes.forEach(n=>{pts[n]=[(n%W+.5)/W+(Math.random()-.5)*.12/W,(((n/W)|0)+.5)/H+(Math.random()-.5)*.12/H]});
       return {W,H,pts,edges:[...used].map(s=>s.split('-').map(Number)),start,sol:path}}}
   return null}
-MODES.line={lobby(g,wrap,redo){if(!isSolo())lvPills(g,wrap,redo)},init(){const L=SES.solo?SES.lv:(S.lv.line||5);LD={L,...ldMake(L),path:[],done:false}},show(){ldShow()}};
+MODES.line={lobby(g,wrap,redo){if(!isSolo())lvPills(g,wrap,redo)},init(){const L=SES.solo?SES.lv:(S.lv.line||5);LD={L,...ldMake(SES.solo?ezL(L):L),path:[],done:false}},show(){ldShow()}};
 const ldKey=(a,b)=>a<b?a+'-'+b:b+'-'+a;
 function ldUsed(){const u=new Set();for(let i=1;i<LD.path.length;i++)u.add(ldKey(LD.path[i-1],LD.path[i]));return u}
 function ldPaint(){const sv=$('#ldsv');if(!sv)return;const used=ldUsed(),VW=1000,VH=+sv.dataset.h,P=n=>[LD.pts[n][0]*VW,LD.pts[n][1]*VH];let s='<defs><linearGradient id="ldg"><stop offset="0" stop-color="#6c4cf5"/><stop offset="1" stop-color="#ff4d8d"/></linearGradient></defs>';
@@ -2221,11 +2239,11 @@ let SP=null;
 MODES.spot={lobby(g,wrap,redo){if(!isSolo())wrap.appendChild(optBox(t('spTime'),pills([20,30,60],S.spT,v=>v===60?t('spMin'):t('spSec',v),v=>{S.spT=v;saveS();redo()})));wrap.appendChild(el('p','muted center small',esc(t('spCredit'))))},
  init(){const L=SES.solo?SES.lv:3;let seen=store.get('kk_sp',[]);let pool=PAINT.map((_,i)=>i).filter(i=>!seen.includes(i));if(!pool.length){seen=[];pool=PAINT.map((_,i)=>i)}
    const pi=rnd(pool);seen.push(pi);store.set('kk_sp',seen.slice(-20));
-   SP={L,pi,time:SES.solo?(L<=2?60:L<=4?30:20):S.spT,phase:'load',found:[],wrong:0,hints:SES.solo?hintLeft('spot'):3,reveal:false,cmp:false,tok:Math.random()};spLoad()},
+   SP={L,pi,time:SES.solo?(ezL(L)<=2?60:ezL(L)<=5?40:30):S.spT,phase:'load',found:[],wrong:0,hints:SES.solo?hintLeft('spot'):3,reveal:false,cmp:false,tok:Math.random()};spLoad()},
  show(){spShow()}};
 function spLoad(){const p=PAINT[SP.pi],tok=SP.tok,path=`${p[4]}/${p[5]}/960px-${p[5]}`;let tried=0;const im=new Image();im.crossOrigin='anonymous';
   im.onload=()=>{if(!SP||SP.tok!==tok)return;try{const A=document.createElement('canvas');A.width=im.naturalWidth;A.height=im.naturalHeight;A.getContext('2d').drawImage(im,0,0);
-      const B=document.createElement('canvas');B.width=A.width;B.height=A.height;B.getContext('2d').drawImage(A,0,0);SP.A=A;SP.B=B;SP.diffs=spMakeDiffs(A,B,SP.L,spSeeds(p[6]));SP.phase='memo';SP.t0=Date.now()}catch(e){SP.phase='fail'}if(onPlay('spot'))spShow()};
+      const B=document.createElement('canvas');B.width=A.width;B.height=A.height;B.getContext('2d').drawImage(A,0,0);SP.A=A;SP.B=B;SP.diffs=spMakeDiffs(A,B,SES.solo?ezL(SP.L):SP.L,spSeeds(p[6]));SP.phase='memo';SP.t0=Date.now()}catch(e){SP.phase='fail'}if(onPlay('spot'))spShow()};
   im.onerror=()=>{if(!SP||SP.tok!==tok)return;if(!tried++){im.src=IMGB2+path;return}SP.phase='fail';if(onPlay('spot'))spShow()};im.src=IMGB+path}
 function spSeeds(s){return s?s.split(';').map(x=>[x[0],...x.slice(1).split(',').map(Number)]):null}
 function spHsl(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b);let h=0,s=0;const l=(mx+mn)/2;if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h/=6}return [h,s,l]}
@@ -2348,14 +2366,14 @@ function tgIn(pt,poly){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i
 function tgFoot(poly){const xs=poly.map(p=>p[0]),ys=poly.map(p=>p[1]),out=new Set();
   for(let y=Math.floor(Math.min(...ys));y<Math.ceil(Math.max(...ys));y++)for(let x=Math.floor(Math.min(...xs));x<Math.ceil(Math.max(...xs));x++)for(const q of 'TRBL'){const c=TG_QC[q];if(tgIn([x+c[0],y+c[1]],poly))out.add(x+','+y+','+q)}return out}
 MODES.tangram={lobby(g,wrap,redo){if(!isSolo())lvPills(g,wrap,redo)},
- init(keep){const L=SES.solo?SES.lv:(S.lv.tangram||5);let fi;if(keep!==undefined)fi=keep;else if(SES.solo){const D=soloDiff(L),pool=D<=4?TG_FUN:TG_FUN.concat([0,1]);fi=pool[(L-1)%pool.length]}else{const pool=L<=2?TG_ORDER.slice(0,6):L<=5?TG_ORDER.slice(3,12):TG_ORDER.slice(6);fi=rnd(pool)}
-   const F=TGF[fi],mirror=SES.solo&&soloDiff(L)>=5&&L%2===0;const W=Math.max(...F.rows.map(r=>r.length)),H=F.rows.length;
+ init(keep){const L=SES.solo?SES.lv:(S.lv.tangram||5);let fi;if(keep!==undefined)fi=keep;else if(SES.solo){const D=aiDiff(L),pool=D<=4?TG_FUN:TG_FUN.concat([0,1]);fi=pool[(L-1)%pool.length]}else{const pool=L<=2?TG_ORDER.slice(0,6):L<=5?TG_ORDER.slice(3,12):TG_ORDER.slice(6);fi=rnd(pool)}
+   const F=TGF[fi],mirror=SES.solo&&aiDiff(L)>=5&&L%2===0;const W=Math.max(...F.rows.map(r=>r.length)),H=F.rows.length;
    const VW=Math.max(8,W+2),T=H+2,VH=T+4;
    const mx=(x,q)=>mirror?[W-1-x,{L:'R',R:'L'}[q]||q]:[x,q];
    const tx=Math.floor((VW-W)/2),ty=1;const tgt=new Set();
    F.rows.forEach((r,y)=>[...r].forEach((ch,x)=>{for(const q of {'#':'TRBL','.':'','a':'TL','b':'TR','c':'LB','d':'RB'}[ch]){const [X,Q]=mx(x,q);tgt.add((X+tx)+','+(y+ty)+','+Q)}}));
    const sol=F.sol.map(([t,qs])=>[t,qs.split(' ').map(s=>{const [x,y,q]=s.split(',');const [X,Q]=mx(+x,q);return (X+tx)+','+(+y+ty)+','+Q})]);
-   const hint=SES.solo?(soloDiff(L)<=1?7:soloDiff(L)<=2?4:soloDiff(L)<=3.5?2:0):(L<=2?7:L<=5?3:0);
+   const hint=SES.solo?(aiDiff(L)<=1?7:aiDiff(L)<=2?4:aiDiff(L)<=3.5?2:0):(L<=2?7:L<=5?3:0);
    /* 시작 위치: 화면 맨 아래 조각 칸(가로 8, 세로 4)에 서로 겹치지 않게 놓아요 */
    const ox=Math.floor((VW-8)/2);
    const lay=[['L',0,0,0,false],['L',2,6,2,false],['M',0,6,0,false],['Q',0,0,2,false],['P',0,2,2,false],['S',0,5,2,false],['S',2,8,3,false]];
@@ -2421,7 +2439,7 @@ function wsMake(L){const n=Math.min(12,[0,3,4,4,5,5,6,7,8,9,10,11][Math.min(L,11
     if(tubes.some(t=>t.length===cap&&t.every(c=>c===t[0])))continue;const r=wsSolvable(tubes.map(t=>t.slice()),cap,n<=8?60000:20000);if(r===false)continue;return {tubes,cap,n}}
   const tubes=[];for(let i=0;i<n;i++)tubes.push([...Array(cap)].map((_,k)=>(i+k)%n));tubes.push([],[]);return {tubes,cap,n}}
 MODES.water={lobby(g,wrap,redo){if(!isSolo())lvPills(g,wrap,redo,true)},
- init(){const L=SES.solo?SES.lv:(S.lv.water||3);const m=wsMake(L);WS={L,...m,start:m.tubes.map(t=>t.slice()),sel:-1,hist:[],moves:0,extra:SES.solo?hintLeft('water'):1,done:false,anim:null}},show(){wsShow()}};
+ init(){const L=SES.solo?SES.lv:(S.lv.water||3);const m=wsMake(SES.solo?ezL(L):L);WS={L,...m,start:m.tubes.map(t=>t.slice()),sel:-1,hist:[],moves:0,extra:SES.solo?hintLeft('water'):1,done:false,anim:null}},show(){wsShow()}};
 const WS_T=[130,210,120];/* 기울이기 · 붓기 · 돌아오기 (ms) */
 function wsDone(){return WS.tubes.every(t=>!t.length||(t.length===WS.cap&&t.every(c=>c===t[0])))}
 function wsFull(tb){return tb.length===WS.cap&&tb.every(c=>c===tb[0])}
@@ -2493,7 +2511,7 @@ function flMake(L){const N=Math.min(9,[0,5,5,6,6,7,7,8,8,9][Math.min(L,9)]||9);
   if(!ok){cuts.length=0;const len=Math.floor(N*N/k);for(let j=0;j<k;j++)cuts.push(j*len);cuts.push(N*N)}
   const segs=[];for(let j=0;j<cuts.length-1;j++)segs.push(path.slice(cuts[j],cuts[j+1]));
   const dots={};segs.forEach((sg,c)=>{dots[sg[0]]=c;dots[sg[sg.length-1]]=c});return {N,dots,segs,k:segs.length}}
-MODES.flow={lobby(g,wrap,redo){if(!isSolo())lvPills(g,wrap,redo)},init(){const L=SES.solo?SES.lv:(S.lv.flow||5);FL={L,...flMake(L),paths:{},cur:null,done:false}},show(){flShow()}};
+MODES.flow={lobby(g,wrap,redo){if(!isSolo())lvPills(g,wrap,redo)},init(){const L=SES.solo?SES.lv:(S.lv.flow||5);FL={L,...flMake(SES.solo?ezL(L):L),paths:{},cur:null,done:false}},show(){flShow()}};
 function flOwner(cell){for(const c in FL.paths)if(FL.paths[c].includes(cell))return +c;return -1}
 function flComplete(c){const p=FL.paths[c];if(!p||p.length<2)return false;return FL.dots[p[0]]===c&&FL.dots[p[p.length-1]]===c&&p[0]!==p[p.length-1]}
 function flPaint(){const sv=$('#flsv');if(!sv)return;const N=FL.N;let s='';
@@ -3095,9 +3113,20 @@ function msEvent(type,data={}){if(typeof PR==='undefined')return;const M=msToday
 function msChip(){const M=msToday(),n=M.l.filter(m=>m.ok).length;return `<div class="hbms" role="button" tabindex="0" aria-label="${esc(t('msTitle'))}"><small>${esc(t('msTitle'))}</small><div class="hbstars">${M.l.map(m=>`<i class="${m.ok?'on':''}">★</i>`).join('')}</div><b>${n}/3${M.bon?' 🎉':''}</b></div>`}
 function msDialog(){const M=msToday();const left=(()=>{const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const h=Math.floor((m-n)/3600000),mi=Math.floor((m-n)/60000)%60;return isEN()?(h?`${h}h ${mi}m`:`${mi}m`):(h?`${h}시간 ${mi}분`:`${mi}분`)})();
   openDlg(`<div class="msdlg"><div class="mshead"><span>🎯</span><h3>${esc(t('msTitle'))}</h3><small class="muted">${esc(t('msReset',left))}</small></div>
-  ${M.l.map(m=>{const T=MS_T[m.k];return `<div class="msrow${m.ok?' ok':''}"><span class="msic">${m.ok?'✅':T.ic}</span><div class="msbody"><b>${esc(msText(m))}</b><div class="msbar"><i style="width:${Math.round(m.p/T.n*100)}%"></i></div></div><span class="msrw">${m.ok?esc(t('msGot')):'+'+T.rw+' 🪙'}</span></div>`}).join('')}
+  ${M.l.map((m,i)=>{const T=MS_T[m.k];return `<div class="msrow${m.ok?' ok':' tap'}"${m.ok?'':` role="button" tabindex="0" data-i="${i}"`}><span class="msic">${m.ok?'✅':T.ic}</span><div class="msbody"><b>${esc(msText(m))}</b><div class="msbar"><i style="width:${Math.round(m.p/T.n*100)}%"></i></div></div><span class="msrw">${m.ok?esc(t('msGot')):'+'+T.rw+' 🪙'}</span>${m.ok?'':'<span class="msarr">›</span>'}</div>`}).join('')}
   <div class="msrow bonus${M.bon?' ok':''}"><span class="msic">${M.bon?'🎉':'🎁'}</span><div class="msbody"><b>${esc(t('msBonus'))}</b></div><span class="msrw">${M.bon?esc(t('msGot')):'+'+MS_BONUS+' 🪙'}</span></div>
-  <button class="btn pri" id="msOk" style="margin-top:12px;width:100%">${esc(t('msOk'))}</button></div>`);$('#msOk').onclick=()=>{pop();closeDlg()}}
+  ${M.l.some(m=>!m.ok)?`<p class="mstap muted">${esc(t('msTap'))}</p>`:''}<button class="btn pri" id="msOk" style="margin-top:10px;width:100%">${esc(t('msOk'))}</button></div>`);$('#msOk').onclick=()=>{pop();closeDlg()};
+  document.querySelectorAll('.msrow.tap').forEach(r=>{const go=()=>{pop();msGo(M.l[+r.dataset.i])};r.onclick=go;r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}})}
+/* 미션을 누르면 관련 게임/화면으로 이동 */
+function msGo(m){closeDlg();if(!m||m.ok)return;const k=m.k;
+  if((k==='wing'||k==='play')&&GBY[m.g])return nav('lobby',m.g);
+  if(k==='deco'){nav('room','r0');return setTimeout(()=>{const s=$('.hshop');if(s)s.scrollIntoView({behavior:'smooth',block:'center'})},350)}
+  if(k==='visit')return nav('friends');
+  if(k==='win'){const w=PR.wins||{},best=SOLO_IDS.filter(id=>GBY[id]&&w[id]).sort((a,b)=>w[b]-w[a])[0];if(best)return nav('lobby',best)}
+  const M=msToday();if(k==='kinds')return msFocus('sb',id=>!M.gs.includes(id));msFocus(k==='mini'?'sm':'sb')}
+function msFocus(cat,only){const h=document.querySelector(`#sections .sect[data-cat="${cat}"]`);if(!h)return;h.scrollIntoView({behavior:'smooth',block:'start'});
+  const tiles=[...document.querySelectorAll(only?'#sections .grid .tile':`#sections .grid[data-cat="${cat}"] .tile`)].filter(b=>!only||only(b.dataset.g));
+  tiles.forEach((b,i)=>{b.classList.remove('msglow');void b.offsetWidth;b.style.animationDelay=(250+i*35)+'ms';b.classList.add('msglow')});toast(t('msPick'));setTimeout(()=>tiles.forEach(b=>b.classList.remove('msglow')),3400)}
 
 /* ================= 상점: 사기 전 확인, 지렁이 옷, 체스 말 세트, 오목 아이템 ================= */
 function buyAsk({name,price,preview,note,onYes}){
@@ -3329,7 +3358,7 @@ function msStick([x1,y1,x2,y2],cls='',extra=''){const hz=y1===y2,len=hz?x2-x1:y2
   return `<g class="msst ${cls}" transform="${tr}"${extra}><rect x="0" y="-3.6" width="${L}" height="7.2" rx="2.4" fill="url(#msWood)"/><rect x="0" y="-3.6" width="${L}" height="2.2" rx="1.1" fill="#fff" opacity=".35"/><ellipse cx="${L-3}" cy="0" rx="6.6" ry="5.4" fill="url(#msHead)"/><ellipse cx="${L-4.6}" cy="-1.8" rx="2.2" ry="1.4" fill="#fff" opacity=".55"/><rect x="-4" y="-9" width="${L+12}" height="18" fill="transparent"/></g>`}
 function msSlotEl(seg,key,hot){const [x1,y1,x2,y2]=seg,hz=y1===y2;return `<rect class="msslot${hot?' hot':''}" data-q="${key}" x="${hz?x1+4:x1-6}" y="${hz?y1-6:y1+4}" width="${hz?x2-x1-8:12}" height="${hz?12:y2-y1-8}" rx="6"/>`}
 MODES.stick={lobby(g,wrap,redo){if(!isSolo())lvPills(g,wrap,redo,true)},
-  init(){const L=SES.solo?SES.lv:(S.lv.stick||3)*3-2;const P=msMake(L);MS={L,P,on:new Set(P.start),sel:null,drag:null,done:false,hint:null}},
+  init(){const L=SES.solo?SES.lv:(S.lv.stick||3)*3-2;const P=msMake(SES.solo?ezL(L):L);MS={L,P,on:new Set(P.start),sel:null,drag:null,done:false,hint:null}},
   show(){msShow()}};
 function msMoves(){return [...MS.on].filter(x=>!MS.P.start.has(x)).length}
 function msPaint(){const sv=$('#mssv');if(!sv)return;const G=msGeo(MS.P.cells);sv.setAttribute('viewBox',`0 0 ${G.W} ${G.H}`);
@@ -3394,7 +3423,7 @@ function otSearch(b,c,me,d,a,be){if(!d)return otEval(b,me);const ms=otMoves(b,c)
 function otAI(b,c,L){const ms=otMoves(b,c);if(!ms.length)return -1;
   const depth=L<=2?0:L<=4?1:L<=8?2:L<=14?3:4,noise=L<=1?420:L<=2?260:L<=3?130:L<=4?90:L<=8?28:L<=14?8:0;
   let best=ms[0],bv=-1e18;for(const m of ms){const n=b.slice();otApply(n,m,c);let v=depth?otSearch(n,3-c,c,depth,-1e9,1e9):otEval(n,c);v+=(Math.random()-.5)*noise;if(v>bv){bv=v;best=m}}return best}
-const otLv=()=>SES.solo?soloDiff(SES.lv):({easy:2,normal:6,hard:16})[S.ot.level]||6;
+const otLv=()=>SES.solo?aiDiff(SES.lv):({easy:2,normal:6,hard:16})[S.ot.level]||6;
 MODES.othello={lobby(g,wrap,redo){if(isSolo())return;
     wrap.appendChild(optBox(t('omMode'),pills(['cpu','two'],S.ot.mode,v=>v==='cpu'?t('vsCpu'):t('vs2'),v=>{S.ot.mode=v;saveS();redo()})));
     if(S.ot.mode==='cpu'){wrap.appendChild(optBox(t('level'),pills(['easy','normal','hard'],S.ot.level,v=>t(v),v=>{S.ot.level=v;saveS();redo()})));
@@ -3453,13 +3482,13 @@ function c4Neg(b,turn,me,d,a,be){const moves=C4_ORD.filter(c=>c4Row(b,c)>=0);if(
     if(c4Line(b,i))v=1e6+d;else v=-c4Neg(b,3-turn,me,d-1,-be,-a);b[i]=0;if(v>best)best=v;if(best>a)a=best;if(a>=be)break}return best}
 /* 레벨이 오를수록 더 멀리 내다봐요 */
 function c4AI(b,turn,L){const moves=C4_ORD.filter(c=>c4Row(b,c)>=0);
-  const sloppy=L<=1?.62:L<=2?.45:L<=4?.15:0;
+  const sloppy=L<=1?.7:L<=2?.5:L<=3?.3:L<=4?.15:0;
   for(const c of moves){const n=b.slice(),i=c4Row(n,c)*C4C+c;n[i]=turn;if(c4Line(n,i))return c}
   if(Math.random()>=sloppy)for(const c of moves){const n=b.slice(),i=c4Row(n,c)*C4C+c;n[i]=3-turn;if(c4Line(n,i))return c}
-  if(L<=2&&Math.random()<(L<=1?.65:.5))return moves[Math.random()*moves.length|0];
+  if(L<=2&&Math.random()<(L<=1?.7:.5))return moves[Math.random()*moves.length|0];
   const depth=L<=2?1:L<=5?2:L<=10?4:L<=18?6:7;let best=moves[0],bv=-1e18;
   for(const c of moves){const n=b.slice(),i=c4Row(n,c)*C4C+c;n[i]=turn;const v=-c4Neg(n,3-turn,turn,depth-1,-1e9,1e9)+(Math.random()-.5)*(L<=5?6:1);if(v>bv){bv=v;best=c}}return best}
-const c4Lv=()=>SES.solo?soloDiff(SES.lv):({easy:2,normal:6,hard:16})[S.c4.level]||6;
+const c4Lv=()=>SES.solo?aiDiff(SES.lv):({easy:2,normal:6,hard:16})[S.c4.level]||6;
 MODES.c4={lobby(g,wrap,redo){if(isSolo())return;
     wrap.appendChild(optBox(t('omMode'),pills(['cpu','two'],S.c4.mode,v=>v==='cpu'?t('vsCpu'):t('vs2'),v=>{S.c4.mode=v;saveS();redo()})));
     if(S.c4.mode==='cpu'){wrap.appendChild(optBox(t('level'),pills(['easy','normal','hard'],S.c4.level,v=>t(v),v=>{S.c4.level=v;saveS();redo()})));
@@ -3727,7 +3756,7 @@ Object.assign(T.ko,{
  wsMoves:n=>`${n}번 옮김`,wsGoal:'한 시험관에 한 가지 색만!',wsHelp:'시험관을 누른 다음 부을 시험관을 눌러요. 같은 색 위나 빈 시험관에만 부을 수 있어요.',wsExtra:n=>`빈 시험관 추가 (${n})`,wsWin:'색깔 맞추기 완성! 🎉',
  flGoal:'같은 색 잇고 모든 칸 채우기',flHelp:'점에서 시작해 같은 색 점까지 손가락으로 길을 그려요. 다른 색 길과 겹칠 수 없어요.',flWin:'모두 연결했어요! 🎉',flFill:'연결은 다 됐어요! 빈 칸도 모두 채워 봐요',
  party:'파티 모드',solo:'개인 모드',myChar:'내 캐릭터',closet:'꾸미기',xpNext:n=>`다음 레벨까지 ${n} XP`,totalWins:n=>`개인 모드 승리 ${n}번`,
- jgSetup:'상차림',jgMe:'나',jgCpu:'컴퓨터',buyAsk:'이걸 살까요?',buyYes:'살게요',buyNo:'안 살래요',buyBal:(a,b)=>`내 콩머니 🪙 ${a} → 🪙 ${b}`,hPrevNote:'사면 이렇게 보여요',hUpNote:'더 큰 집으로 이사해요. 꾸민 방은 그대로예요',wskTitle:'지렁이 옷장',wskHelp:'멋진 지렁이를 골라 보세요. 비쌀수록 더 화려해요!',chsTitle:'체스 말 세트',chsHelp:'반짝이는 말로 체스를 둬 보세요!',shopUse:'입기',shopGot:n=>`✨ ${n}을(를) 샀어요!`,omDbl:'한 번 더 두기',omDblOn:'한 번 더! 돌 2개를 놓으세요',omDblUsed:'한 번 더 두기 사용함',omDblWait:'내 차례에 쓸 수 있어요',omDblNote:'내 차례에 돌을 연달아 2개 놓을 수 있어요. 한 판에 1번만 쓸 수 있어요.',omDblGo:'⚡ 이번 차례에 돌을 2개 놓으세요!',omDblMore:'⚡ 한 번 더 두세요!',msTitle:'오늘의 미션',msDone:'미션 완료!',msAll:'오늘의 미션 모두 완료!',msReset:n=>`${n} 뒤에 새 미션이 나와요`,msGot:'받음',msBonus:'3개 모두 하면 보너스',msOk:'확인',visGoHouse:'친구 집에 놀러 가기',visNotFr:'지금은 친구가 아니에요',visChatOff:'채팅이 꺼져 있어요. 친구 화면의 보호자 설정에서 켤 수 있어요',slot_form:'모습',formAuto:'자동 진화',slot_skin:'피부',slot_hair:'머리 모양',slot_hairc:'머리 색',slot_heye:'눈',slot_eyec:'눈동자 색',slot_hbrow:'눈썹',slot_nose:'코',slot_hmouth:'입',evolved:n=>`✨ ${n}(으)로 진화했어요!`,formNew:'새 모습',slot_body:'몸 색',slot_eyes:'눈',slot_mouth:'입',slot_outfit:'옷',slot_shoes:'신발',slot_brows:'눈썹',slot_acc:'액세서리',namePh:'캐릭터 이름 짓기',girlBean:'여자 콩',boyBean:'남자 콩',basicItem:'기본',slot_hat:'모자',slot_glasses:'안경',slot_hand:'손에 들기',slot_face:'얼굴 꾸미기',slot_bg:'배경',slotLocked:n=>`레벨 ${n}이 되면 열려요!`,itemLocked:n=>`레벨 ${n}이 되면 쓸 수 있어요!`,noItem:'없음',
+ msTap:'미션을 누르면 바로 그 게임으로 가요',msPick:'여기서 골라 보세요! 👇',jgSetup:'상차림',jgMe:'나',jgCpu:'컴퓨터',buyAsk:'이걸 살까요?',buyYes:'살게요',buyNo:'안 살래요',buyBal:(a,b)=>`내 콩머니 🪙 ${a} → 🪙 ${b}`,hPrevNote:'사면 이렇게 보여요',hUpNote:'더 큰 집으로 이사해요. 꾸민 방은 그대로예요',wskTitle:'지렁이 옷장',wskHelp:'멋진 지렁이를 골라 보세요. 비쌀수록 더 화려해요!',chsTitle:'체스 말 세트',chsHelp:'반짝이는 말로 체스를 둬 보세요!',shopUse:'입기',shopGot:n=>`✨ ${n}을(를) 샀어요!`,omDbl:'한 번 더 두기',omDblOn:'한 번 더! 돌 2개를 놓으세요',omDblUsed:'한 번 더 두기 사용함',omDblWait:'내 차례에 쓸 수 있어요',omDblNote:'내 차례에 돌을 연달아 2개 놓을 수 있어요. 한 판에 1번만 쓸 수 있어요.',omDblGo:'⚡ 이번 차례에 돌을 2개 놓으세요!',omDblMore:'⚡ 한 번 더 두세요!',msTitle:'오늘의 미션',msDone:'미션 완료!',msAll:'오늘의 미션 모두 완료!',msReset:n=>`${n} 뒤에 새 미션이 나와요`,msGot:'받음',msBonus:'3개 모두 하면 보너스',msOk:'확인',visGoHouse:'친구 집에 놀러 가기',visNotFr:'지금은 친구가 아니에요',visChatOff:'채팅이 꺼져 있어요. 친구 화면의 보호자 설정에서 켤 수 있어요',slot_form:'모습',formAuto:'자동 진화',slot_skin:'피부',slot_hair:'머리 모양',slot_hairc:'머리 색',slot_heye:'눈',slot_eyec:'눈동자 색',slot_hbrow:'눈썹',slot_nose:'코',slot_hmouth:'입',evolved:n=>`✨ ${n}(으)로 진화했어요!`,formNew:'새 모습',slot_body:'몸 색',slot_eyes:'눈',slot_mouth:'입',slot_outfit:'옷',slot_shoes:'신발',slot_brows:'눈썹',slot_acc:'액세서리',namePh:'캐릭터 이름 짓기',girlBean:'여자 콩',boyBean:'남자 콩',basicItem:'기본',slot_hat:'모자',slot_glasses:'안경',slot_hand:'손에 들기',slot_face:'얼굴 꾸미기',slot_bg:'배경',slotLocked:n=>`레벨 ${n}이 되면 열려요!`,itemLocked:n=>`레벨 ${n}이 되면 쓸 수 있어요!`,noItem:'없음',
  myRecords:'게임별 내 단계',winsN:n=>`승리 ${n}`,soloInfo:'이길 때마다 다음 단계로 올라가고, 상대가 점점 강해져요. 높은 단계일수록 XP를 많이 받아요.',soloReward:n=>`이기면 +${n} XP`,soloGo:n=>`Lv.${n} 도전하기`,
  soloWin:'이겼어요! 🎉',soloLose:'아쉬워요! 다시 도전해요',soloDraw:'비겼어요',soloNext:n=>`Lv.${n} 도전`,soloRetry:'다시 도전',soloOut:'나가기',levelUp:n=>`레벨 업! 이제 Lv.${n}`,newSlot:'새 꾸미기 칸',
  secSoloBoard:'두뇌 보드 게임',secSoloMini:'혼자 하는 미니 게임',levelN:'단계 (1~10)',
@@ -3767,7 +3796,7 @@ Object.assign(T.en,{
  wsMoves:n=>`${n} moves`,wsGoal:'One color per tube!',wsHelp:'Tap a tube, then tap where to pour. You can only pour onto the same color or into an empty tube.',wsExtra:n=>`Extra tube (${n})`,wsWin:'All sorted! 🎉',
  flGoal:'Join colors and fill every square',flHelp:'Draw from a dot to the dot of the same color. Paths cannot cross each other.',flWin:'All connected! 🎉',flFill:'All joined! Now fill the empty squares too',
  party:'Party',solo:'Solo',myChar:'My character',closet:'Dress up',xpNext:n=>`${n} XP to the next level`,totalWins:n=>`${n} solo wins`,
- jgSetup:'Setup',jgMe:'Me',jgCpu:'CPU',buyAsk:'Buy this?',buyYes:'Buy',buyNo:'Not now',buyBal:(a,b)=>`My coins 🪙 ${a} → 🪙 ${b}`,hPrevNote:'This is how it will look',hUpNote:'Move to a bigger house. Your rooms stay as they are',wskTitle:'Worm wardrobe',wskHelp:'Pick a cool worm. Pricier ones are fancier!',chsTitle:'Chess piece sets',chsHelp:'Play chess with shiny pieces!',shopUse:'Use',shopGot:n=>`✨ You bought ${n}!`,omDbl:'Move twice',omDblOn:'Move twice! Place 2 stones',omDblUsed:'Move twice used',omDblWait:'Use it on your turn',omDblNote:'Place 2 stones in a row on your turn. Once per game.',omDblGo:'⚡ Place 2 stones this turn!',omDblMore:'⚡ Go again!',msTitle:'Daily missions',msDone:'Mission complete!',msAll:'All daily missions done!',msReset:n=>`New missions in ${n}`,msGot:'Got it',msBonus:'Bonus for finishing all 3',msOk:'OK',visGoHouse:"Visit their house",visNotFr:'Not your friend right now',visChatOff:'Chat is off. A grown-up can turn it on in the Friends screen',slot_form:'Look',formAuto:'Auto evolve',slot_skin:'Skin',slot_hair:'Hairstyle',slot_hairc:'Hair color',slot_heye:'Eyes',slot_eyec:'Eye color',slot_hbrow:'Eyebrows',slot_nose:'Nose',slot_hmouth:'Mouth',evolved:n=>`✨ You evolved into ${n}!`,formNew:'New look',slot_body:'Color',slot_eyes:'Eyes',slot_mouth:'Mouth',slot_outfit:'Outfits',slot_shoes:'Shoes',slot_brows:'Eyebrows',slot_acc:'Accessories',namePh:'Name your character',girlBean:'Girl',boyBean:'Boy',basicItem:'Basic',slot_hat:'Hats',slot_glasses:'Glasses',slot_hand:'Hand items',slot_face:'Face',slot_bg:'Backgrounds',slotLocked:n=>`Unlocks at level ${n}!`,itemLocked:n=>`Unlocks at level ${n}!`,noItem:'None',
+ msTap:'Tap a mission to jump right there',msPick:'Pick one here! 👇',jgSetup:'Setup',jgMe:'Me',jgCpu:'CPU',buyAsk:'Buy this?',buyYes:'Buy',buyNo:'Not now',buyBal:(a,b)=>`My coins 🪙 ${a} → 🪙 ${b}`,hPrevNote:'This is how it will look',hUpNote:'Move to a bigger house. Your rooms stay as they are',wskTitle:'Worm wardrobe',wskHelp:'Pick a cool worm. Pricier ones are fancier!',chsTitle:'Chess piece sets',chsHelp:'Play chess with shiny pieces!',shopUse:'Use',shopGot:n=>`✨ You bought ${n}!`,omDbl:'Move twice',omDblOn:'Move twice! Place 2 stones',omDblUsed:'Move twice used',omDblWait:'Use it on your turn',omDblNote:'Place 2 stones in a row on your turn. Once per game.',omDblGo:'⚡ Place 2 stones this turn!',omDblMore:'⚡ Go again!',msTitle:'Daily missions',msDone:'Mission complete!',msAll:'All daily missions done!',msReset:n=>`New missions in ${n}`,msGot:'Got it',msBonus:'Bonus for finishing all 3',msOk:'OK',visGoHouse:"Visit their house",visNotFr:'Not your friend right now',visChatOff:'Chat is off. A grown-up can turn it on in the Friends screen',slot_form:'Look',formAuto:'Auto evolve',slot_skin:'Skin',slot_hair:'Hairstyle',slot_hairc:'Hair color',slot_heye:'Eyes',slot_eyec:'Eye color',slot_hbrow:'Eyebrows',slot_nose:'Nose',slot_hmouth:'Mouth',evolved:n=>`✨ You evolved into ${n}!`,formNew:'New look',slot_body:'Color',slot_eyes:'Eyes',slot_mouth:'Mouth',slot_outfit:'Outfits',slot_shoes:'Shoes',slot_brows:'Eyebrows',slot_acc:'Accessories',namePh:'Name your character',girlBean:'Girl',boyBean:'Boy',basicItem:'Basic',slot_hat:'Hats',slot_glasses:'Glasses',slot_hand:'Hand items',slot_face:'Face',slot_bg:'Backgrounds',slotLocked:n=>`Unlocks at level ${n}!`,itemLocked:n=>`Unlocks at level ${n}!`,noItem:'None',
  myRecords:'My game levels',winsN:n=>`${n} wins`,soloInfo:'Every win takes you to the next level and a tougher opponent. Higher levels give more XP.',soloReward:n=>`Win to earn +${n} XP`,soloGo:n=>`Play level ${n}`,
  soloWin:'You won! 🎉',soloLose:'So close! Try again',soloDraw:'It is a draw',soloNext:n=>`Play level ${n}`,soloRetry:'Try again',soloOut:'Leave',levelUp:n=>`Level up! You are now level ${n}`,newSlot:'New dress-up slot',
  secSoloBoard:'Brain board games',secSoloMini:'Solo mini games',levelN:'Level (1-10)',
