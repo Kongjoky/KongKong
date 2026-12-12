@@ -1,9 +1,9 @@
 // 콩콩 파티게임: 한 번 열면 인터넷 없이도 열리도록 파일을 저장해 둡니다.
 // 게임을 고친 뒤에는 아래 버전 숫자를 올려 주세요.
-const VERSION = 'kongkong-v24';
+const VERSION = 'kongkong-v25';
 // 확대 사진 퀴즈 사진은 버전이 바뀌어도 지우지 않는 별도 보관함에 둡니다.
 const IMG = 'kk-img';
-const FILES = ['./', './index.html', './data.js?v=24', './manifest.json', './kk-icon-192.png', './kk-icon-512.png', './kk-icon-maskable.png', './kk-apple-touch-icon.png', './fb.js'];
+const FILES = ['./', './index.html', './data.js?v=25', './manifest.json', './kk-icon-192.png', './kk-icon-512.png', './kk-icon-maskable.png', './kk-apple-touch-icon.png', './fb.js'];
 
 self.addEventListener('install', e => {
   // 새 버전 파일은 브라우저 캐시를 건너뛰고 서버에서 바로 받아 둡니다
