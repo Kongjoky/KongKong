@@ -773,6 +773,10 @@ a.btn{text-decoration:none;text-align:center}
 .wmcost{display:inline-block;background:rgba(255,255,255,.25);border-radius:999px;padding:1px 9px;margin-left:4px;font-size:15px}
 .wmno{color:#e11d48;font-weight:800;margin-top:-6px}.wmbal{color:var(--muted);font-weight:800}
 @media (max-width:520px){.mpinfo{flex-direction:column;text-align:center}.mqc{min-height:64px}.mvb{min-height:130px}}
+/* 게임하다가 글자가 선택돼서 검색 창이 뜨지 않게: 입력 칸만 빼고 글자 선택과 길게 누르기 메뉴를 막아요 */
+html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+img,svg{-webkit-user-drag:none}
 </style>
 </head>
 <body>
@@ -804,7 +808,7 @@ a.btn{text-decoration:none;text-align:center}
 <section class="screen" id="play"></section>
 <section class="screen" id="result"></section>
 
-<script src="data.js?v=27"></script>
+<script src="data.js?v=28"></script>
 <script>
 /* ================= 데이터 ================= */
 
@@ -4521,6 +4525,11 @@ Object.assign(T.en,{
 
 /* 화면을 옮기면 방에서 나가요 */
 {const _nr=window.netRoute;window.netRoute=st=>{if(MP&&!(st&&st.v==='mp'&&st.g===MP.pid))mpLeave();_nr(st)}}
+/* 글자 선택·길게 누르기 메뉴·끌기 막기 (입력 칸은 그대로) */
+{const ok=e=>{const t=e.target,n=t&&t.nodeType===1?t:t&&t.parentElement;return !!(n&&n.closest&&n.closest('input,textarea,select,[contenteditable="true"]'))};
+ document.addEventListener('contextmenu',e=>{if(!ok(e))e.preventDefault()});
+ document.addEventListener('selectstart',e=>{if(!ok(e))e.preventDefault()});
+ document.addEventListener('dragstart',e=>{if(!ok(e))e.preventDefault()})}
 /* 시작 */
 {const b=document.createElement('button');b.id='frBtn';b.className='frbtn off';b.type='button';b.setAttribute('aria-label','Friends');b.innerHTML='👫<b style="display:none"></b><i style="display:none"></i>';const hud=$('#hud');if(hud)hud.after(b);b.onclick=()=>{pop();nav('friends')}}
 window.addEventListener("online",()=>setTimeout(()=>{if(PR.netOn)netStart();else netRankStart()},800));
