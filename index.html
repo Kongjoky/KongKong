@@ -773,6 +773,25 @@ a.btn{text-decoration:none;text-align:center}
 .wmcost{display:inline-block;background:rgba(255,255,255,.25);border-radius:999px;padding:1px 9px;margin-left:4px;font-size:15px}
 .wmno{color:#e11d48;font-weight:800;margin-top:-6px}.wmbal{color:var(--muted);font-weight:800}
 @media (max-width:520px){.mpinfo{flex-direction:column;text-align:center}.mqc{min-height:64px}.mvb{min-height:130px}}
+
+/* v29: 열린 방 목록, 초대 팝업, 친구 줄 한 줄, 보상 */
+.mprooms{display:flex;flex-direction:column;gap:6px}.mprooms .mpsh{margin:2px 0 0}
+.mprl{display:flex;flex-direction:column;gap:6px}.mprl p{margin:0;font-size:13.5px}
+.mpr2{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 10px}.mpr2.inv{border-color:#f5a524;background:#fffbea}
+.mpr2ic{font-size:26px;flex:none}.mpr2t{flex:1;min-width:0;display:flex;flex-direction:column}.mpr2t b{font-size:15px}.mpr2t small{font-size:12px;color:var(--muted);font-weight:700;line-height:1.35}.mpr2t .mpr2i{color:#b7791f}
+.mpr2 .btn{flex:none;padding:8px 12px}
+.mproom{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;background:#eafbf1;border:1px solid #b7efcd;border-radius:16px;padding:10px 14px;margin-bottom:12px}.mproom b{font-size:15px}.mproom span:not(.mpdot){color:#16a34a;font-weight:900;font-size:13px}.mproom small{width:100%;color:var(--muted);font-weight:700;font-size:12px}
+.mpdot{width:10px;height:10px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:mpdot 1.6s infinite}@keyframes mpdot{70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.mpp.dc{opacity:.75;border-color:#fca5a5}.mpp.dc small{color:#e11d48}
+.ivpop{display:flex;flex-direction:column;align-items:center;gap:6px}.ivav{position:relative}.ivav .frav{width:78px;height:78px}.ivav span{position:absolute;right:-10px;bottom:-4px;font-size:30px;background:#fff;border-radius:50%;width:42px;height:42px;display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.ivpop h3{margin:6px 0 0;font-size:20px}.ivg{margin:0;font-weight:800;color:var(--violet);font-size:16px}.ivpop p.muted{margin:0}
+.ivbtn{display:flex;gap:8px;width:100%;margin-top:10px}.ivbtn .btn{flex:1;white-space:nowrap;font-size:17px;padding:14px 6px}
+.bglast.miss b{background:#cbd5e1;box-shadow:none}.bgmiss{color:#e11d48!important;font-size:10.5px!important;margin-top:2px}
+.rwline{margin:4px 0 0;font-weight:900;color:#b7791f;background:#fff7d6;border-radius:999px;padding:6px 14px;align-self:center;display:inline-block}
+.wmdcard .rwline{margin:0}
+.frrow{flex-wrap:nowrap}.frnm{min-width:0}.frnm b,.frnm small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frbtns{gap:5px;flex:none}.frb2{min-width:0;width:40px;height:40px;padding:0;justify-content:center;border-radius:12px}.frb2 span{font-size:19px}
+.frb2.join{animation:mpdot 1.6s infinite}
 /* 게임하다가 글자가 선택돼서 검색 창이 뜨지 않게: 입력 칸만 빼고 글자 선택과 길게 누르기 메뉴를 막아요 */
 html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
@@ -808,7 +827,7 @@ img,svg{-webkit-user-drag:none}
 <section class="screen" id="play"></section>
 <section class="screen" id="result"></section>
 
-<script src="data.js?v=28"></script>
+<script src="data.js?v=29"></script>
 <script>
 /* ================= 데이터 ================= */
 
@@ -1269,6 +1288,7 @@ function result(){
   const o=el('button','btn',esc(t('other')));o.onclick=goHome;
   const sh=el('button','btn',esc(t('shareRes')));sh.onclick=()=>{pop();shareResult(win.length>1?null:teamName(win[0]),top)};
   c.append(a,nx,o,sh);st.appendChild(c);
+  if(S.scores.some(x=>x>0)&&!SES.rwd){SES.rwd=1;const r=grpReward(10,3,1);if(r)st.insertBefore(el('p','rwline center',esc(t('rwLine',r.X,r.C))),c)}
   sc.appendChild(st);show('result');
   /* 꼴찌부터 한 팀씩 발표하고, 마지막에 우승 팀 공개 */
   let fin=false;const R=[...rows].reverse(),gap=S.n>4?380:520;
@@ -2410,7 +2430,7 @@ function wmAI(W,w,dt){w.think-=dt;const h=w.pts[0],r=wmR(w.m);if(w.think>0)retur
   let bf=null,bs=-1;for(const f of W.food){const dx=f.x-h[0],dy=f.y-h[1];if(Math.abs(dx)>360||Math.abs(dy)>360)continue;const d=Math.hypot(dx,dy),sc=f.v/(d+30);if(sc>bs){bs=sc;bf=f}}
   if(bf)w.tang=Math.atan2(bf.y-h[1],bf.x-h[0])+Math.sin(W.t*2+w.wig)*.25;else w.tang+=(Math.random()-.5)*.8;
   if(Math.hypot(h[0],h[1])>W.R-260)w.tang=Math.atan2(-h[1],-h[0]);w.boost=bf&&bf.v>4&&w.m>24&&Math.random()<.3}
-function wmKill(W,w,by){w.dead=true;const n=w.pts.length,val=w.m*.75,cnt=Math.max(6,Math.round(n/3));for(let i=0;i<n;i+=Math.max(1,Math.floor(n/cnt))){const p=w.pts[i];wmFoodAt(W,p[0]+(Math.random()-.5)*14,p[1]+(Math.random()-.5)*14,Math.max(2,val/cnt),wskC(w.sk))}
+function wmKill(W,w,by){w.dead=true;/* 잡힌 지렁이는 보통 먹이 몇 개만 흩어 남겨요 (몸무게의 15%, 최대 12점) */const n=w.pts.length,val=Math.min(12,w.m*.15),cnt=Math.max(3,Math.min(8,Math.round(val/1.4)));for(let k=0;k<cnt;k++){const p=w.pts[Math.floor((k+.5)/cnt*n)]||w.pts[0];wmFoodAt(W,p[0]+(Math.random()-.5)*40,p[1]+(Math.random()-.5)*40,Math.min(1.8,val/cnt),wskC(w.sk))}
   W.fx.push({x:w.pts[0][0],y:w.pts[0][1],t:0,c:wskC(w.sk)});
   if(by&&by.me){by.kills++;W.msg.push({s:t('wmKO',w.name),t:2.2});beep(880,.08,'triangle',.2);beep(1320,.1,'triangle',.18,.08)}
   if(w.bot)setTimeout(()=>{if(WM===W&&!W.done){W.worms=W.worms.filter(x=>x!==w);wmSpawnBot(W,Math.random()*20|0)}},1800)}
@@ -3909,7 +3929,7 @@ function friendsView(){const sc=$('#lobby');const keep=document.activeElement&&d
   if(!PR.name){const c=el('div','card frcard');c.innerHTML=`<h3>${esc(t('frNameAsk'))}</h3><div class="row"><input id="frNm" maxlength="10" placeholder="${esc(t('frNamePh'))}"><button class="btn pri" id="frNmOk">${esc(t('ldSave'))}</button></div>`;wrap.appendChild(c);
     sc.appendChild(wrap);show('lobby');$('#frNmOk').onclick=()=>{const v=chatClean($('#frNm').value).replace(/[🔒♥]/g,'').trim().slice(0,10);if(!v)return;PR.name=v;savePR();renderHud();netSync();friendsView()};return}
   const me=el('div','card frme');me.innerHTML=`<div class="frav">${avatarF()}</div><div class="frinfo"><b>${esc(myName())}</b><span class="muted">Lv.${lvInfo().l}</span><div class="frcode"><small>${esc(t('frMyCode'))}</small><code>${esc(NET.code||'······')}</code><button class="btn sm" id="frCopy">📋 ${esc(t('frCopy'))}</button></div></div>`;wrap.appendChild(me);
-  {const mpc=el('div','card frcard mpfr');mpc.innerHTML=`<div class="mpfrh"><div class="mpfric">🎉</div><div><h3>${esc(t('mpTitle'))}</h3><p class="muted">${esc(t('mpCard'))}</p></div></div><div class="mpfrg">${['🪱','🔢','🕵️','⚖️','🔮','🚩','⭕'].map(e=>`<span>${e}</span>`).join('')}</div>`;const mb=el('button','btn pri big',`🎮 ${esc(t('mpMake'))}`);mb.onclick=()=>{pop();mpPickDlg()};mpc.appendChild(mb);wrap.appendChild(mpc)}
+  {const mpc=el('div','card frcard mpfr');mpc.innerHTML=`<div class="mpfrh"><div class="mpfric">🎉</div><div><h3>${esc(t('mpTitle'))}</h3><p class="muted">${esc(t('mpCard'))}</p></div></div><div class="mpfrg">${['🪱','🔢','🕵️','⚖️','🔮','🚩','⭕'].map(e=>`<span>${e}</span>`).join('')}</div>`;const mb=el('button','btn pri big',`🎮 ${esc(t('mpMake'))}`);mb.onclick=()=>{pop();mpPickDlg()};mpc.appendChild(mb);const rb=el('div','mprooms');mpc.appendChild(rb);mpRoomsBox(rb);wrap.appendChild(mpc)}
   const add=el('div','card frcard');add.innerHTML=`<h3>➕ ${esc(t('frAdd'))}</h3><div class="frways"><button class="frway" id="frInv" type="button"><span>🔗</span><b>${esc(t('frInvBtn'))}</b><small>${esc(t('frInvSub'))}</small></button><button class="frway" id="frQR" type="button"><span>📱</span><b>${esc(t('frQRBtn'))}</b><small>${esc(t('frQRSub'))}</small></button><button class="frway" id="frScan" type="button"><span>📷</span><b>${esc(t('frScanBtn'))}</b><small>${esc(t('frScanSub'))}</small></button></div><p class="muted frcodeh">${esc(t('frOrCode'))}</p><div class="row"><input id="frCode" maxlength="6" autocapitalize="characters" autocomplete="off" placeholder="${esc(t('frCodePh'))}"><button class="btn pri" id="frAddBtn">${esc(t('frSend'))}</button></div>`;wrap.appendChild(add);
   const rq=Object.entries(NET.req);if(rq.length){const c=el('div','card frcard');c.innerHTML=`<h3>📨 ${esc(t('frReqs'))}</h3>`;rq.forEach(([fid,r])=>{const row=el('div','frrow');row.innerHTML=`<div class="frnm"><b>${esc(netName(r))}</b><small class="muted">${esc(ago(r.at))}</small></div>`;
       const a=el('button','btn sm pri',esc(t('frAccept')));a.onclick=()=>netAccept(fid);const d=el('button','btn sm',esc(t('frDecline')));d.onclick=()=>{pop();DB.remove('requests/'+NET.uid+'/'+fid)};row.append(a,d);c.appendChild(row)});wrap.appendChild(c)}
@@ -3919,11 +3939,11 @@ function friendsView(){const sc=$('#lobby');const keep=document.activeElement&&d
     const row=el('div','frrow'+(on?' on':''));
     const dec=mut===false&&NET.decl&&NET.decl[fid];if(mut===false)netCheckReq(fid);
     row.innerHTML=`<div class="frav sm">${netAv(p)}</div><div class="frnm"><b>${esc(netName(p))} <small class="muted">Lv.${+p.lv||1}</small></b><small class="${on&&mut!==false?'onl':'muted'}">${mut===false?esc(dec?t('frDeclSt'):t('frPending')):on?`● ${esc(t('frOn'))}${g?' · '+esc(t('frPlaying',gname(g))):''}`:esc(ago(s.at))}</small></div>`;
-    const btns=el('div','frbtns');const mk=(ic,lab,cls,fn,badge)=>{const b=el('button','frb2 '+cls,`<span>${ic}</span><small>${esc(lab)}</small>${badge?`<i>${badge}</i>`:''}`);b.onclick=()=>{pop();fn()};btns.appendChild(b);return b};
+    const btns=el('div','frbtns');const mk=(ic,lab,cls,fn,badge)=>{const b=el('button','frb2 '+cls,`<span>${ic}</span>${badge?`<i>${badge}</i>`:''}`);if(lab){b.title=lab;b.setAttribute('aria-label',lab)}b.onclick=()=>{pop();fn()};btns.appendChild(b);return b};
     if(mut===false){mk(dec?'🧹':'✖️',dec?t('frClean'):t('frCancelReq'),'',async()=>{await netCancelReq(fid);toast(dec?t('frCleaned'):t('frCanceled'));friendsView()});row.appendChild(btns);list.appendChild(row);return}
     mk('💬',t('frChat'),'',()=>nav('chat',fid),ur);mk('🏠',t('frVisit'),'',()=>nav('visit',fid));
     const can=on&&mut!==false;const playLab=s.r?t('frJoin'):(g&&NET_GAMES.includes(g.id)?t('frChallenge'):t('frPlay'));
-    const pb=mk('🎮',playLab,can?'go':'',()=>{if(!can)return toast(mut===false?t('frPending'):t('frNotOn',netName(p)));if(s.r)return netJoin(s.r);if(g&&NET_GAMES.includes(g.id))return netHost(g.id,fid);netPickGame(fid)});
+    const pb=mk(s.r?'🚪':'🎮',playLab,(can?'go':'')+(can&&s.r?' join':''),()=>{if(!can)return toast(mut===false?t('frPending'):t('frNotOn',netName(p)));if(s.r)return netJoin(s.r);if(g&&NET_GAMES.includes(g.id))return netHost(g.id,fid);netPickGame(fid)});
     mk('⋯','','',()=>netFriendMenu(fid));row.appendChild(btns);list.appendChild(row)});
   wrap.appendChild(list);
   const par=el('div','card frcard frpar');par.innerHTML=`<h3>👪 ${esc(t('frParent'))}</h3><p class="muted">${esc(t('frSafe'))}</p>`;const rowp=el('div','row');
@@ -4041,7 +4061,8 @@ async function netJoin(rid){if(NET.st!=='on')return;try{const rd=await DB.get('r
 function netRoomClean(){let old=null;try{old=localStorage.getItem('kk_lroom')}catch(e){}if(!old||!DB||NET.room===old)return;
   DB.get('rooms/'+old).then(r=>{if(!r){try{localStorage.removeItem('kk_lroom')}catch(e){}return}if((r.h===NET.uid||r.gu===NET.uid)&&(r.lf||Date.now()-(+r.at||0)>3*3600e3))DB.remove('rooms/'+old).then(()=>{try{localStorage.removeItem('kk_lroom')}catch(e){}}).catch(()=>{})}).catch(()=>{})}
 function netLaunch(rid,host,rd){netLeave(true);try{localStorage.setItem('kk_lroom',rid)}catch(e){}const g=GBY[rd.g];if(!g)return;SES={g,type:g.mode,solo:false,rec:[0,0],lv:5,net:{rid,host,seat:host?rd.hs:3-rd.hs}};NET.room=rid;NET.rd=rd;NET.applied=new Set();
-  netInitGame();NET.unRoom=[DB.on('rooms/'+rid,v=>netRoomUpd(v)),DB.added('rooms/'+rid+'/mv',(k,m)=>netMove(k,m))];netStatus(true);nav('play',g.id)}
+  netInitGame();NET.dcl=null;NET.unRoom=[DB.on('rooms/'+rid,v=>netRoomUpd(v)),DB.added('rooms/'+rid+'/mv',(k,m)=>netMove(k,m))];
+  if(host&&rd.to&&!rd.gu)NET.unRoom.push(DB.on('rooms/'+rid+'_'+rd.to,v=>{if(v&&v.dc&&!NET.dcl&&NET.room===rid){NET.dcl=rd.to;toast(t('invDeclined',netName(NET.prof[rd.to]||v)));buzz();if($('#play').classList.contains('on'))netDecorate()}}));netStatus(true);nav('play',g.id)}
 function netInitGame(){const m=SES.g.mode;if(m==='chess')chessNew();else if(m==='omok')omokNew();else MODES[m].init()}
 const netReady=()=>!!(NET.rd&&NET.rd.gu&&NET.rd.st==='play'&&!NET.rd.lf);
 function netOpp(){const r=NET.rd||{};return SES&&SES.net&&SES.net.host?(r.gn||t('friend')):(r.hn||t('friend'))}
@@ -4067,17 +4088,24 @@ function netLeave(silent){if(!NET.room)return;const rid=NET.room,rd=NET.rd||{};(
   else DB.update('rooms/'+rid,{lf:NET.uid}).catch(()=>{});
   try{localStorage.removeItem('kk_lroom')}catch(e){}
   if(SES&&SES.net)SES.net=null;NET.rd=null;netStatus()}
-function netDecorate(){const P=$('#play');if(!P||!SES||!SES.net)return;P.querySelectorAll('.netov,.netbar').forEach(x=>x.remove());const bar=el('div','netbar',`🌐 ${esc(t('netVs',netOpp()))}${netReady()?'':' · '+esc(t('netWait'))}`);P.insertBefore(bar,P.children[1]||null);
+function netDecorate(){const P=$('#play');if(!P||!SES||!SES.net)return;{const tot=(SES.rec[0]||0)+(SES.rec[1]||0);if(SES._rw==null||tot<SES._rw)SES._rw=tot;else if(tot>SES._rw){SES._rw=tot;grpReward(12,4)}}P.querySelectorAll('.netov,.netbar').forEach(x=>x.remove());const bar=el('div','netbar',`🌐 ${esc(t('netVs',netOpp()))}${netReady()?'':' · '+esc(t('netWait'))}`);P.insertBefore(bar,P.children[1]||null);
   const rd=NET.rd||{};if(rd.lf&&rd.lf!==NET.uid){const o=el('div','netov',`<div class="card"><h3>👋 ${esc(t('netLeft',netOpp()))}</h3></div>`);const b=el('button','btn pri',esc(t('back')));b.onclick=()=>nav('friends');o.firstChild.appendChild(b);P.appendChild(o);return}
-  if(!rd.gu){const o=el('div','netov',`<div class="card"><div class="netspin">⏳</div><h3>${esc(t('netWaitFor',rd.to?netName(NET.prof[rd.to]):t('friend')))}</h3><p class="muted">${esc(t('netWaitTx'))}</p></div>`);const b=el('button','btn',esc(t('cancel')));b.onclick=()=>{pop();netLeave();nav('friends')};o.firstChild.appendChild(b);P.appendChild(o)}}
+  if(!rd.gu){const o=el('div','netov',NET.dcl?`<div class="card"><div class="netspin">😢</div><h3>${esc(t('invDeclined',netName(NET.prof[NET.dcl])))}</h3><p class="muted">${esc(t('invDeclinedTip'))}</p></div>`:`<div class="card"><div class="netspin">⏳</div><h3>${esc(t('netWaitFor',rd.to?netName(NET.prof[rd.to]):t('friend')))}</h3><p class="muted">${esc(t('netWaitTx'))}</p></div>`);const b=el('button','btn',esc(t('cancel')));b.onclick=()=>{pop();netLeave();nav('friends')};o.firstChild.appendChild(b);P.appendChild(o)}}
 function netRestartBtn(over){if(!over){toast(t('netNotOver'));return}netRematch()}
 /* 초대 받으면 바로 물어봐요 */
-function netInvitePop(){if(NET.st!=='on'||$('#ov')&&$('#ov').classList.contains('on'))return;if(SES&&SES.net&&$('#play').classList.contains('on'))return;
+function netInvitePop(){if(NET.st!=='on')return;if(MP||(SES&&SES.net&&$('#play').classList.contains('on')))return;
   const now=Date.now(),L=Object.entries(NET.inv||{}).filter(([f,v])=>v&&v.at&&now-v.at<15*60000&&GBY[v.g]).sort((a,b)=>b[1].at-a[1].at);
   for(const [f,v] of Object.entries(NET.inv||{}))if(!v||!v.at||now-v.at>=15*60000)DB.remove('invites/'+NET.uid+'/'+f).catch(()=>{});
-  if(!L.length)return;const [fid,v]=L[0];if(NET._asked===fid+v.r)return;NET._asked=fid+v.r;
-  openDlg(`<div class="center"><div style="font-size:46px">🎮</div><h3>${esc(t('invTitle',netName(v),(v.mp&&MPGB[v.mg]?mpName(MPGB[v.mg]):msGN(v.g))))}</h3><div class="row center" style="margin-top:14px"><button class="btn pri" id="ivYes">${esc(t('invYes'))}</button><button class="btn" id="ivNo">${esc(t('invNo'))}</button></div></div>`);fanfare();
-  $('#ivYes').onclick=()=>{closeDlg();netJoin(v.r)};$('#ivNo').onclick=()=>{closeDlg();DB.remove('invites/'+NET.uid+'/'+fid).catch(()=>{})}}
+  if(!L.length)return;const [fid,v]=L[0];if(NET._asked===fid+v.r)return;
+  /* 다른 창이 열려 있으면 닫힐 때까지 기다렸다가 띄워요 */
+  if($('#ov')&&$('#ov').classList.contains('on')){clearTimeout(NET._ivT);NET._ivT=setTimeout(netInvitePop,2500);return}
+  NET._asked=fid+v.r;const gn=v.mp&&MPGB[v.mg]?mpName(MPGB[v.mg]):msGN(v.g),ic=v.mp&&MPGB[v.mg]?MPGB[v.mg].ic:(GBY[v.g]||{}).ic||'🎮',prof=NET.prof[fid]||{n:v.n};
+  openDlg(`<div class="center ivpop"><div class="ivav"><div class="frav">${netAv(prof)}</div><span>${ic}</span></div><h3>📨 ${esc(t('invFrom',netName(prof)))}</h3><p class="ivg">${esc(t('invGame',gn))}</p><p class="muted" id="ivCnt">${v.mp?'':esc(t('mp1v1'))}</p><div class="ivbtn"><button class="btn pri big" id="ivYes">✅ ${esc(t('invAccept'))}</button><button class="btn big" id="ivNo">❌ ${esc(t('invDecline'))}</button></div></div>`);fanfare();buzz();
+  if(v.mp)DB.get('rooms/'+v.r).then(rd=>{const c=$('#ivCnt');if(c&&rd&&rd.pl)c.textContent=t('invGroup',Object.keys(rd.pl).length)}).catch(()=>{});
+  $('#ivYes').onclick=()=>{closeDlg();netJoin(v.r)};$('#ivNo').onclick=()=>{closeDlg();netDecline(fid,v)}}
+/* 거절: 초대를 지우고, 부른 친구에게 '거절했어요'를 알려요 (내 칸에 잠깐 표시했다가 지워요) */
+function netDecline(fid,v){DB.remove('invites/'+NET.uid+'/'+fid).catch(()=>{});if(!v||!v.r)return;const p='rooms/'+v.r+'_'+NET.uid;
+  DB.set(p,{h:NET.uid,gu:NET.uid,p:v.r,dc:1,n:myName(),at:DB.TS}).then(()=>{try{const r=DB.onDisc(p,null);if(r&&r.catch)r.catch(()=>{})}catch(e){}setTimeout(()=>DB.remove(p).catch(()=>{}),10000)}).catch(()=>{});toast(t('invDeclinedMe'))}
 
 /* ================= 여럿이 같이 놀기 (친구 최대 6명, 각자 자기 폰으로) =================
    방 구조 (지금 서버 규칙 그대로 써요)
@@ -4109,7 +4137,7 @@ const MPG=[
 const MPGB=Object.fromEntries(MPG.map(g=>[g.id,g]));
 var MP=null;
 const mpDisc=p=>{try{const r=DB.onDisc(p,null);if(r&&r.catch)r.catch(()=>{})}catch(e){}};
-S.mp=Object.assign({n:10,tm:15,bl:3,lt:90,vr:8},S.mp||{});
+S.mp=Object.assign({n:10,tm:15,bl:3,bx:25,lt:90,vr:8},S.mp||{});
 const mpG=id=>MPGB[id]||MPGB.worm;
 const mpName=mg=>mg.nm?(mg.nm[LANG]||mg.nm.ko):msGN(mg.base);
 const mpVis=()=>MPG.filter(g=>!(isEN()&&g.ko));
@@ -4131,10 +4159,10 @@ function mpClean(){let L=[];try{L=JSON.parse(localStorage.getItem('kk_mpn')||'[]
 function mpPickDlg(fid,change){if(NET.st!=='on')return toast(t('netOff'));
   const sec=(title,list)=>`<h4 class="mpsh">${esc(title)}</h4><div class="netgames mpgames">${list.map(g=>`<button class="btn" data-m="${g.id}"><span>${g.ic}</span>${esc(mpName(g))}<small>${esc(mpRange(g))}</small></button>`).join('')}</div>`;
   let h=`<h3>🎉 ${esc(change?t('mpChange'):fid?t('frPickGame',netName(NET.prof[fid])):t('mpPickT'))}</h3>`;
-  if(fid&&!change)h+=`<h4 class="mpsh">${esc(t('mp1v1'))}</h4><div class="netgames">${NET_GAMES.map(id=>`<button class="btn" data-g="${id}"><span>${GBY[id].ic}</span>${esc(msGN(id))}</button>`).join('')}</div>`;
+  if(!change)h+=`<h4 class="mpsh">${esc(t('mp1v1Pick'))}</h4><div class="netgames">${NET_GAMES.map(id=>`<button class="btn" data-g="${id}"><span>${GBY[id].ic}</span>${esc(msGN(id))}<small>${esc(t('mp2p'))}</small></button>`).join('')}</div>`;
   h+=sec(t('mpParty'),mpVis().filter(g=>g.e!=='quiz'))+sec(t('mpQuiz'),mpVis().filter(g=>g.e==='quiz'))+`<button class="btn" id="pgNo" style="margin-top:12px;width:100%">${esc(t('close'))}</button>`;
   openDlg(`<div class="mppick">${h}</div>`);
-  document.querySelectorAll('#dlg [data-g]').forEach(b=>b.onclick=()=>{closeDlg();netHost(b.dataset.g,fid)});
+  document.querySelectorAll('#dlg [data-g]').forEach(b=>b.onclick=()=>{closeDlg();if(fid)netHost(b.dataset.g,fid);else mpPickFriend(b.dataset.g)});
   document.querySelectorAll('#dlg [data-m]').forEach(b=>b.onclick=()=>{closeDlg();const id=b.dataset.m;if(change)return mpSetGame(id);mpCreate(id,fid?[fid]:null)});
   $('#pgNo').onclick=closeDlg}
 
@@ -4143,7 +4171,7 @@ async function mpNodeSet(pid){const p=mpNodeP(pid,NET.uid);await DB.set(p,Object
 async function mpCreate(gid,inv){if(NET.st!=='on')return toast(t('netOff'));if(MP)mpLeave();netLeave(true);
   const pid=DB.key('rooms'),me=NET.uid;const hub={h:me,gu:me,hn:myName(),mp:1,g:gid,st:'wait',rd:0,pl:{[me]:mpMe()},at:DB.TS};
   try{await DB.set('rooms/'+pid,hub);mpOwn('rooms/'+pid);mpDisc('rooms/'+pid);await mpNodeSet(pid)}catch(e){console.warn(e);return toast(t('frFail'))}
-  hub.at=Date.now();mpEnter(pid,true,hub);
+  hub.at=Date.now();mpEnter(pid,true,hub);toast(t('mpOpenNow'));
   if(inv&&inv.length)mpInvite(inv);else setTimeout(()=>{if(MP&&MP.pid===pid&&MP.host&&Object.keys(NET.fr).length)mpInviteDlg()},400)}
 async function mpJoin(pid,rd){if(NET.st!=='on')return;if(MP&&MP.pid===pid)return nav('mp',pid);
   if(!rd)rd=await DB.get('rooms/'+pid).catch(()=>null);if(!rd||!rd.mp)return toast(t('netGone'));
@@ -4162,7 +4190,7 @@ function mpLeave(){if(!MP)return;const m=MP;MP=null;clearInterval(m.iv);m.T.forE
   m.un.forEach(f=>{try{f()}catch(e){}});Object.values(m.unN).forEach(f=>{try{f()}catch(e){}});if(m.botUn)try{m.botUn()}catch(e){}
   DB.remove(mpNodeP(m.pid,NET.uid)).catch(()=>{});
   if(m.host){DB.remove('rooms/'+m.pid).catch(()=>{});DB.remove('rooms/'+m.pid+'_b').catch(()=>{});m.inv.forEach(f=>DB.remove('invites/'+f+'/'+NET.uid).catch(()=>{}))}
-  if(WM&&WM.mp){WM=null;document.body.classList.remove('wmfull')}if(SES&&SES.mp)SES=null;
+  if(WM&&WM.mp){if(WM.started&&!WM.me.dead){WM.lastM=WM.me.m;wmMPAward(WM)}WM=null;document.body.classList.remove('wmfull')}if(SES&&SES.mp)SES=null;
   try{localStorage.removeItem('kk_mpn')}catch(e){}netStatus(true)}
 function mpView(){const st=history.state||{};if(!MP||MP.pid!==st.g)return nav('friends',null,true);MP.key='';mpRender()}
 /* 방 정보가 바뀌었을 때 */
@@ -4176,7 +4204,8 @@ function mpHub(v){if(!MP)return;
 /* 참가자 칸이 바뀌었을 때: 방장은 새로 온 친구를 받아 주고, 나간 친구를 빼요 */
 function mpNode(uid,v){if(!MP)return;MP.nodes[uid]=v;const H=MP.hub;if(!H)return;
   if(MP.host){const pl=H.pl||{};
-    if(v&&v.p===MP.pid&&!pl[uid]&&(uid===NET.uid||NET.fr[uid])&&Object.keys(pl).length<MP_MAX){if(!MP.adding)MP.adding={};if(!MP.adding[uid]){MP.adding[uid]=1;DB.update('rooms/'+MP.pid,{['pl/'+uid]:{n:netName(v),eq:safeEq(v.eq),g:v.g==='boy'?'boy':'girl',lv:Math.max(1,Math.min(999,+v.lv||1))}}).catch(()=>{}).finally(()=>{if(MP&&MP.adding)delete MP.adding[uid]})}}
+    if(v&&v.dc&&v.p===MP.pid){if(!MP.dec)MP.dec=new Set();if(!MP.dec.has(uid)){MP.dec.add(uid);toast(t('invDeclined',netName(NET.prof[uid]||v)));if(MP.hub.st==='wait'){MP.key='';mpRender()}}}
+    else if(v&&v.p===MP.pid&&!pl[uid]&&(uid===NET.uid||NET.fr[uid])&&Object.keys(pl).length<MP_MAX){if(MP.dec)MP.dec.delete(uid);if(!MP.adding)MP.adding={};if(!MP.adding[uid]){MP.adding[uid]=1;DB.update('rooms/'+MP.pid,{['pl/'+uid]:{n:netName(v),eq:safeEq(v.eq),g:v.g==='boy'?'boy':'girl',lv:Math.max(1,Math.min(999,+v.lv||1))}}).catch(()=>{}).finally(()=>{if(MP&&MP.adding)delete MP.adding[uid]})}}
     else if(!v&&pl[uid]&&uid!==NET.uid)DB.update('rooms/'+MP.pid,{['pl/'+uid]:null}).catch(()=>{})}
   const E=MPE[mpG(H.g).e];if(E&&E.node)E.node(uid,v);if(H.st!=='wait')mpRender()}
 function mpHW(up){if(!MP||!MP.host)return;MP.wrote=MP.key;DB.update('rooms/'+MP.pid,up).catch(e=>{console.warn(e);if(MP)MP.wrote=null})}
@@ -4193,16 +4222,17 @@ function mpRender(){if(!MP)return;const st=history.state||{};if(st.v!=='mp')retu
   if(MP.gone){if(MP.key==='gone')return;MP.key='gone';if(WM&&WM.mp){WM=null;document.body.classList.remove('wmfull')}sc.innerHTML='';sc.appendChild(topBar(t('mpTitle'),'🎉'));
     const c=el('div','card mpcard center',`<div class="mpbig">👋</div><h3>${esc(t('mpHostLeft'))}</h3>`);c.appendChild(mkB(t('back'),'pri big',goBack));sc.appendChild(c);show('play');return}
   const H=MP.hub;if(!H)return;const mg=mpG(H.g),E=MPE[mg.e];
-  const k=H.st==='wait'?'wait|'+H.g+'|'+mpPl().sort().join(',')+'|'+MP.inv.size:(E.key?E.key(H):H.st+'|'+H.rd);
+  const k=H.st==='wait'?'wait|'+H.g+'|'+mpPl().sort().join(',')+'|'+MP.inv.size+'|'+(MP.dec?MP.dec.size:0):(E.key?E.key(H):H.st+'|'+H.rd);
   if(k===MP.key)return mpPart();
   MP.key=k;MP.phT=performance.now();if(MP.host)MP.hphT=performance.now();if(WM&&WM.mp&&!(mg.e==='worm'&&H.st==='play'))wmMPStop();
   if(H.st==='wait')mpLobby(sc,H,mg);else if(H.st==='end'&&!E.ownEnd)mpEnd(sc,H,mg);else E.render(sc,H,mg);show('play')}
 function mpPart(){if(!MP||!MP.hub||MP.gone)return;const H=MP.hub,E=MPE[mpG(H.g).e];if(H.st!=='wait'&&E&&E.part)E.part(H)}
 const mpAv=(p,cls='frav sm')=>`<div class="${cls}">${netAv(p)}</div>`;
 function mpLobby(sc,H,mg){sc.innerHTML='';sc.appendChild(topBar(mpName(mg),mg.ic));const pl=H.pl||{},ids=Object.keys(pl),n=ids.length;
+  sc.appendChild(el('div','mproom',`<span class="mpdot"></span><b>🏠 ${esc(MP.host?t('mpMyRoom'):t('mpRoomOf',H.hn||mpPN(H.h)))}</b><span>${esc(t('mpRoomOpen'))}</span><small>${esc(MP.host?t('mpLeaveHost'):t('mpLeaveGuest'))}</small>`));
   sc.appendChild(el('div','card mpcard mpinfo',`<div class="mpbig">${mg.ic}</div><div><b>${esc(mpName(mg))}</b><p class="muted">${esc(mpRule(mg))}</p><small class="mpcnt">${esc(t('mpCount',n,MP_MAX))}</small></div>`));
   const pc=el('div','card mpcard');const wait=MP.host?[...MP.inv].filter(f=>!pl[f]):[];
-  pc.innerHTML=`<h3>👫 ${esc(t('mpPlayers'))}</h3><div class="mppl">${ids.map(u=>`<div class="mpp${u===NET.uid?' me':''}">${mpAv(pl[u])}<b>${esc(netName(pl[u]))}</b>${u===H.h?`<small>👑 ${esc(t('mpHost'))}</small>`:''}</div>`).join('')}${wait.map(f=>`<div class="mpp wait">${mpAv(NET.prof[f])}<b>${esc(netName(NET.prof[f]))}</b><small>${esc(t('mpInvited'))}</small></div>`).join('')}${MP.host&&n+wait.length<MP_MAX?`<button class="mpp add" id="mpAdd"><span>➕</span><b>${esc(t('mpInvite'))}</b></button>`:''}</div><p class="muted mpsafe">🔒 ${esc(t('mpSafe'))}</p>`;
+  pc.innerHTML=`<h3>👫 ${esc(t('mpPlayers'))}</h3><div class="mppl">${ids.map(u=>`<div class="mpp${u===NET.uid?' me':''}">${mpAv(pl[u])}<b>${esc(netName(pl[u]))}</b>${u===H.h?`<small>👑 ${esc(t('mpHost'))}</small>`:''}</div>`).join('')}${wait.map(f=>{const dc=MP.dec&&MP.dec.has(f);return `<div class="mpp wait${dc?' dc':''}">${mpAv(NET.prof[f])}<b>${esc(netName(NET.prof[f]))}</b><small>${esc(dc?t('invDeclinedSt'):t('mpInvited'))}</small></div>`}).join('')}${MP.host&&n+wait.length<MP_MAX?`<button class="mpp add" id="mpAdd"><span>➕</span><b>${esc(t('mpInvite'))}</b></button>`:''}</div><p class="muted mpsafe">🔒 ${esc(t('mpSafe'))}</p>`;
   sc.appendChild(pc);const a=pc.querySelector('#mpAdd');if(a)a.onclick=()=>{pop();mpInviteDlg()};
   if(MP.host){const E=MPE[mg.e];if(E.opts){const ob=el('div','mpopts');E.opts(ob);sc.appendChild(ob)}
     const r=el('div','mpbtns');const ok=n>=mg.min;const sb=mkB('▶ '+t('mpStart'),'pri big mpgo',mpStart);if(!ok){sb.disabled=true;r.appendChild(el('p','muted center',esc(mg.e==='liar'?t('lrNeed3'):t('mpNeed',mg.min-n))))}
@@ -4213,7 +4243,7 @@ function mpBoard(H,o={}){const pl=H.pl||{},sc=H.sc||{};const ids=Object.keys(pl)
   return `<div class="mprank${o.big?' big':''}">${ids.map((u,i)=>{const s=sc[u]||0;if(s!==prev){rk=i+1;prev=s}const gn=o.gain&&o.gain[u];return `<div class="mpr${u===NET.uid?' me':''}"><span class="mprn">${rk<=3?['🥇','🥈','🥉'][rk-1]:rk}</span>${mpAv(pl[u])}<b>${esc(netName(pl[u]))}</b>${gn?`<em class="mpgain">+${fmtCoin(gn)}</em>`:''}<span class="mprs">${esc(o.fmt?o.fmt(s):fmtPts(s))}</span></div>`}).join('')}</div>`}
 function mpWinners(H){const pl=H.pl||{},s=H.sc||{},ids=Object.keys(pl);const top=Math.max(0,...ids.map(u=>s[u]||0));return ids.filter(u=>(s[u]||0)===top)}
 function mpEnd(sc,H,mg){sc.innerHTML='';sc.appendChild(topBar(mpName(mg),mg.ic));const pl=H.pl||{},win=mpWinners(H);
-  const c=el('div','card mpcard mpend');c.innerHTML=`<div class="mpbig">🏆</div><h2>${esc(win.length>1?t('mpTie'):t('mpWin',netName(pl[win[0]])))}</h2>${mpBoard(H,{big:1})}`;sc.appendChild(c);sc.appendChild(mpBtns());
+  const c=el('div','card mpcard mpend');c.innerHTML=`<div class="mpbig">🏆</div><h2>${esc(win.length>1?t('mpTie'):t('mpWin',netName(pl[win[0]])))}</h2>${mpBoard(H,{big:1})}`;const rw=mpRw('end',20,5,win.includes(NET.uid)?[15,10]:null);if(rw)c.appendChild(rw);sc.appendChild(c);sc.appendChild(mpBtns());
   if(win.includes(NET.uid)){fanfare();confetti(160)}else ding()}
 function mpBtns(again){const r=el('div','mpbtns');
   if(MP.host){r.appendChild(mkB('🔁 '+(again||t('mpAgain')),'pri big',mpStart));r.appendChild(mkB('🎮 '+t('mpOther'),'',()=>mpPickDlg(null,true)));if(mpPl().length<MP_MAX)r.appendChild(mkB('👋 '+t('mpInvite'),'',mpInviteDlg))}
@@ -4230,6 +4260,36 @@ function mpInvite(L){if(!MP||!MP.host)return;const g=mpG(MP.hub.g);let n=0;
   L.slice(0,MP_MAX).forEach(f=>{if(!NET.fr[f])return;MP.inv.add(f);n++;DB.set('invites/'+f+'/'+NET.uid,{g:g.base,mg:g.id,r:MP.pid,n:myName(),at:DB.TS,mp:1}).catch(()=>{})});
   mpSubs();if(n)toast(t('mpInvSent',n));if(MP.hub&&MP.hub.st==='wait'){MP.key='';mpRender()}}
 
+
+/* ---------- 지금 열린 방 (친구들이 있는 방 + 나를 부른 방) ---------- */
+const MPRC={};
+function mpRoomGet(r){const c=MPRC[r];if(c&&Date.now()-c.t<6000)return c.p;const p=DB.get('rooms/'+r).catch(()=>null);MPRC[r]={t:Date.now(),p};return p}
+function mpRoomsBox(box){if(NET.st!=='on')return;const now=Date.now(),R=new Map();
+  for(const [f,s] of Object.entries(NET.stat||{}))if(s&&s.on&&s.r&&NET.fr[f]&&NET.mut[f]!==false){if(!R.has(s.r))R.set(s.r,{fr:[],inv:null});R.get(s.r).fr.push(f)}
+  for(const [f,v] of Object.entries(NET.inv||{}))if(v&&v.r&&v.at&&now-v.at<15*60000&&GBY[v.g]){if(!R.has(v.r))R.set(v.r,{fr:[],inv:null});R.get(v.r).inv=[f,v]}
+  box.innerHTML=`<h4 class="mpsh">🚪 ${esc(t('mpRooms'))}</h4><div class="mprl">${R.size?`<p class="muted">⏳</p>`:`<p class="muted">${esc(t('mpNoRooms'))}</p>`}</div>`;if(!R.size)return;
+  const list=box.querySelector('.mprl');
+  Promise.all([...R.entries()].map(([r,o])=>mpRoomGet(r).then(rd=>[r,o,rd]))).then(rows=>{if(!box.isConnected)return;list.innerHTML='';let n=0;
+    for(const [r,o,rd] of rows){if(!rd||rd.lf)continue;const mp=!!rd.mp,mg=mp?MPGB[rd.g]:null,g=GBY[rd.g];if(!mp&&!g)continue;
+      const cnt=mp?Object.keys(rd.pl||{}).length:(rd.gu?2:1),max=mp?MP_MAX:2,full=cnt>=max&&!(mp&&(rd.pl||{})[NET.uid]),okHost=rd.h===NET.uid||!!NET.fr[rd.h];
+      const host=netName(NET.prof[rd.h]||{n:rd.hn});const st=rd.st==='wait'||(!mp&&!rd.gu)?t('mpWaiting'):t('mpPlaying');
+      const row=el('div','mpr2'+(o.inv?' inv':''),`<span class="mpr2ic">${mp&&mg?mg.ic:g.ic}</span><div class="mpr2t"><b>${esc(mp&&mg?mpName(mg):msGN(g.id))}</b><small>👑 ${esc(t('mpRoomOf',host))} · 👫 ${cnt}/${max} · ${esc(st)}</small>${o.inv?`<small class="mpr2i">📨 ${esc(t('mpInvitedMe'))}</small>`:''}</div>`);
+      const go=el('button','btn sm '+(full||!okHost?'':'pri'),esc(full?t('mpFull'):!okHost?t('mpOnlyHostF'):t('mpEnter')));go.disabled=full||!okHost;go.onclick=()=>{pop();netJoin(r)};row.appendChild(go);
+      if(o.inv){const no=el('button','btn sm',esc(t('invDecline')));no.onclick=()=>{pop();netDecline(o.inv[0],o.inv[1]);friendsView()};row.appendChild(no)}
+      list.appendChild(row);n++}
+    if(!n)list.innerHTML=`<p class="muted">${esc(t('mpNoRooms'))}</p>`})}
+/* 1:1 게임: 같이 할 친구 한 명 고르기 */
+function mpPickFriend(gid){const ids=Object.keys(NET.fr||{}).filter(f=>NET.mut[f]!==false).sort((a,b)=>((NET.stat[b]||{}).on?1:0)-((NET.stat[a]||{}).on?1:0)||netName(NET.prof[a]).localeCompare(netName(NET.prof[b])));
+  if(!ids.length){openDlg(`<div class="center"><div class="mpbig">👫</div><p>${esc(t('mpInvNone'))}</p><button class="btn pri" id="ivC" style="margin-top:12px">${esc(t('close'))}</button></div>`);$('#ivC').onclick=closeDlg;return}
+  openDlg(`<h3>${GBY[gid].ic} ${esc(msGN(gid))} · ${esc(t('mpWho'))}</h3><div class="mpinv">${ids.map(f=>{const p=NET.prof[f]||{},s=NET.stat[f]||{};return `<button class="mpiv${s.on?' on':''}" data-f="${esc(f)}">${mpAv(p)}<b>${esc(netName(p))}</b><small>${s.on?'● '+esc(t('frOn')):esc(ago(s.at))}</small></button>`}).join('')}</div><button class="btn" id="ivNo" style="margin-top:12px;width:100%">${esc(t('close'))}</button>`);
+  document.querySelectorAll('#dlg [data-f]').forEach(b=>b.onclick=()=>{closeDlg();pop();netHost(gid,b.dataset.f)});$('#ivNo').onclick=closeDlg}
+/* 같이 놀아도 경험치·코인 조금 (하루에 경험치 400, 코인 120까지) */
+function grpReward(xp,coin,quiet){const d=new Date().toLocaleDateString('en-CA');if(!PR.grd||PR.grd.d!==d)PR.grd={d,x:0,c:0};
+  const X=Math.max(0,Math.min(Math.round(xp),400-PR.grd.x)),C=Math.max(0,Math.min(Math.round(coin),120-PR.grd.c));if(!X&&!C)return null;
+  const before=lvInfo().l;PR.xp=(PR.xp||0)+X;PR.grd.x+=X;PR.coins=(PR.coins||0)+C;PR.grd.c+=C;const after=lvInfo().l;let lvb=0;for(let l=before+1;l<=after;l++)lvb+=lvBonusFor(l);PR.coins+=lvb;savePR();try{renderHud()}catch(e){}
+  if(!quiet)toast(t('rwLine',X,C+lvb)+(after>before?' · 🎉 Lv.'+after:''));if(after>before){fanfare();confetti(80)}return {X,C:C+lvb,up:after>before}}
+function mpRw(kind,xp,coin,bonus){if(!MP||!MP.hub)return null;const key=kind+'|'+MP.pid+'|'+MP.hub.rd;if(!MP.rw)MP.rw=new Set();if(MP.rw.has(key))return null;MP.rw.add(key);
+  if(mpPl().length<2&&kind!=='worm')return null;const r=grpReward(xp+(bonus?bonus[0]:0),coin+(bonus?bonus[1]:0),1);if(!r)return null;return el('p','rwline',esc(t('rwLine',r.X,r.C))+(r.up?' · 🎉 Lv.'+lvInfo().l:''))}
 /* ================= 퀴즈 대결 ================= */
 const MQ_COL=['#ff4d6d','#2f9bff','#f5a524','#14b789'],MQ_SH=['▲','◆','●','■'];
 function mqPool(set){switch(set){
@@ -4325,10 +4385,11 @@ MPE.vote={
 const BG_L=(()=>{const L=[];for(let r=0;r<5;r++)L.push([0,1,2,3,4].map(c=>r*5+c));for(let c=0;c<5;c++)L.push([0,1,2,3,4].map(r=>r*5+c));L.push([0,6,12,18,24],[4,8,12,16,20]);return L})();
 const bgDone=(b,set)=>BG_L.filter(l=>l.every(i=>set.has(b[i])));
 function bgBoard(uid){const H=MP.hub,n=MP.nodes[uid],bd=n&&n.bd;return bd&&bd.r===H.rd&&Array.isArray(bd.b)&&bd.b.length===25?bd.b.map(Number):null}
+const bgBig=()=>MP&&MP.hub&&MP.hub.mx===100;
 function bgCur(H){const o=H.ord||[];return o.length?o[(H.ti||0)%o.length]:null}
 MPE.bingo={ownEnd:1,
-  opts(box){box.appendChild(optBox(t('bgGoal'),pills([3,5],S.mp.bl,v=>t('bgLines',v),v=>{S.mp.bl=v;saveS();MP.key='';mpRender()})))},
-  start(H){const keep=H.g==='bingo'&&H.sc?H.sc:{};return {ord:shuffle(mpPl()),ti:0,calls:null,goal:S.mp.bl,win:null,sc:keep}},
+  opts(box){box.appendChild(optBox(t('bgRange'),pills([25,100],S.mp.bx,v=>v===25?t('bgR25'):t('bgR100'),v=>{S.mp.bx=v;saveS();MP.key='';mpRender()})));box.appendChild(optBox(t('bgGoal'),pills([3,5],S.mp.bl,v=>t('bgLines',v),v=>{S.mp.bl=v;saveS();MP.key='';mpRender()})))},
+  start(H){const keep=H.g==='bingo'&&H.sc?H.sc:{};return {ord:shuffle(mpPl()),ti:0,calls:null,goal:S.mp.bl,mx:S.mp.bx===100?100:25,win:null,sc:keep}},
   key:H=>H.st+'|'+H.rd+'|'+(H.calls||[]).length+'|'+(H.ti||0)+'|'+(H.ord||[]).length+'|'+((H.ord||[]).every(u=>bgBoard(u))?1:0),
   host(H,el_){if(H.st!=='play')return;const ord=H.ord||[],calls=H.calls||[];
     /* 빙고판이 다 모일 때까지 기다려요. 오래 안 오면 그 친구는 이번 판에서 빠져요 */
@@ -4337,18 +4398,19 @@ MPE.bingo={ownEnd:1,
     if(!(H.pl||{})[cur]){const o2=ord.filter(u=>(H.pl||{})[u]);if(!o2.length)return mpHW({st:'end',win:null});return mpHW({ord:o2,ti:(H.ti||0)%o2.length})}
     const tk=H.rd+'|'+calls.length;if(MP.bT!==tk){MP.bT=tk;MP.bT0=performance.now()}
     const pk=MP.nodes[cur]&&MP.nodes[cur].pk;let num=null;
-    if(pk&&pk.r===H.rd&&pk.i===calls.length&&+pk.n>=1&&+pk.n<=25&&!calls.includes(+pk.n))num=+pk.n;
-    else if(performance.now()-MP.bT0>21000){const left=[];for(let i=1;i<=25;i++)if(!calls.includes(i))left.push(i);num=left[Math.random()*left.length|0];MP.auto=cur}
+    const cb=bgBoard(cur)||[];
+    if(pk&&pk.r===H.rd&&pk.i===calls.length&&cb.includes(+pk.n)&&!calls.includes(+pk.n))num=+pk.n;
+    else if(performance.now()-MP.bT0>21000){const left=cb.filter(x=>!calls.includes(x));if(!left.length)return mpHW({ti:(H.ti||0)+1});num=left[Math.random()*left.length|0];MP.auto=cur}
     if(num==null)return;const c2=[...calls,num],set=new Set(c2);const win=ord.filter(u=>{const b=bgBoard(u);return b&&bgDone(b,set).length>=(H.goal||3)});
     if(win.length){const sc=Object.assign({},H.sc||{});win.forEach(u=>sc[u]=(sc[u]||0)+1);mpHW({calls:c2,win,st:'end',sc})}
     else mpHW({calls:c2,ti:(H.ti||0)+1})},
-  render(sc,H,mg){sc.innerHTML='';sc.appendChild(topBar(mpName(mg),mg.ic,`${esc(t('bgLines',H.goal||3))}`));
-    if(!MP.bd||MP.bd.r!==H.rd){const mine=bgBoard(NET.uid);MP.bd={r:H.rd,b:mine||shuffle(Array.from({length:25},(_,i)=>i+1))};if(!mine)mpMine({bd:MP.bd,pk:null})}
+  render(sc,H,mg){const mx=H.mx===100?100:25;sc.innerHTML='';sc.appendChild(topBar(mpName(mg),mg.ic,`${esc(t('bgLines',H.goal||3))} · 1~${mx}`));
+    if(!MP.bd||MP.bd.r!==H.rd){const mine=bgBoard(NET.uid);MP.bd={r:H.rd,b:mine||shuffle(Array.from({length:mx},(_,i)=>i+1)).slice(0,25)};if(!mine)mpMine({bd:MP.bd,pk:null})}
     const calls=H.calls||[],set=new Set(calls),b=MP.bd.b,done=bgDone(b,set),lnCells=new Set(done.flat()),cur=bgCur(H),mine=cur===NET.uid&&H.st==='play',inOrd=(H.ord||[]).includes(NET.uid);
     const last=calls[calls.length-1],pend=MP.pk&&MP.pk.r===H.rd&&MP.pk.i===calls.length?MP.pk.n:null;
     const ready=(H.ord||[]).every(u=>bgBoard(u));
     const w=el('div','bgw');
-    w.innerHTML=`<div class="card bgtop"><div class="bglast"><small>${esc(t('bgLast'))}</small><b>${last||'–'}</b></div><div class="bgturn${mine?' me':''}" id="bgTurn">${H.st==='end'?'':!ready?esc(t('bgPrep')):mine?esc(t('bgMyTurn')):esc(t('bgTurn',mpPN(cur)))}<small id="bgCd"></small></div></div>
+    w.innerHTML=`<div class="card bgtop"><div class="bglast${last&&!b.includes(last)?' miss':''}"><small>${esc(t('bgLast'))}</small><b>${last||'–'}</b>${last&&!b.includes(last)?`<small class="bgmiss">${esc(t('bgNotMine'))}</small>`:''}</div><div class="bgturn${mine?' me':''}" id="bgTurn">${H.st==='end'?'':!ready?esc(t('bgPrep')):mine?esc(t('bgMyTurn')):esc(t('bgTurn',mpPN(cur)))}<small id="bgCd"></small></div></div>
       <div class="card bgboard"><div class="bggrid${mine&&ready?' go':''}">${b.map((n,i)=>`<button class="bgc${set.has(n)?' on':''}${lnCells.has(i)?' ln':''}${n===last?' last':''}${pend===n?' pend':''}" data-n="${n}" ${!mine||!ready||set.has(n)||pend!=null?'disabled':''}>${n}</button>`).join('')}</div>
       <p class="bgcnt">🎯 ${esc(t('bgLineCnt',done.length,H.goal||3))}</p>${inOrd?'':`<p class="muted center">${esc(t('bgNext'))}</p>`}</div><div class="card mpcard" id="bgPl"></div>`;
     sc.appendChild(w);
@@ -4356,7 +4418,7 @@ MPE.bingo={ownEnd:1,
     if(last&&H.st==='play')beep(700,.1,'triangle',.15);
     MPE.bingo.part(H);
     if(H.st==='end'){const win=H.win||[],pl=H.pl||{};const o=el('div','card mpcard mpend bgend',`<div class="mpbig">🎉</div><h2>${esc(win.length?t('bgWin',win.map(u=>netName(pl[u])).join(', ')):t('mpTie'))}</h2><h3>🏆 ${esc(t('bgWins'))}</h3>${mpBoard(H,{fmt:n=>t('bgWinN',n)})}`);
-      sc.appendChild(o);sc.appendChild(mpBtns(t('bgAgain')));if(win.includes(NET.uid)){fanfare();confetti(160)}else ding();setTimeout(()=>o.scrollIntoView({behavior:'smooth',block:'center'}),300)}},
+      {const rw=mpRw('bingo',12,3,win.includes(NET.uid)?[15,8]:null);if(rw)o.appendChild(rw)}sc.appendChild(o);sc.appendChild(mpBtns(t('bgAgain')));if(win.includes(NET.uid)){fanfare();confetti(160)}else ding();setTimeout(()=>o.scrollIntoView({behavior:'smooth',block:'center'}),300)}},
   part(H){const box=$('#bgPl');if(!box)return;const pl=H.pl||{},set=new Set(H.calls||[]),cur=bgCur(H);
     box.innerHTML=`<div class="bgpl">${(H.ord||Object.keys(pl)).filter(u=>pl[u]).map(u=>{const b=bgBoard(u);const n=b?bgDone(b,set).length:0;return `<div class="bgp${u===cur&&H.st==='play'?' cur':''}${u===NET.uid?' me':''}">${mpAv(pl[u])}<b>${esc(netName(pl[u]))}</b><small>${'🟩'.repeat(Math.min(n,H.goal||3))}${'⬜'.repeat(Math.max(0,(H.goal||3)-n))}</small></div>`}).join('')}</div>`},
   tick(H,el_){if(H.st!=='play')return;const cd=$('#bgCd');if(!cd)return;const left=Math.max(0,Math.ceil((21000-el_)/1000));cd.textContent=(H.ord||[]).every(u=>bgBoard(u))?` · ${left}`:''}};
@@ -4392,11 +4454,11 @@ MPE.liar={
         :`<div class="card mpcard center"><div class="mpbig">🤔</div><h2>${esc(t('lrGuessing',mpPN(H.lr)))}</h2><p class="muted">${esc(t('lrTopic',H.cat))}</p></div>`;
       sc.appendChild(w);w.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{pop();w.querySelectorAll('[data-w]').forEach(x=>x.disabled=true);b.classList.add('pri');mpMine({g:{r:H.rd,w:b.dataset.w}})})}
     else if(H.ph==='res'){const vt=H.vt||{},cnt={};Object.values(vt).forEach(x=>cnt[x]=(cnt[x]||0)+1);const out=H.out,cw=out==='c';
-      const iWon=cw?!isL&&inR:isL;
+      const iWon=cw?!isL&&inR:isL;MP.lrw=inR?mpRw('liar',8,2,iWon?[10,5]:null):null;
       w.innerHTML=`<div class="card mpcard center lrres ${cw?'cw':'lw'}"><div class="mpbig">${cw?'🎉':'🤫'}</div><h2>${esc(t('lrIs',mpPN(H.lr)))}</h2><div class="lrword sm">${esc(t('lrWordIs',H.w))}</div>${H.gs?`<p>${esc(t('lrGuessed',H.gs))}</p>`:''}<b class="lrout">${esc(cw?t('lrWinC'):out==='l2'?t('lrWinL2'):t('lrWinL'))}</b>
         ${Object.keys(vt).length?`<h3>${esc(t('lrVotes'))}</h3><div class="lrtally">${Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).map(u=>`<div>${mpAv(pl[u])}<b>${esc(mpPN(u))}</b><span>${'🗳️'.repeat(cnt[u])}</span></div>`).join('')}</div>`:''}</div>
         <div class="card mpcard"><h3>📊 ${esc(t('mpRank'))}</h3>${mpBoard(H)}</div>`;
-      sc.appendChild(w);const r=el('div','mpbtns');if(MP.host){r.appendChild(mkB('▶ '+t('lrNext'),'pri big',mpStart));r.appendChild(mkB('🏁 '+t('lrEnd'),'',()=>mpHW({st:'end'})));r.appendChild(mkB('🎮 '+t('mpOther'),'',()=>mpPickDlg(null,true)))}else r.appendChild(el('p','muted center',esc(t('mpWaitHost'))));r.appendChild(mkB('🚪 '+t('mpLeaveBtn'),'',goBack));sc.appendChild(r);
+      if(MP.lrw)w.querySelector('.lrres').appendChild(MP.lrw);sc.appendChild(w);const r=el('div','mpbtns');if(MP.host){r.appendChild(mkB('▶ '+t('lrNext'),'pri big',mpStart));r.appendChild(mkB('🏁 '+t('lrEnd'),'',()=>mpHW({st:'end'})));r.appendChild(mkB('🎮 '+t('mpOther'),'',()=>mpPickDlg(null,true)))}else r.appendChild(el('p','muted center',esc(t('mpWaitHost'))));r.appendChild(mkB('🚪 '+t('mpLeaveBtn'),'',goBack));sc.appendChild(r);
       if(iWon){fanfare();confetti(120)}else ding()}},
   part(H){if(H.ph!=='vote')return;const m=$('#lrMsg');if(!m)return;const ids=(H.ord||[]).filter(u=>(H.pl||{})[u]);const n=ids.filter(u=>{const v=MP.nodes[u]&&MP.nodes[u].v;return v&&v.r===H.rd}).length;m.innerHTML=`<small>${esc(t('lrVoted',n,ids.length))}</small>`},
   tick(H,el_){if(H.ph!=='talk')return;const c=$('#lrCd');if(c)c.textContent='⏱ '+Math.max(0,Math.ceil(((H.T||90)*1000-el_)/1000))+'s'}};
@@ -4466,9 +4528,11 @@ function wmStepMP(dt){const W=WM;if(!W)return;W.t+=dt;const host=!!(MP&&MP.host)
   if(W.me.dead&&!W.deadUI){W.deadUI=true;buzz();setTimeout(()=>{if(WM===W)wmMPDeadUI()},700)}
   if(W.started&&now-(W.sent||0)>120){W.sent=now;wmMPSend()}
   if(host){if(now-(W.bs||0)>170){W.bs=now;wmMPSendBots()}if(W.t-(W.bf||0)>2){W.bf=W.t;wmMPBotFill()}}}
-function wmMPDeadUI(){const st=document.querySelector('.wmstage');const W=WM;if(!st||!W)return;const old=st.querySelector('.wmdead');if(old)old.remove();
+function wmMPAward(W){if(!W||W.awLife===W.life)return null;W.awLife=W.life;const g=Math.max(0,(W.lastM||W.me.m)-(W.m0||22)),k=Math.max(0,(W.me.kills||0)-(W.k0||0));W.k0=W.me.kills||0;
+  return grpReward(Math.min(45,Math.floor(g/6)+k*3),Math.min(12,Math.floor(g/30)+k))}
+function wmMPDeadUI(){const st=document.querySelector('.wmstage');const W=WM;if(!st||!W)return;const old=st.querySelector('.wmdead');if(old)old.remove();const aw=wmMPAward(W);
   const sc=Math.floor(W.lastM||0),can=(PR.coins||0)>=WMP_COST;
-  const o=el('div','wmdead',`<div class="wmdcard"><div class="wmdic">💥</div><b>${esc(W.byN?t('wmBy',W.byN):t('wmOut'))}</b><p>${esc(t('wmScore',fmtCoin(sc)))} · ${esc(t('wmBest',fmtCoin(Math.floor(W.best))))}</p>
+  const o=el('div','wmdead',`<div class="wmdcard"><div class="wmdic">💥</div><b>${esc(W.byN?t('wmBy',W.byN):t('wmOut'))}</b><p>${esc(t('wmScore',fmtCoin(sc)))} · ${esc(t('wmBest',fmtCoin(Math.floor(W.best))))}</p>${aw?`<p class="rwline">${esc(t('rwLine',aw.X,aw.C))}</p>`:''}
     <button class="btn pri big" id="wmCont" ${can?'':'disabled'}>❤️ ${esc(t('wmCont'))} <span class="wmcost">🪙 ${WMP_COST}</span></button>${can?'':`<small class="wmno">${esc(t('wmNoCoin'))}</small>`}
     <button class="btn big" id="wmRe">🔄 ${esc(t('wmRe'))}</button>${MP&&MP.host?`<button class="btn" id="wmOther">🎮 ${esc(t('mpOther'))}</button>`:''}<button class="btn" id="wmQuit">🚪 ${esc(t('mpLeaveBtn'))}</button><small class="wmbal">🪙 ${fmtCoin(PR.coins||0)}</small></div>`);
   st.appendChild(o);
@@ -4478,11 +4542,15 @@ function wmMPDeadUI(){const st=document.querySelector('.wmstage');const W=WM;if(
   o.querySelector('#wmQuit').onclick=e=>{e.stopPropagation();if(W.full)W.full(false);goBack()};
   o.addEventListener('pointerdown',e=>e.stopPropagation())}
 function wmMPRespawn(keep){const W=WM;if(!W)return;const m=keep?Math.max(22,W.lastM||22):22,kills=keep?(W.me.kills||0):0;const [x,y]=wmSafeSpot(W);
-  const me=wmWorm(x,y,m,wskMine(),myName(),false,4);me.me=true;me.tm=0;me.prot=3;me.kills=kills;W.worms=W.worms.filter(w=>w!==W.me);W.worms.push(me);W.me=me;W.life++;W.deadUI=false;W.by=null;W.byN=null;W.cam.x=x;W.cam.y=y;W.holes.push({x,y,t:0});
+  const me=wmWorm(x,y,m,wskMine(),myName(),false,4);me.me=true;me.tm=0;me.prot=3;me.kills=kills;W.m0=m;W.k0=kills;W.worms=W.worms.filter(w=>w!==W.me);W.worms.push(me);W.me=me;W.life++;W.deadUI=false;W.by=null;W.byN=null;W.cam.x=x;W.cam.y=y;W.holes.push({x,y,t:0});
   const o=document.querySelector('.wmstage .wmdead');if(o)o.remove();pop();if(keep){ding();W.msg.push({s:t('wmContOk'),t:2})}}
 
 /* 여럿이 같이 놀기 문구 */
 Object.assign(T.ko,{
+ mpRooms:'지금 열린 방',mpNoRooms:'지금 열린 방이 없어요. 방을 만들어 친구를 불러 봐요!',mpRoomOf:n=>`${n}의 방`,mpMyRoom:'내가 만든 방',mpRoomOpen:'열려 있어요',mpLeaveHost:'이 화면에서 나가면 방이 닫혀요',mpLeaveGuest:'이 화면에서 나가면 방에서 나와요',
+ mpWaiting:'친구 기다리는 중',mpPlaying:'게임 중',mpEnter:'들어가기',mpFull:'가득 찼어요',mpOnlyHostF:'방장 친구만',mpInvitedMe:'나를 불렀어요',mp1v1Pick:'⚔️ 1:1 대결 (친구 한 명과)',mp2p:'2명',mpWho:'누구랑 할까요?',mpOpenNow:'방을 만들었어요! 친구가 들어오면 여기에 보여요',
+ invFrom:n=>`${n}이(가) 초대했어요!`,invGame:g=>`「${g}」 같이 하재요`,invAccept:'참가하기',invDecline:'거절하기',invDeclined:n=>`${n}이(가) 초대를 거절했어요`,invDeclinedSt:'거절했어요',invDeclinedTip:'다른 친구를 불러 보거나 취소를 눌러요',invDeclinedMe:'초대를 거절했어요',invGroup:n=>`지금 ${n}명이 방에 있어요`,
+ bgRange:'숫자 범위',bgR25:'1~25',bgR100:'1~100 (25개 랜덤)',bgNotMine:'내 판에 없어요',rwLine:(x,c)=>`⭐ 경험치 +${x}${c?` · 🪙 +${c}`:''}`,
  mpTitle:'여럿이 같이 놀기',mpCard:'친구 여러 명을 불러서 각자 폰으로 같이 해요. 최대 6명까지!',mpMake:'방 만들기',mpPickT:'무슨 게임을 같이 할까요?',mpChange:'다른 게임 고르기',
  mp1v1:'1:1 대결',mpParty:'🎉 여럿이 같이 (최대 6명)',mpQuiz:'🧠 퀴즈 대결 · 빨리 맞힐수록 점수가 커요',mpRange:(a,b)=>`${a}~${b}명`,mpCount:(n,m)=>`지금 ${n}명 · 최대 ${m}명`,
  mpPlayers:'같이 하는 친구',mpInvited:'초대했어요',mpInvite:'친구 부르기',mpInvT:'같이 할 친구를 골라요',mpInvSend:n=>n?`${n}명 초대하기`:'친구를 골라요',mpInvNone:'아직 친구가 없어요. 친구 화면에서 친구를 먼저 추가해요.',
@@ -4503,6 +4571,10 @@ Object.assign(T.ko,{
  wmMPTap:'탭해서 시작!',wmMPGoal:'점수 무제한 · 친구들과 같은 맵',wmMPHelp:'손가락을 끄는 쪽으로 움직이고 ⚡를 누르면 빨라져요. 잡혀도 다시 할 수 있어요!',wmBy:n=>`${n}에게 잡혔어요`,wmOut:'벽에 부딪혔어요',
  wmScore:n=>`점수 ${n}`,wmBest:n=>`최고 ${n}`,wmCont:'이어서 하기',wmRe:'처음부터 다시 시작',wmNoCoin:'코인이 모자라요',wmContOk:'❤️ 이어서 해요!'});
 Object.assign(T.en,{
+ mpRooms:'Open rooms',mpNoRooms:'No open rooms right now. Create one and invite friends!',mpRoomOf:n=>`${n}'s room`,mpMyRoom:'My room',mpRoomOpen:'Open',mpLeaveHost:'Leaving this screen closes the room',mpLeaveGuest:'Leaving this screen takes you out of the room',
+ mpWaiting:'Waiting',mpPlaying:'Playing',mpEnter:'Join',mpFull:'Full',mpOnlyHostF:'Host’s friends only',mpInvitedMe:'Invited you',mp1v1Pick:'⚔️ 1-on-1 (with one friend)',mp2p:'2 players',mpWho:'Who do you want to play with?',mpOpenNow:'Room created! Friends who join will show up here',
+ invFrom:n=>`${n} invited you!`,invGame:g=>`Let's play ${g} together`,invAccept:'Join',invDecline:'Decline',invDeclined:n=>`${n} declined the invite`,invDeclinedSt:'Declined',invDeclinedTip:'Invite another friend or tap Cancel',invDeclinedMe:'Invite declined',invGroup:n=>`${n} in the room now`,
+ bgRange:'Numbers',bgR25:'1-25',bgR100:'1-100 (25 random)',bgNotMine:'Not on your card',rwLine:(x,c)=>`⭐ +${x} XP${c?` · 🪙 +${c}`:''}`,
  mpTitle:'Play together',mpCard:'Invite several friends and play on your own phones. Up to 6 players!',mpMake:'Create a room',mpPickT:'What shall we play?',mpChange:'Pick another game',
  mp1v1:'1-on-1',mpParty:'🎉 Group games (up to 6)',mpQuiz:'🧠 Quiz battle · faster answers score more',mpRange:(a,b)=>`${a}-${b} players`,mpCount:(n,m)=>`${n} here · up to ${m}`,
  mpPlayers:'Players',mpInvited:'Invited',mpInvite:'Invite friends',mpInvT:'Who do you want to invite?',mpInvSend:n=>n?`Invite ${n}`:'Pick friends',mpInvNone:'No friends yet. Add friends on the Friends screen first.',
