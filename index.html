@@ -792,6 +792,14 @@ a.btn{text-decoration:none;text-align:center}
 .frrow{flex-wrap:nowrap}.frnm{min-width:0}.frnm b,.frnm small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .frbtns{gap:5px;flex:none}.frb2{min-width:0;width:40px;height:40px;padding:0;justify-content:center;border-radius:12px}.frb2 span{font-size:19px}
 .frb2.join{animation:mpdot 1.6s infinite}
+
+/* v30: 친구 화면 정리, 에어하키 결과 */
+.frme{padding:12px 14px;gap:12px}.frme .frav svg{width:62px;height:62px}
+.frinfo>b{font-size:18px}.frcode{margin-top:4px;gap:6px;flex-wrap:nowrap}.frcode code{font-size:20px;padding:1px 8px;letter-spacing:.12em}.frcode .btn{flex:none;padding:6px 10px}
+.frlv{font-weight:900;color:var(--violet);background:var(--soft);border-radius:999px;padding:3px 9px;font-size:13px;flex:none}.frcodet{font-size:11.5px;margin-top:1px}
+.mpfr{gap:8px;padding:12px 14px}.mpfrh{gap:10px}.mpfric{font-size:30px}.mpfrt{flex:1;min-width:0}.mpfrh h3{font-size:16px;margin:0}.mpfrh p{font-size:12px;line-height:1.35}
+.mpfrh .btn{flex:none;padding:10px 12px;font-size:14.5px}.mprooms .mpsh{font-size:13px}.mprl p{font-size:12.5px}
+.hkfs{display:flex;align-items:center;justify-content:center;gap:14px}.hkfs div{display:flex;flex-direction:column;align-items:center;gap:2px}.hkfs span{font-family:var(--display);font-size:44px;color:var(--violet);line-height:1}.hkfs i{font-size:34px;font-style:normal;color:var(--muted)}
 /* 게임하다가 글자가 선택돼서 검색 창이 뜨지 않게: 입력 칸만 빼고 글자 선택과 길게 누르기 메뉴를 막아요 */
 html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
@@ -827,7 +835,7 @@ img,svg{-webkit-user-drag:none}
 <section class="screen" id="play"></section>
 <section class="screen" id="result"></section>
 
-<script src="data.js?v=29"></script>
+<script src="data.js?v=30"></script>
 <script>
 /* ================= 데이터 ================= */
 
@@ -2336,8 +2344,8 @@ MODES.hockey={lobby(g,wrap,redo){if(!isSolo()){wrap.appendChild(optBox(t('omMode
  init(){const L=SES.solo?SES.lv:(S.lv.hockey||5);HK={L,D:SES.solo?aiDiff(L):L,two:!SES.solo&&S.hk==='two',W:360,H:600,goal:SES.solo?Math.round(130+Math.max(0,4-aiDiff(L))*16):130,s:[0,0],to:SES.solo?5:7,run:true,
    puck:{x:180,y:300,vx:0,vy:0,r:15},me:{x:180,y:520,vx:0,vy:0,r:28,tx:180,ty:520},op:{x:180,y:80,vx:0,vy:0,r:28,tx:180,ty:80},pause:60,done:false,tok:Math.random()}},
  show(){hkShow()}};
-function hkShow(){const sc=gameBar(HK.two?'':`<span class="lvchip">Lv.${HK.L}</span>`);const w=el('div','hkw');
-  w.innerHTML=`<div class="hksc"><span class="op">${esc(HK.two?teamName(1):t('cpu'))} <b id="hkB">${HK.s[1]}</b></span><span class="muted">${esc(t('hkTo',HK.to))}</span><span class="me">${esc(HK.two?teamName(0):t('me'))} <b id="hkA">${HK.s[0]}</b></span></div><canvas id="hkc" width="360" height="600"></canvas><p class="muted center">${esc(HK.two?t('hkHelp2'):t('hkHelp'))}</p>`;
+function hkShow(){const sc=gameBar(HK.two||HK.net?'':`<span class="lvchip">Lv.${HK.L}</span>`);const w=el('div','hkw');
+  w.innerHTML=`<div class="hksc"><span class="op">${esc(HK.net?mpPN(HK.opp):HK.two?teamName(1):t('cpu'))} <b id="hkB">${HK.s[1]}</b></span><span class="muted">${esc(t('hkTo',HK.to))}</span><span class="me">${esc(HK.two?teamName(0):t('me'))} <b id="hkA">${HK.s[0]}</b></span></div><canvas id="hkc" width="360" height="600"></canvas><p class="muted center">${esc(HK.net?t('hkHelpNet'):HK.two?t('hkHelp2'):t('hkHelp'))}</p>`;
   sc.appendChild(w);show('play');const cv=$('#hkc'),ptr=new Map();
   const pos=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)/r.width*HK.W,(e.clientY-r.top)/r.height*HK.H]};
   const mv=e=>{e.preventDefault();const [x,y]=pos(e);let who=ptr.get(e.pointerId);if(!who){who=HK.two&&y<HK.H/2?'op':'me';ptr.set(e.pointerId,who)}const p=HK[who];p.tx=x;p.ty=y};
@@ -2345,8 +2353,8 @@ function hkShow(){const sc=gameBar(HK.two?'':`<span class="lvchip">Lv.${HK.L}</s
   cv.addEventListener('pointerup',e=>ptr.delete(e.pointerId));cv.addEventListener('pointercancel',e=>ptr.delete(e.pointerId));
   const tok=HK.tok;let last=performance.now();const loop=now=>{if(!HK||HK.tok!==tok||!onPlay('hockey'))return;
     /* 끝났거나 화면이 꺼졌으면 매 프레임 그리지 않고 가끔만 확인해요(배터리 절약) */
-    if(HK.done||document.hidden){if(HK.done&&!HK._fin){HK._fin=1;hkDraw(cv)}last=now;return setTimeout(()=>requestAnimationFrame(loop),400)}
-    const dt=Math.min(2.5,(now-last)/16.67);last=now;hkStep(dt);hkDraw(cv);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+    if(HK.done||(document.hidden&&!HK.net)){if(HK.done&&!HK._fin){HK._fin=1;hkDraw(cv)}last=now;return setTimeout(()=>requestAnimationFrame(loop),400)}
+    const dt=Math.min(2.5,(now-last)/16.67);last=now;(HK.net?hkStepNet:hkStep)(dt);if(!HK)return;hkDraw(cv);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 function hkPaddle(p,minY,maxY,dt,spd){const dx=p.tx-p.x,dy=p.ty-p.y,d=Math.hypot(dx,dy),m=spd?Math.min(d,spd*dt):d;const nx=d?p.x+dx/d*m:p.x,ny=d?p.y+dy/d*m:p.y;
   const cx=Math.max(p.r,Math.min(HK.W-p.r,nx)),cy=Math.max(minY+p.r,Math.min(maxY-p.r,ny));p.vx=(cx-p.x)/dt;p.vy=(cy-p.y)/dt;p.x=cx;p.y=cy}
 function hkStep(dt){const P=HK.puck,W=HK.W,H=HK.H,gL=(W-HK.goal)/2,gR=gL+HK.goal;
@@ -2430,7 +2438,7 @@ function wmAI(W,w,dt){w.think-=dt;const h=w.pts[0],r=wmR(w.m);if(w.think>0)retur
   let bf=null,bs=-1;for(const f of W.food){const dx=f.x-h[0],dy=f.y-h[1];if(Math.abs(dx)>360||Math.abs(dy)>360)continue;const d=Math.hypot(dx,dy),sc=f.v/(d+30);if(sc>bs){bs=sc;bf=f}}
   if(bf)w.tang=Math.atan2(bf.y-h[1],bf.x-h[0])+Math.sin(W.t*2+w.wig)*.25;else w.tang+=(Math.random()-.5)*.8;
   if(Math.hypot(h[0],h[1])>W.R-260)w.tang=Math.atan2(-h[1],-h[0]);w.boost=bf&&bf.v>4&&w.m>24&&Math.random()<.3}
-function wmKill(W,w,by){w.dead=true;/* 잡힌 지렁이는 보통 먹이 몇 개만 흩어 남겨요 (몸무게의 15%, 최대 12점) */const n=w.pts.length,val=Math.min(12,w.m*.15),cnt=Math.max(3,Math.min(8,Math.round(val/1.4)));for(let k=0;k<cnt;k++){const p=w.pts[Math.floor((k+.5)/cnt*n)]||w.pts[0];wmFoodAt(W,p[0]+(Math.random()-.5)*40,p[1]+(Math.random()-.5)*40,Math.min(1.8,val/cnt),wskC(w.sk))}
+function wmKill(W,w,by){w.dead=true;/* 잡힌 지렁이 자리에 구슬을 흩어 남겨요 (몸무게의 35%, 최대 40점, 뭉치지 않게 보통 크기로) */const n=w.pts.length,val=Math.min(40,w.m*.35),cnt=Math.max(4,Math.min(24,Math.round(val/1.6)));for(let k=0;k<cnt;k++){const p=w.pts[Math.floor((k+.5)/cnt*n)]||w.pts[0];wmFoodAt(W,p[0]+(Math.random()-.5)*36,p[1]+(Math.random()-.5)*36,Math.min(2,val/cnt),wskC(w.sk))}
   W.fx.push({x:w.pts[0][0],y:w.pts[0][1],t:0,c:wskC(w.sk)});
   if(by&&by.me){by.kills++;W.msg.push({s:t('wmKO',w.name),t:2.2});beep(880,.08,'triangle',.2);beep(1320,.1,'triangle',.18,.08)}
   if(w.bot)setTimeout(()=>{if(WM===W&&!W.done){W.worms=W.worms.filter(x=>x!==w);wmSpawnBot(W,Math.random()*20|0)}},1800)}
@@ -3928,8 +3936,8 @@ function friendsView(){const sc=$('#lobby');const keep=document.activeElement&&d
   if(NET.st!=='on'){wrap.appendChild(el('div','card frcard center',`<p>${esc(NET.st==='loading'?t('netLoading'):t('netOff'))}</p>`));if(NET.st!=='loading'){const b=el('button','btn pri',esc(t('netRetry')));b.onclick=()=>{netStart();setTimeout(friendsView,1500)};wrap.lastChild.appendChild(b)}else setTimeout(()=>{if(history.state&&history.state.v==='friends')friendsView()},1500);sc.appendChild(wrap);return show('lobby')}
   if(!PR.name){const c=el('div','card frcard');c.innerHTML=`<h3>${esc(t('frNameAsk'))}</h3><div class="row"><input id="frNm" maxlength="10" placeholder="${esc(t('frNamePh'))}"><button class="btn pri" id="frNmOk">${esc(t('ldSave'))}</button></div>`;wrap.appendChild(c);
     sc.appendChild(wrap);show('lobby');$('#frNmOk').onclick=()=>{const v=chatClean($('#frNm').value).replace(/[🔒♥]/g,'').trim().slice(0,10);if(!v)return;PR.name=v;savePR();renderHud();netSync();friendsView()};return}
-  const me=el('div','card frme');me.innerHTML=`<div class="frav">${avatarF()}</div><div class="frinfo"><b>${esc(myName())}</b><span class="muted">Lv.${lvInfo().l}</span><div class="frcode"><small>${esc(t('frMyCode'))}</small><code>${esc(NET.code||'······')}</code><button class="btn sm" id="frCopy">📋 ${esc(t('frCopy'))}</button></div></div>`;wrap.appendChild(me);
-  {const mpc=el('div','card frcard mpfr');mpc.innerHTML=`<div class="mpfrh"><div class="mpfric">🎉</div><div><h3>${esc(t('mpTitle'))}</h3><p class="muted">${esc(t('mpCard'))}</p></div></div><div class="mpfrg">${['🪱','🔢','🕵️','⚖️','🔮','🚩','⭕'].map(e=>`<span>${e}</span>`).join('')}</div>`;const mb=el('button','btn pri big',`🎮 ${esc(t('mpMake'))}`);mb.onclick=()=>{pop();mpPickDlg()};mpc.appendChild(mb);const rb=el('div','mprooms');mpc.appendChild(rb);mpRoomsBox(rb);wrap.appendChild(mpc)}
+  const me=el('div','card frme');me.innerHTML=`<div class="frav">${avatarF()}</div><div class="frinfo"><b>${esc(myName())}</b><div class="frcode"><span class="frlv">Lv.${lvInfo().l}</span><code title="${esc(t('frMyCode'))}">${esc(NET.code||'······')}</code><button class="btn sm" id="frCopy">📋 ${esc(t('frCopyS'))}</button></div><small class="muted frcodet">${esc(t('frMyCode'))}</small></div>`;wrap.appendChild(me);
+  {const mpc=el('div','card frcard mpfr');mpc.innerHTML=`<div class="mpfrh"><div class="mpfric">🎉</div><div class="mpfrt"><h3>${esc(t('mpTitle'))}</h3><p class="muted">${esc(t('mpCardS'))}</p></div></div>`;const mb=el('button','btn pri',`🎮 ${esc(t('mpMake'))}`);mb.onclick=()=>{pop();mpPickDlg()};mpc.querySelector('.mpfrh').appendChild(mb);const rb=el('div','mprooms');mpc.appendChild(rb);mpRoomsBox(rb);wrap.appendChild(mpc)}
   const add=el('div','card frcard');add.innerHTML=`<h3>➕ ${esc(t('frAdd'))}</h3><div class="frways"><button class="frway" id="frInv" type="button"><span>🔗</span><b>${esc(t('frInvBtn'))}</b><small>${esc(t('frInvSub'))}</small></button><button class="frway" id="frQR" type="button"><span>📱</span><b>${esc(t('frQRBtn'))}</b><small>${esc(t('frQRSub'))}</small></button><button class="frway" id="frScan" type="button"><span>📷</span><b>${esc(t('frScanBtn'))}</b><small>${esc(t('frScanSub'))}</small></button></div><p class="muted frcodeh">${esc(t('frOrCode'))}</p><div class="row"><input id="frCode" maxlength="6" autocapitalize="characters" autocomplete="off" placeholder="${esc(t('frCodePh'))}"><button class="btn pri" id="frAddBtn">${esc(t('frSend'))}</button></div>`;wrap.appendChild(add);
   const rq=Object.entries(NET.req);if(rq.length){const c=el('div','card frcard');c.innerHTML=`<h3>📨 ${esc(t('frReqs'))}</h3>`;rq.forEach(([fid,r])=>{const row=el('div','frrow');row.innerHTML=`<div class="frnm"><b>${esc(netName(r))}</b><small class="muted">${esc(ago(r.at))}</small></div>`;
       const a=el('button','btn sm pri',esc(t('frAccept')));a.onclick=()=>netAccept(fid);const d=el('button','btn sm',esc(t('frDecline')));d.onclick=()=>{pop();DB.remove('requests/'+NET.uid+'/'+fid)};row.append(a,d);c.appendChild(row)});wrap.appendChild(c)}
@@ -4116,6 +4124,7 @@ function netDecline(fid,v){DB.remove('invites/'+NET.uid+'/'+fid).catch(()=>{});i
 const MP_MAX=6;
 const MPG=[
  {id:'worm',e:'worm',ic:'🪱',min:1,base:'worm'},
+ {id:'hockey',e:'hockey',ic:'🏒',min:2,max:2,base:'hockey'},
  {id:'bingo',e:'bingo',ic:'🔢',min:2,base:'bingo'},
  {id:'liar',e:'liar',ic:'🕵️',min:3,base:'liar'},
  {id:'balance',e:'vote',ic:'⚖️',min:2,base:'balance'},
@@ -4139,6 +4148,7 @@ var MP=null;
 const mpDisc=p=>{try{const r=DB.onDisc(p,null);if(r&&r.catch)r.catch(()=>{})}catch(e){}};
 S.mp=Object.assign({n:10,tm:15,bl:3,bx:25,lt:90,vr:8},S.mp||{});
 const mpG=id=>MPGB[id]||MPGB.worm;
+const mpMaxOf=id=>(MPGB[id]&&MPGB[id].max)||MP_MAX;
 const mpName=mg=>mg.nm?(mg.nm[LANG]||mg.nm.ko):msGN(mg.base);
 const mpVis=()=>MPG.filter(g=>!(isEN()&&g.ko));
 const mpNodeP=(pid,uid)=>'rooms/'+pid+'_'+uid;
@@ -4146,7 +4156,7 @@ const mpMe=()=>({n:myName(),eq:myEq(),g:PR.gender==='boy'?'boy':'girl',lv:lvInfo
 const mpPl=()=>Object.keys((MP&&MP.hub&&MP.hub.pl)||{});
 const mpPN=uid=>{const p=MP&&MP.hub&&MP.hub.pl&&MP.hub.pl[uid];return p?netName(p):t('friend')};
 const mpRule=mg=>mg.e==='vote'?t('mpRule_'+mg.id):t('mpRule_'+mg.e);
-const mpRange=mg=>t('mpRange',mg.min,MP_MAX);
+const mpRange=mg=>mg.max===2?t('mp2p'):t('mpRange',mg.min,mg.max||MP_MAX);
 const mkB=(txt,cls,fn)=>{const b=el('button','btn '+(cls||''),esc(txt));b.onclick=()=>{pop();fn()};return b};
 function mpT(f,ms){if(!MP)return 0;const m=MP,id=setTimeout(()=>{m.T.delete(id);if(MP===m)f()},ms);m.T.add(id);return id}
 function mpOwn(p){try{const L=JSON.parse(localStorage.getItem('kk_mpn')||'[]');if(!L.includes(p))L.push(p);localStorage.setItem('kk_mpn',JSON.stringify(L.slice(-8)))}catch(e){}}
@@ -4159,11 +4169,12 @@ function mpClean(){let L=[];try{L=JSON.parse(localStorage.getItem('kk_mpn')||'[]
 function mpPickDlg(fid,change){if(NET.st!=='on')return toast(t('netOff'));
   const sec=(title,list)=>`<h4 class="mpsh">${esc(title)}</h4><div class="netgames mpgames">${list.map(g=>`<button class="btn" data-m="${g.id}"><span>${g.ic}</span>${esc(mpName(g))}<small>${esc(mpRange(g))}</small></button>`).join('')}</div>`;
   let h=`<h3>🎉 ${esc(change?t('mpChange'):fid?t('frPickGame',netName(NET.prof[fid])):t('mpPickT'))}</h3>`;
-  if(!change)h+=`<h4 class="mpsh">${esc(t('mp1v1Pick'))}</h4><div class="netgames">${NET_GAMES.map(id=>`<button class="btn" data-g="${id}"><span>${GBY[id].ic}</span>${esc(msGN(id))}<small>${esc(t('mp2p'))}</small></button>`).join('')}</div>`;
-  h+=sec(t('mpParty'),mpVis().filter(g=>g.e!=='quiz'))+sec(t('mpQuiz'),mpVis().filter(g=>g.e==='quiz'))+`<button class="btn" id="pgNo" style="margin-top:12px;width:100%">${esc(t('close'))}</button>`;
+  if(!change)h+=`<h4 class="mpsh">${esc(t('mp1v1Pick'))}</h4><div class="netgames">${NET_GAMES.map(id=>`<button class="btn" data-g="${id}"><span>${GBY[id].ic}</span>${esc(msGN(id))}<small>${esc(t('mp2p'))}</small></button>`).join('')}${mpVis().filter(g=>g.max===2).map(g=>`<button class="btn" data-m="${g.id}"><span>${g.ic}</span>${esc(mpName(g))}<small>${esc(t('mp2p'))}</small></button>`).join('')}</div>`;
+  h+=sec(t('mpParty'),mpVis().filter(g=>g.e!=='quiz'&&(change||!g.max)))+sec(t('mpQuiz'),mpVis().filter(g=>g.e==='quiz'))+`<button class="btn" id="pgNo" style="margin-top:12px;width:100%">${esc(t('close'))}</button>`;
   openDlg(`<div class="mppick">${h}</div>`);
   document.querySelectorAll('#dlg [data-g]').forEach(b=>b.onclick=()=>{closeDlg();if(fid)netHost(b.dataset.g,fid);else mpPickFriend(b.dataset.g)});
   document.querySelectorAll('#dlg [data-m]').forEach(b=>b.onclick=()=>{closeDlg();const id=b.dataset.m;if(change)return mpSetGame(id);mpCreate(id,fid?[fid]:null)});
+  if(change)document.querySelectorAll('#dlg [data-m]').forEach(b=>{const m=MPGB[b.dataset.m];if(m&&m.max&&mpPl().length>m.max)b.disabled=true});
   $('#pgNo').onclick=closeDlg}
 
 /* ---------- 방 만들기 · 들어가기 · 나가기 ---------- */
@@ -4176,7 +4187,7 @@ async function mpCreate(gid,inv){if(NET.st!=='on')return toast(t('netOff'));if(M
 async function mpJoin(pid,rd){if(NET.st!=='on')return;if(MP&&MP.pid===pid)return nav('mp',pid);
   if(!rd)rd=await DB.get('rooms/'+pid).catch(()=>null);if(!rd||!rd.mp)return toast(t('netGone'));
   if(rd.h!==NET.uid&&!NET.fr[rd.h])return toast(t('mpHostOnly'));
-  const pl=rd.pl||{};if(Object.keys(pl).length>=MP_MAX&&!pl[NET.uid])return toast(t('netFull'));
+  const pl=rd.pl||{};if(Object.keys(pl).length>=mpMaxOf(rd.g)&&!pl[NET.uid])return toast(t('netFull'));
   if(MP)mpLeave();netLeave(true);
   try{await mpNodeSet(pid);DB.remove('invites/'+NET.uid+'/'+rd.h).catch(()=>{})}catch(e){console.warn(e);return toast(t('frFail'))}
   mpEnter(pid,rd.h===NET.uid,rd);
@@ -4190,6 +4201,7 @@ function mpLeave(){if(!MP)return;const m=MP;MP=null;clearInterval(m.iv);m.T.forE
   m.un.forEach(f=>{try{f()}catch(e){}});Object.values(m.unN).forEach(f=>{try{f()}catch(e){}});if(m.botUn)try{m.botUn()}catch(e){}
   DB.remove(mpNodeP(m.pid,NET.uid)).catch(()=>{});
   if(m.host){DB.remove('rooms/'+m.pid).catch(()=>{});DB.remove('rooms/'+m.pid+'_b').catch(()=>{});m.inv.forEach(f=>DB.remove('invites/'+f+'/'+NET.uid).catch(()=>{}))}
+  if(HK&&HK.net)HK=null;
   if(WM&&WM.mp){if(WM.started&&!WM.me.dead){WM.lastM=WM.me.m;wmMPAward(WM)}WM=null;document.body.classList.remove('wmfull')}if(SES&&SES.mp)SES=null;
   try{localStorage.removeItem('kk_mpn')}catch(e){}netStatus(true)}
 function mpView(){const st=history.state||{};if(!MP||MP.pid!==st.g)return nav('friends',null,true);MP.key='';mpRender()}
@@ -4205,7 +4217,7 @@ function mpHub(v){if(!MP)return;
 function mpNode(uid,v){if(!MP)return;MP.nodes[uid]=v;const H=MP.hub;if(!H)return;
   if(MP.host){const pl=H.pl||{};
     if(v&&v.dc&&v.p===MP.pid){if(!MP.dec)MP.dec=new Set();if(!MP.dec.has(uid)){MP.dec.add(uid);toast(t('invDeclined',netName(NET.prof[uid]||v)));if(MP.hub.st==='wait'){MP.key='';mpRender()}}}
-    else if(v&&v.p===MP.pid&&!pl[uid]&&(uid===NET.uid||NET.fr[uid])&&Object.keys(pl).length<MP_MAX){if(MP.dec)MP.dec.delete(uid);if(!MP.adding)MP.adding={};if(!MP.adding[uid]){MP.adding[uid]=1;DB.update('rooms/'+MP.pid,{['pl/'+uid]:{n:netName(v),eq:safeEq(v.eq),g:v.g==='boy'?'boy':'girl',lv:Math.max(1,Math.min(999,+v.lv||1))}}).catch(()=>{}).finally(()=>{if(MP&&MP.adding)delete MP.adding[uid]})}}
+    else if(v&&v.p===MP.pid&&!pl[uid]&&(uid===NET.uid||NET.fr[uid])&&Object.keys(pl).length<mpMaxOf(H.g)){if(MP.dec)MP.dec.delete(uid);if(!MP.adding)MP.adding={};if(!MP.adding[uid]){MP.adding[uid]=1;DB.update('rooms/'+MP.pid,{['pl/'+uid]:{n:netName(v),eq:safeEq(v.eq),g:v.g==='boy'?'boy':'girl',lv:Math.max(1,Math.min(999,+v.lv||1))}}).catch(()=>{}).finally(()=>{if(MP&&MP.adding)delete MP.adding[uid]})}}
     else if(!v&&pl[uid]&&uid!==NET.uid)DB.update('rooms/'+MP.pid,{['pl/'+uid]:null}).catch(()=>{})}
   const E=MPE[mpG(H.g).e];if(E&&E.node)E.node(uid,v);if(H.st!=='wait')mpRender()}
 function mpHW(up){if(!MP||!MP.host)return;MP.wrote=MP.key;DB.update('rooms/'+MP.pid,up).catch(e=>{console.warn(e);if(MP)MP.wrote=null})}
@@ -4214,7 +4226,7 @@ function mpTick(){if(!MP||!MP.hub||MP.gone)return;const H=MP.hub,E=MPE[mpG(H.g).
   if(MP.host&&E.host&&MP.wrote!==MP.key)E.host(H,now-MP.hphT);if(E.tick)E.tick(H,now-MP.phT)}
 const MP_CLR={qs:null,qi:null,ph:null,ans:null,gain:null,sc:null,calls:null,ord:null,ti:null,win:null,cat:null,w:null,lr:null,vt:null,gs:null,ch:null,out:null,goal:null,T:null,all:null};
 function mpSetGame(id){if(!MP||!MP.host)return;mpHW(Object.assign({},MP_CLR,{g:id,st:'wait'}))}
-function mpStart(){if(!MP||!MP.host)return;const H=MP.hub,mg=mpG(H.g),E=MPE[mg.e];const n=mpPl().length;if(n<mg.min)return toast(mg.e==='liar'?t('lrNeed3'):t('mpNeed',mg.min-n));
+function mpStart(){if(!MP||!MP.host)return;const H=MP.hub,mg=mpG(H.g),E=MPE[mg.e];const n=mpPl().length;if(n<mg.min)return toast(mg.e==='liar'?t('lrNeed3'):t('mpNeed',mg.min-n));if(n>(mg.max||MP_MAX))return toast(t('mpTooMany',mg.max));
   const up=Object.assign({},E.start(H,mg));up.st='play';up.rd=(H.rd||0)+1;MP.my=null;mpHW(up)}
 
 /* ---------- 화면 ---------- */
@@ -4224,18 +4236,18 @@ function mpRender(){if(!MP)return;const st=history.state||{};if(st.v!=='mp')retu
   const H=MP.hub;if(!H)return;const mg=mpG(H.g),E=MPE[mg.e];
   const k=H.st==='wait'?'wait|'+H.g+'|'+mpPl().sort().join(',')+'|'+MP.inv.size+'|'+(MP.dec?MP.dec.size:0):(E.key?E.key(H):H.st+'|'+H.rd);
   if(k===MP.key)return mpPart();
-  MP.key=k;MP.phT=performance.now();if(MP.host)MP.hphT=performance.now();if(WM&&WM.mp&&!(mg.e==='worm'&&H.st==='play'))wmMPStop();
+  MP.key=k;MP.phT=performance.now();if(MP.host)MP.hphT=performance.now();if(WM&&WM.mp&&!(mg.e==='worm'&&H.st==='play'))wmMPStop();if(HK&&HK.net&&!(mg.e==='hockey'&&H.st==='play'))HK=null;
   if(H.st==='wait')mpLobby(sc,H,mg);else if(H.st==='end'&&!E.ownEnd)mpEnd(sc,H,mg);else E.render(sc,H,mg);show('play')}
 function mpPart(){if(!MP||!MP.hub||MP.gone)return;const H=MP.hub,E=MPE[mpG(H.g).e];if(H.st!=='wait'&&E&&E.part)E.part(H)}
 const mpAv=(p,cls='frav sm')=>`<div class="${cls}">${netAv(p)}</div>`;
 function mpLobby(sc,H,mg){sc.innerHTML='';sc.appendChild(topBar(mpName(mg),mg.ic));const pl=H.pl||{},ids=Object.keys(pl),n=ids.length;
   sc.appendChild(el('div','mproom',`<span class="mpdot"></span><b>🏠 ${esc(MP.host?t('mpMyRoom'):t('mpRoomOf',H.hn||mpPN(H.h)))}</b><span>${esc(t('mpRoomOpen'))}</span><small>${esc(MP.host?t('mpLeaveHost'):t('mpLeaveGuest'))}</small>`));
-  sc.appendChild(el('div','card mpcard mpinfo',`<div class="mpbig">${mg.ic}</div><div><b>${esc(mpName(mg))}</b><p class="muted">${esc(mpRule(mg))}</p><small class="mpcnt">${esc(t('mpCount',n,MP_MAX))}</small></div>`));
+  sc.appendChild(el('div','card mpcard mpinfo',`<div class="mpbig">${mg.ic}</div><div><b>${esc(mpName(mg))}</b><p class="muted">${esc(mpRule(mg))}</p><small class="mpcnt">${esc(t('mpCount',n,mpMaxOf(H.g)))}</small></div>`));
   const pc=el('div','card mpcard');const wait=MP.host?[...MP.inv].filter(f=>!pl[f]):[];
-  pc.innerHTML=`<h3>👫 ${esc(t('mpPlayers'))}</h3><div class="mppl">${ids.map(u=>`<div class="mpp${u===NET.uid?' me':''}">${mpAv(pl[u])}<b>${esc(netName(pl[u]))}</b>${u===H.h?`<small>👑 ${esc(t('mpHost'))}</small>`:''}</div>`).join('')}${wait.map(f=>{const dc=MP.dec&&MP.dec.has(f);return `<div class="mpp wait${dc?' dc':''}">${mpAv(NET.prof[f])}<b>${esc(netName(NET.prof[f]))}</b><small>${esc(dc?t('invDeclinedSt'):t('mpInvited'))}</small></div>`}).join('')}${MP.host&&n+wait.length<MP_MAX?`<button class="mpp add" id="mpAdd"><span>➕</span><b>${esc(t('mpInvite'))}</b></button>`:''}</div><p class="muted mpsafe">🔒 ${esc(t('mpSafe'))}</p>`;
+  pc.innerHTML=`<h3>👫 ${esc(t('mpPlayers'))}</h3><div class="mppl">${ids.map(u=>`<div class="mpp${u===NET.uid?' me':''}">${mpAv(pl[u])}<b>${esc(netName(pl[u]))}</b>${u===H.h?`<small>👑 ${esc(t('mpHost'))}</small>`:''}</div>`).join('')}${wait.map(f=>{const dc=MP.dec&&MP.dec.has(f);return `<div class="mpp wait${dc?' dc':''}">${mpAv(NET.prof[f])}<b>${esc(netName(NET.prof[f]))}</b><small>${esc(dc?t('invDeclinedSt'):t('mpInvited'))}</small></div>`}).join('')}${MP.host&&n+wait.length<mpMaxOf(H.g)?`<button class="mpp add" id="mpAdd"><span>➕</span><b>${esc(t('mpInvite'))}</b></button>`:''}</div><p class="muted mpsafe">🔒 ${esc(t('mpSafe'))}</p>`;
   sc.appendChild(pc);const a=pc.querySelector('#mpAdd');if(a)a.onclick=()=>{pop();mpInviteDlg()};
   if(MP.host){const E=MPE[mg.e];if(E.opts){const ob=el('div','mpopts');E.opts(ob);sc.appendChild(ob)}
-    const r=el('div','mpbtns');const ok=n>=mg.min;const sb=mkB('▶ '+t('mpStart'),'pri big mpgo',mpStart);if(!ok){sb.disabled=true;r.appendChild(el('p','muted center',esc(mg.e==='liar'?t('lrNeed3'):t('mpNeed',mg.min-n))))}
+    const r=el('div','mpbtns');const ok=n>=mg.min&&n<=(mg.max||MP_MAX);const sb=mkB('▶ '+t('mpStart'),'pri big mpgo',mpStart);if(!ok){sb.disabled=true;r.appendChild(el('p','muted center',esc(n>(mg.max||MP_MAX)?t('mpTooMany',mg.max):mg.e==='liar'?t('lrNeed3'):t('mpNeed',mg.min-n))))}
     r.appendChild(sb);r.appendChild(mkB('🎮 '+t('mpChange'),'',()=>mpPickDlg(null,true)));r.appendChild(mkB('🚪 '+t('mpLeaveBtn'),'',goBack));sc.appendChild(r)}
   else{const r=el('div','mpbtns');r.appendChild(el('div','card mpcard center mpwait',`<div class="netspin">⏳</div><b>${esc(t('mpWaitHost'))}</b>`));r.appendChild(mkB('🚪 '+t('mpLeaveBtn'),'',goBack));sc.appendChild(r)}}
 const fmtPts=n=>t('mpPts',fmtCoin(n||0));
@@ -4246,7 +4258,7 @@ function mpEnd(sc,H,mg){sc.innerHTML='';sc.appendChild(topBar(mpName(mg),mg.ic))
   const c=el('div','card mpcard mpend');c.innerHTML=`<div class="mpbig">🏆</div><h2>${esc(win.length>1?t('mpTie'):t('mpWin',netName(pl[win[0]])))}</h2>${mpBoard(H,{big:1})}`;const rw=mpRw('end',20,5,win.includes(NET.uid)?[15,10]:null);if(rw)c.appendChild(rw);sc.appendChild(c);sc.appendChild(mpBtns());
   if(win.includes(NET.uid)){fanfare();confetti(160)}else ding()}
 function mpBtns(again){const r=el('div','mpbtns');
-  if(MP.host){r.appendChild(mkB('🔁 '+(again||t('mpAgain')),'pri big',mpStart));r.appendChild(mkB('🎮 '+t('mpOther'),'',()=>mpPickDlg(null,true)));if(mpPl().length<MP_MAX)r.appendChild(mkB('👋 '+t('mpInvite'),'',mpInviteDlg))}
+  if(MP.host){r.appendChild(mkB('🔁 '+(again||t('mpAgain')),'pri big',mpStart));r.appendChild(mkB('🎮 '+t('mpOther'),'',()=>mpPickDlg(null,true)));if(mpPl().length<mpMaxOf(MP.hub.g))r.appendChild(mkB('👋 '+t('mpInvite'),'',mpInviteDlg))}
   else r.appendChild(el('p','muted center',esc(t('mpWaitHost'))));
   r.appendChild(mkB('🚪 '+t('mpLeaveBtn'),'',goBack));return r}
 /* ---------- 친구 부르기 ---------- */
@@ -4254,7 +4266,7 @@ function mpInviteDlg(){if(!MP||!MP.host)return;const ids=Object.keys(NET.fr||{})
   const pl=(MP.hub&&MP.hub.pl)||{};
   if(!ids.length){openDlg(`<div class="center"><div class="mpbig">👫</div><p>${esc(t('mpInvNone'))}</p><button class="btn pri" id="ivC" style="margin-top:12px">${esc(t('close'))}</button></div>`);$('#ivC').onclick=closeDlg;return}
   openDlg(`<h3>👋 ${esc(t('mpInvT'))}</h3><div class="mpinv">${ids.map(f=>{const p=NET.prof[f]||{},s=NET.stat[f]||{},inn=!!pl[f],sent=MP.inv.has(f);return `<label class="mpiv${s.on?' on':''}${inn?' in':''}"><input type="checkbox" value="${esc(f)}" ${inn?'disabled':''}>${mpAv(p)}<b>${esc(netName(p))}</b><small>${inn?esc(t('mpInRoom')):sent?esc(t('mpInvited')):s.on?'● '+esc(t('frOn')):esc(ago(s.at))}</small></label>`}).join('')}</div><div class="row center" style="margin-top:12px"><button class="btn" id="ivNo">${esc(t('close'))}</button><button class="btn pri" id="ivGo" disabled>${esc(t('mpInvSend',0))}</button></div>`);
-  const upd=()=>{const n=document.querySelectorAll('.mpinv input:checked').length;const b=$('#ivGo');b.disabled=!n;b.textContent=t('mpInvSend',n)};document.querySelectorAll('.mpinv input').forEach(i=>i.onchange=upd);
+  const lim=mpMaxOf(MP.hub&&MP.hub.g)-Object.keys(pl).length;const upd=e=>{if(e&&e.target.checked){const on=[...document.querySelectorAll('.mpinv input:checked')];if(on.length>lim)on.filter(x=>x!==e.target).slice(0,on.length-lim).forEach(x=>x.checked=false)}const n=document.querySelectorAll('.mpinv input:checked').length;const b=$('#ivGo');b.disabled=!n;b.textContent=t('mpInvSend',n)};document.querySelectorAll('.mpinv input').forEach(i=>i.onchange=upd);
   $('#ivNo').onclick=closeDlg;$('#ivGo').onclick=()=>{const L=[...document.querySelectorAll('.mpinv input:checked')].map(i=>i.value);closeDlg();mpInvite(L)}}
 function mpInvite(L){if(!MP||!MP.host)return;const g=mpG(MP.hub.g);let n=0;
   L.slice(0,MP_MAX).forEach(f=>{if(!NET.fr[f])return;MP.inv.add(f);n++;DB.set('invites/'+f+'/'+NET.uid,{g:g.base,mg:g.id,r:MP.pid,n:myName(),at:DB.TS,mp:1}).catch(()=>{})});
@@ -4271,7 +4283,7 @@ function mpRoomsBox(box){if(NET.st!=='on')return;const now=Date.now(),R=new Map(
   const list=box.querySelector('.mprl');
   Promise.all([...R.entries()].map(([r,o])=>mpRoomGet(r).then(rd=>[r,o,rd]))).then(rows=>{if(!box.isConnected)return;list.innerHTML='';let n=0;
     for(const [r,o,rd] of rows){if(!rd||rd.lf)continue;const mp=!!rd.mp,mg=mp?MPGB[rd.g]:null,g=GBY[rd.g];if(!mp&&!g)continue;
-      const cnt=mp?Object.keys(rd.pl||{}).length:(rd.gu?2:1),max=mp?MP_MAX:2,full=cnt>=max&&!(mp&&(rd.pl||{})[NET.uid]),okHost=rd.h===NET.uid||!!NET.fr[rd.h];
+      const cnt=mp?Object.keys(rd.pl||{}).length:(rd.gu?2:1),max=mp?mpMaxOf(rd.g):2,full=cnt>=max&&!(mp&&(rd.pl||{})[NET.uid]),okHost=rd.h===NET.uid||!!NET.fr[rd.h];
       const host=netName(NET.prof[rd.h]||{n:rd.hn});const st=rd.st==='wait'||(!mp&&!rd.gu)?t('mpWaiting'):t('mpPlaying');
       const row=el('div','mpr2'+(o.inv?' inv':''),`<span class="mpr2ic">${mp&&mg?mg.ic:g.ic}</span><div class="mpr2t"><b>${esc(mp&&mg?mpName(mg):msGN(g.id))}</b><small>👑 ${esc(t('mpRoomOf',host))} · 👫 ${cnt}/${max} · ${esc(st)}</small>${o.inv?`<small class="mpr2i">📨 ${esc(t('mpInvitedMe'))}</small>`:''}</div>`);
       const go=el('button','btn sm '+(full||!okHost?'':'pri'),esc(full?t('mpFull'):!okHost?t('mpOnlyHostF'):t('mpEnter')));go.disabled=full||!okHost;go.onclick=()=>{pop();netJoin(r)};row.appendChild(go);
@@ -4290,6 +4302,10 @@ function grpReward(xp,coin,quiet){const d=new Date().toLocaleDateString('en-CA')
   if(!quiet)toast(t('rwLine',X,C+lvb)+(after>before?' · 🎉 Lv.'+after:''));if(after>before){fanfare();confetti(80)}return {X,C:C+lvb,up:after>before}}
 function mpRw(kind,xp,coin,bonus){if(!MP||!MP.hub)return null;const key=kind+'|'+MP.pid+'|'+MP.hub.rd;if(!MP.rw)MP.rw=new Set();if(MP.rw.has(key))return null;MP.rw.add(key);
   if(mpPl().length<2&&kind!=='worm')return null;const r=grpReward(xp+(bonus?bonus[0]:0),coin+(bonus?bonus[1]:0),1);if(!r)return null;return el('p','rwline',esc(t('rwLine',r.X,r.C))+(r.up?' · 🎉 Lv.'+lvInfo().l:''))}
+
+/* 최근에 나온 문제·질문·제시어는 빼고 골라요. 다 나오면 처음부터 다시 */
+function mpFresh(key,arr,n,idf){let seen=[];try{seen=JSON.parse(localStorage.getItem('kk_mpf_'+key)||'[]')}catch(e){}const S_=new Set(seen);let pool=arr.filter(x=>!S_.has(idf(x)));
+  if(pool.length<n){pool=arr.slice();seen=[]}const pick=shuffle(pool).slice(0,n);seen=seen.concat(pick.map(idf)).slice(-Math.max(0,arr.length-n));try{localStorage.setItem('kk_mpf_'+key,JSON.stringify(seen))}catch(e){}return pick}
 /* ================= 퀴즈 대결 ================= */
 const MQ_COL=['#ff4d6d','#2f9bff','#f5a524','#14b789'],MQ_SH=['▲','◆','●','■'];
 function mqPool(set){switch(set){
@@ -4311,7 +4327,7 @@ function mqPool(set){switch(set){
 function mqWrong(pool,a){a=String(a);const al=a.length;const seen=new Set([a]);const c=[];for(const x of shuffle(pool)){const v=String(x.a);if(seen.has(v))continue;seen.add(v);c.push(v);if(c.length>=14)break}
   return c.sort((x,y)=>Math.abs(x.length-al)-Math.abs(y.length-al)).slice(0,3)}
 function mqMake(set,n){const pool=mqPool(set).filter(x=>x.a!=null&&String(x.a).trim());
-  return shuffle(pool).slice(0,n).map(x=>{const A=String(x.a);let c;
+  return (set==='math'?shuffle(pool).slice(0,n):mpFresh('q_'+set,pool,n,x=>String(x.a))).map(x=>{const A=String(x.a);let c;
     if(x.k==='ox')c=isEN()?['True','False']:['O','X'];
     else if(x.k==='math'){const a=+A,s=new Set([A]);let g=0;while(s.size<4&&g++<80){const d=(1+Math.floor(Math.random()*(a>30?12:5)))*(Math.random()<.5?-1:1);if(a+d>=0)s.add(String(a+d))}c=shuffle([...s])}
     else c=shuffle([A,...mqWrong(pool,A)]);
@@ -4362,7 +4378,7 @@ MPE.quiz={
 /* ================= 밸런스 게임 · 텔레파시 ================= */
 MPE.vote={
   opts(box){box.appendChild(optBox(t('mvRounds'),pills([5,8,12],S.mp.vr,v=>t('mvR',v),v=>{S.mp.vr=v;saveS();MP.key='';mpRender()})))},
-  start(H,mg){const L=mg.id==='tele'?P(D.TELE,E.TELE).filter(x=>x.x&&x.y):P(D.BALANCE,E.BALANCE);return {qs:shuffle(L).slice(0,S.mp.vr).map(x=>({x:x.x,y:x.y})),qi:0,ph:'q',sc:Object.fromEntries(mpPl().map(u=>[u,0])),gain:null,ans:null,all:null}},
+  start(H,mg){const L=mg.id==='tele'?P(D.TELE,E.TELE).filter(x=>x.x&&x.y):P(D.BALANCE,E.BALANCE);return {qs:mpFresh('v_'+mg.id,L,S.mp.vr,x=>x.x+'|'+x.y).map(x=>({x:x.x,y:x.y})),qi:0,ph:'q',sc:Object.fromEntries(mpPl().map(u=>[u,0])),gain:null,ans:null,all:null}},
   key:H=>H.st+'|'+H.rd+'|'+H.qi+'|'+H.ph,
   host(H,el_){const ids=mpPl();
     if(H.ph==='q'){const ans=mqAns(H);if(ids.every(u=>ans[u])||el_>15000){const A={};ids.forEach(u=>{if(ans[u])A[u]=ans[u].c});const v=Object.keys(A),c0=v.filter(u=>A[u]===0).length,c1=v.length-c0,sc=Object.assign({},H.sc||{}),gain={};let all=0;
@@ -4427,7 +4443,7 @@ MPE.bingo={ownEnd:1,
 const lrData=()=>isEN()?E.LIAR:D.LIAR;
 MPE.liar={
   opts(box){box.appendChild(optBox(t('lrTime'),pills([60,90,120],S.mp.lt,v=>t('lrSec',v),v=>{S.mp.lt=v;saveS();MP.key='';mpRender()})))},
-  start(H){const L=lrData(),cats=Object.keys(L),cat=cats[Math.random()*cats.length|0],words=L[cat],w=words[Math.random()*words.length|0],ids=mpPl();
+  start(H){const L=lrData(),all=[];Object.keys(L).forEach(c=>L[c].forEach(x=>all.push([c,x])));const [cat,w]=mpFresh('liar_'+LANG,all,1,x=>x[0]+'|'+x[1])[0],words=L[cat],ids=mpPl();
     return {cat,w,lr:ids[Math.random()*ids.length|0],ord:shuffle(ids),ph:'card',T:S.mp.lt,vt:null,gs:null,out:null,ch:shuffle([w,...shuffle(words.filter(x=>x!==w)).slice(0,5)]),sc:H.g==='liar'&&H.sc?H.sc:{}}},
   key:H=>H.st+'|'+H.rd+'|'+H.ph,
   host(H,el_){const ids=mpPl(),ord=(H.ord||[]).filter(u=>ids.includes(u));
@@ -4463,6 +4479,57 @@ MPE.liar={
   part(H){if(H.ph!=='vote')return;const m=$('#lrMsg');if(!m)return;const ids=(H.ord||[]).filter(u=>(H.pl||{})[u]);const n=ids.filter(u=>{const v=MP.nodes[u]&&MP.nodes[u].v;return v&&v.r===H.rd}).length;m.innerHTML=`<small>${esc(t('lrVoted',n,ids.length))}</small>`},
   tick(H,el_){if(H.ph!=='talk')return;const c=$('#lrCd');if(c)c.textContent='⏱ '+Math.max(0,Math.ceil(((H.T||90)*1000-el_)/1000))+'s'}};
 
+
+/* ================= 에어하키: 친구랑 각자 폰으로 =================
+   두 폰 모두 내 채가 아래쪽이에요. 위치는 서로 뒤집어서(가로·세로) 보내요.
+   퍽은 지금 퍽이 있는 쪽 사람의 폰이 움직이고, 가운데 선을 넘으면 상대 폰에 넘겨줘요.
+   그래서 내 쪽에서 치는 건 바로바로 반응하고, 골은 골을 먹은 쪽 폰이 알려요. */
+S.mp.hk=S.mp.hk||7;
+MPE.hockey={ownEnd:1,
+  opts(box){box.appendChild(optBox(t('hkGoalTo'),pills([5,7,10],S.mp.hk,v=>t('hkTo',v),v=>{S.mp.hk=v;saveS();MP.key='';mpRender()})))},
+  start(H){const ids=mpPl();return {to:S.mp.hk,sv:ids[Math.random()*ids.length|0],win:null,fs:null,sc:H.g==='hockey'&&H.sc?H.sc:{}}},
+  key:H=>H.st+'|'+H.rd,
+  host(H,el_){if(H.st!=='play')return;const ids=mpPl();if(ids.length<2){if(el_>3000)mpHW({st:'end',win:ids,fs:null});return}
+    const c={};ids.forEach(u=>{const h=MP.nodes[u]&&MP.nodes[u].hk;c[u]=h&&h.r===H.rd?(+h.c||0):0});const [a,b]=ids,sa=c[b],sb=c[a],to=H.to||7;
+    if(sa>=to||sb>=to){const w=sa>=to?a:b,sc=Object.assign({},H.sc||{});sc[w]=(sc[w]||0)+1;mpHW({st:'end',win:[w],fs:{[a]:sa,[b]:sb},sc})}},
+  render(sc,H,mg){if(H.st==='end')return hkNetEnd(sc,H,mg);hkNetStart(H)},
+  node(uid,v){if(HK&&HK.net)hkNetNode(uid,v)}};
+function hkNetStart(H){const opp=mpPl().find(u=>u!==NET.uid)||'';SES={g:GBY.hockey,type:'hockey',solo:false,mp:1};
+  HK={L:5,D:5,two:false,net:1,opp,rd:H.rd,W:360,H:600,goal:130,s:[0,0],to:H.to||7,run:true,puck:{x:180,y:300,vx:0,vy:0,r:15},
+    me:{x:180,y:520,vx:0,vy:0,r:28,tx:180,ty:520},op:{x:180,y:80,vx:0,vy:0,r:28,tx:180,ty:80},pause:80,done:false,tok:Math.random(),own:H.sv===NET.uid,n:0,c:0,oc:0,rx:null,hand:null,sent:0};
+  if(HK.own)HK.puck.y=HK.H/2+1;const o=MP.nodes[opp];if(o)hkNetNode(opp,o);hkShow()}
+const hkFlip=(p,W,H)=>({x:W-p.x,y:H-p.y,vx:-p.vx,vy:-p.vy});
+function hkNetNode(uid,v){const K=HK;if(!K||uid!==K.opp)return;const h=v&&v.hk;if(!h||h.r!==K.rd)return;const now=performance.now(),W=K.W,H=K.H;
+  K.op.tx=W-(+h.px||W/2);K.op.ty=H-(+h.py||520);
+  const oc=+h.c||0;if(oc>K.oc){ding()}K.oc=oc;K.s[0]=oc;K.s[1]=K.c;const a=$('#hkA'),b=$('#hkB');if(a)a.textContent=K.s[0];if(b)b.textContent=K.s[1];
+  const pk=h.pk;if(!pk)return;
+  if(pk.o===NET.uid&&pk.n>K.n){/* 퍽이 내 쪽으로 넘어왔어요: 이제 내 폰이 움직여요 */const f=hkFlip(pk,W,H);Object.assign(K.puck,f);K.own=true;K.n=pk.n;K.hand=null;K.rx=null;K.pause=0}
+  else if(pk.o===K.opp&&!K.own&&pk.n>=K.n){K.n=pk.n;K.hand=null;K.rx=Object.assign(hkFlip(pk,W,H),{t:now,p:pk.p?1:0})}}
+function hkStepNet(dt){const K=HK,P=K.puck,W=K.W,H=K.H,gL=(W-K.goal)/2,gR=gL+K.goal,now=performance.now();
+  hkPaddle(K.me,H/2,H,dt,0);
+  {const o=K.op,k=Math.min(1,.45*dt),nx=o.x+(o.tx-o.x)*k,ny=Math.max(o.r,Math.min(H/2-o.r,o.y+(o.ty-o.y)*k));o.vx=(nx-o.x)/dt;o.vy=(ny-o.y)/dt;o.x=nx;o.y=ny}
+  if(K.own){
+    if(K.pause>0){K.pause-=dt;if(K.pause<=0&&!P.vx&&!P.vy){P.vx=(Math.random()-.5)*2;P.vy=2.5}}
+    else{const sub=4;for(let k=0;k<sub;k++){const d=dt/sub;P.x+=P.vx*d;P.y+=P.vy*d;
+      if(P.x<P.r){P.x=P.r;P.vx=Math.abs(P.vx)*.92;beep(300,.03,'square',.05)}if(P.x>W-P.r){P.x=W-P.r;P.vx=-Math.abs(P.vx)*.92;beep(300,.03,'square',.05)}
+      const inGoal=P.x>gL+P.r*.4&&P.x<gR-P.r*.4;if(P.y>H-P.r&&!inGoal){P.y=H-P.r;P.vy=-Math.abs(P.vy)*.92}
+      if(P.y>H+P.r){/* 내 골대에 들어갔어요 */K.c++;K.s[1]=K.c;const b=$('#hkB');if(b)b.textContent=K.c;buzz();P.x=W/2;P.y=H/2+1;P.vx=0;P.vy=0;K.pause=80;break}
+      for(const p of [K.me,K.op]){const dx=P.x-p.x,dy=P.y-p.y,dd=Math.hypot(dx,dy),mn=P.r+p.r;if(dd<mn&&dd>0){const nx=dx/dd,ny=dy/dd;P.x=p.x+nx*mn;P.y=p.y+ny*mn;
+        const rv=(P.vx-p.vx)*nx+(P.vy-p.vy)*ny;if(rv<0){P.vx-=1.9*rv*nx;P.vy-=1.9*rv*ny}P.vx+=p.vx*.25;P.vy+=p.vy*.25;beep(520,.04,'triangle',.15)}}
+      if(P.y<H/2-2&&P.vy<0){/* 가운데 선을 넘었어요: 친구 폰에 넘겨줘요 */K.own=false;K.n++;K.hand={x:P.x,y:P.y,vx:P.vx,vy:P.vy,t:now};K.rx=null;break}}
+    const sp=Math.hypot(P.vx,P.vy),mx=18;if(sp>mx){P.vx*=mx/sp;P.vy*=mx/sp}P.vx*=Math.pow(.996,dt);P.vy*=Math.pow(.996,dt)}}
+  else{const st=K.rx||K.hand;if(st){const age=Math.min(14,(now-st.t)/16.67);let x=st.x+st.vx*age,y=st.y+st.vy*age;
+      if(x<P.r)x=2*P.r-x;if(x>W-P.r)x=2*(W-P.r)-x;P.x=Math.max(P.r,Math.min(W-P.r,x));P.y=Math.max(-P.r,Math.min(H/2+P.r,y));P.vx=st.vx;P.vy=st.vy}
+    K.pause=K.rx&&K.rx.p?1:0}
+  hkNetSend(now,!K.own&&K.hand&&!K.handSent)}
+function hkNetSend(now,force){const K=HK;if(!MP||(!force&&now-K.sent<45))return;K.sent=now;if(force)K.handSent=1;const P=K.puck,r1=x=>Math.round(x*10)/10,r2=x=>Math.round(x*100)/100;
+  const hk={r:K.rd,px:Math.round(K.me.x),py:Math.round(K.me.y),c:K.c};
+  if(K.own){K.handSent=0;hk.pk={x:r1(P.x),y:r1(P.y),vx:r2(P.vx),vy:r2(P.vy),o:NET.uid,n:K.n,p:K.pause>0?1:0}}
+  else if(K.hand)hk.pk={x:r1(K.hand.x),y:r1(K.hand.y),vx:r2(K.hand.vx),vy:r2(K.hand.vy),o:K.opp,n:K.n,p:0};
+  mpMine({hk})}
+function hkNetEnd(sc,H,mg){HK=null;sc.innerHTML='';sc.appendChild(topBar(mpName(mg),mg.ic));const pl=H.pl||{},w=(H.win||[])[0],fs=H.fs||{},opp=Object.keys(pl).find(u=>u!==NET.uid);
+  const c=el('div','card mpcard mpend hkend');c.innerHTML=`<div class="mpbig">🏒</div><h2>${esc(w?t('hkWinNet',w===NET.uid?t('me'):netName(pl[w]||{})):t('mpTie'))}</h2>${H.fs?`<div class="hkfs"><div>${mpAv(pl[NET.uid])}<b>${esc(t('me'))}</b><span>${fs[NET.uid]||0}</span></div><i>:</i><div>${mpAv(pl[opp]||{})}<b>${esc(opp?netName(pl[opp]||{}):t('friend'))}</b><span>${opp?fs[opp]||0:0}</span></div></div>`:''}<h3>🏆 ${esc(t('bgWins'))}</h3>${mpBoard(H,{fmt:n=>t('bgWinN',n)})}`;
+  const rw=mpRw('hockey',12,4,w===NET.uid?[15,6]:null);if(rw)c.appendChild(rw);sc.appendChild(c);sc.appendChild(mpBtns(t('bgAgain')));if(w===NET.uid){fanfare();confetti(150)}else ding()}
 /* ================= 지렁이 대작전: 여럿이 (넓은 맵 · 점수 무제한 · 다시 시작 · 🪙100 이어하기) ================= */
 const WMP_R=2600,WMP_COST=100;
 function wmSafeSpot(W){let best=[0,0],bd=-1;for(let k=0;k<30;k++){const [x,y]=wmRand(W.R-300);let d=1e9;for(const o of W.worms){if(o.dead||o===W.me)continue;for(let i=0;i<o.pts.length;i+=6){const p=o.pts[i];d=Math.min(d,Math.hypot(p[0]-x,p[1]-y))}}if(d>bd){bd=d;best=[x,y]}if(d>650)break}return best}
@@ -4547,6 +4614,7 @@ function wmMPRespawn(keep){const W=WM;if(!W)return;const m=keep?Math.max(22,W.la
 
 /* 여럿이 같이 놀기 문구 */
 Object.assign(T.ko,{
+ mpCardS:'친구 여러 명과 각자 폰으로 · 최대 6명',frCopyS:'보내기',mpTooMany:n=>`이 게임은 ${n}명만 할 수 있어요`,hkGoalTo:'몇 점 먼저 내면 이길까요?',hkHelpNet:'내 채는 항상 아래쪽이에요. 손가락으로 움직여서 퍽을 쳐요!',hkWinNet:n=>`${n} 승리!`,
  mpRooms:'지금 열린 방',mpNoRooms:'지금 열린 방이 없어요. 방을 만들어 친구를 불러 봐요!',mpRoomOf:n=>`${n}의 방`,mpMyRoom:'내가 만든 방',mpRoomOpen:'열려 있어요',mpLeaveHost:'이 화면에서 나가면 방이 닫혀요',mpLeaveGuest:'이 화면에서 나가면 방에서 나와요',
  mpWaiting:'친구 기다리는 중',mpPlaying:'게임 중',mpEnter:'들어가기',mpFull:'가득 찼어요',mpOnlyHostF:'방장 친구만',mpInvitedMe:'나를 불렀어요',mp1v1Pick:'⚔️ 1:1 대결 (친구 한 명과)',mp2p:'2명',mpWho:'누구랑 할까요?',mpOpenNow:'방을 만들었어요! 친구가 들어오면 여기에 보여요',
  invFrom:n=>`${n}이(가) 초대했어요!`,invGame:g=>`「${g}」 같이 하재요`,invAccept:'참가하기',invDecline:'거절하기',invDeclined:n=>`${n}이(가) 초대를 거절했어요`,invDeclinedSt:'거절했어요',invDeclinedTip:'다른 친구를 불러 보거나 취소를 눌러요',invDeclinedMe:'초대를 거절했어요',invGroup:n=>`지금 ${n}명이 방에 있어요`,
@@ -4571,6 +4639,7 @@ Object.assign(T.ko,{
  wmMPTap:'탭해서 시작!',wmMPGoal:'점수 무제한 · 친구들과 같은 맵',wmMPHelp:'손가락을 끄는 쪽으로 움직이고 ⚡를 누르면 빨라져요. 잡혀도 다시 할 수 있어요!',wmBy:n=>`${n}에게 잡혔어요`,wmOut:'벽에 부딪혔어요',
  wmScore:n=>`점수 ${n}`,wmBest:n=>`최고 ${n}`,wmCont:'이어서 하기',wmRe:'처음부터 다시 시작',wmNoCoin:'코인이 모자라요',wmContOk:'❤️ 이어서 해요!'});
 Object.assign(T.en,{
+ mpCardS:'Several friends, each on their own phone · up to 6',frCopyS:'Send',mpTooMany:n=>`This game is for ${n} players only`,hkGoalTo:'Points to win',hkHelpNet:'Your paddle is always at the bottom. Drag it to hit the puck!',hkWinNet:n=>`${n} wins!`,
  mpRooms:'Open rooms',mpNoRooms:'No open rooms right now. Create one and invite friends!',mpRoomOf:n=>`${n}'s room`,mpMyRoom:'My room',mpRoomOpen:'Open',mpLeaveHost:'Leaving this screen closes the room',mpLeaveGuest:'Leaving this screen takes you out of the room',
  mpWaiting:'Waiting',mpPlaying:'Playing',mpEnter:'Join',mpFull:'Full',mpOnlyHostF:'Host’s friends only',mpInvitedMe:'Invited you',mp1v1Pick:'⚔️ 1-on-1 (with one friend)',mp2p:'2 players',mpWho:'Who do you want to play with?',mpOpenNow:'Room created! Friends who join will show up here',
  invFrom:n=>`${n} invited you!`,invGame:g=>`Let's play ${g} together`,invAccept:'Join',invDecline:'Decline',invDeclined:n=>`${n} declined the invite`,invDeclinedSt:'Declined',invDeclinedTip:'Invite another friend or tap Cancel',invDeclinedMe:'Invite declined',invGroup:n=>`${n} in the room now`,
