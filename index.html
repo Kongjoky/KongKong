@@ -840,6 +840,32 @@ img,svg{-webkit-user-drag:none}
 @media (orientation:landscape) and (min-width:761px){.hcv .hroom{max-height:62vh;width:auto;max-width:100%;margin:0 auto}}
 .frways{gap:6px;margin:6px 0 8px}.frway{flex-direction:row;justify-content:center;gap:5px;padding:8px 4px;border-radius:12px}.frway span{font-size:18px}.frway b{font-size:12.5px;white-space:nowrap}.frway small{display:none}
 .hyardbtn{display:block;margin:0 auto 12px}
+/* v32: 당겨서 새로 고침 막기 · 개인 모드 랜덤 뽑기 · 틱택토 · 객관식 퀴즈 */
+html,body{overscroll-behavior-y:none}
+.hbrl{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 8px;border-radius:16px;background:linear-gradient(135deg,rgba(255,138,61,.35),rgba(255,77,141,.35));border:1.5px solid rgba(255,255,255,.28);min-width:68px;cursor:pointer;transition:transform .12s}.hbrl:active{transform:scale(.94)}
+.hbrl span{font-size:26px;line-height:1;animation:rlWob 2.6s ease-in-out infinite}.hbrl small{font-size:12px;font-weight:800;opacity:.95;white-space:nowrap}
+@media (max-width:420px){.hbanner .hbmini{width:78px}.hbrl{min-width:58px;padding:7px 6px}.hbrl span{font-size:22px}.hbanner{gap:8px}}
+@media (max-width:360px){.hbanner .hbmini{display:none}}
+.ttwrap{width:min(92vw,calc(100dvh - 190px),520px);margin:0 auto}
+.ttsvg{display:block;width:100%;height:auto;background:#fff;border-radius:22px;box-shadow:0 14px 34px rgba(80,60,160,.16);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.ttc{fill:transparent}.ttc.can{cursor:pointer}@media (hover:hover){.ttc.can:hover{fill:#f1edff}}
+.ttm.pop{animation:ttPop .28s cubic-bezier(.3,1.6,.6,1);transform-box:fill-box;transform-origin:center}@keyframes ttPop{from{transform:scale(.2);opacity:0}}
+.ttm.fade{opacity:.32}.ttm.gone{animation:ttGone .55s ease-out forwards;transform-box:fill-box;transform-origin:center}@keyframes ttGone{from{opacity:.5}to{opacity:0;transform:scale(1.5)}}
+.ttm.win{animation:ttWin .8s ease-in-out infinite}@keyframes ttWin{50%{opacity:.45}}
+.ttwl{stroke-dasharray:400;stroke-dashoffset:400;animation:ttLine .5s ease-out forwards}@keyframes ttLine{to{stroke-dashoffset:0}}
+.ttico{width:26px;height:26px;flex:none}
+.mcq{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(100%,760px)}
+.mcq.two{grid-template-columns:1fr 1fr;max-width:420px}
+.mcq button{display:flex;align-items:center;gap:10px;text-align:left;border:2px solid #e4ddfb;background:#fff;border-radius:16px;padding:12px 14px;font-size:clamp(17px,2.6vw,26px);font-weight:800;color:inherit;cursor:pointer;min-height:58px;transition:transform .12s,background .2s,border-color .2s;word-break:keep-all}
+.mcq button:active{transform:scale(.97)}.mcq button i{flex:none;font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#efeaff;color:#6c4cf5;font-size:16px;font-weight:900}
+.mcq.two button{justify-content:center;font-size:clamp(30px,6vw,48px);font-family:var(--display)}.mcq.two button i{display:none}
+.mcq button.ok{background:#e1f7ef;border-color:#14b789}.mcq button.ok i{background:#14b789;color:#fff}
+.mcq button.no{background:#ffe7ef;border-color:#ff4d8d;animation:mcShake .35s}.mcq button.no i{background:#ff4d8d;color:#fff}
+.mcq button.cut{opacity:.25;pointer-events:none}.mcq.done button:not(.ok){opacity:.55}
+@keyframes mcShake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (max-width:520px){.mcq{grid-template-columns:1fr}.mcq.two{grid-template-columns:1fr 1fr}}
+.ldbox{touch-action:none}
+.ldrb{pointer-events:none}
 </style>
 </head>
 <body>
@@ -871,7 +897,7 @@ img,svg{-webkit-user-drag:none}
 <section class="screen" id="play"></section>
 <section class="screen" id="result"></section>
 
-<script src="data.js?v=31"></script>
+<script src="data.js?v=32"></script>
 <script>
 /* ================= 데이터 ================= */
 
@@ -976,7 +1002,7 @@ const GAMES=[
  {id:'place',cat:'quiz',ic:'🗼',kind:'hints',name:N2('명소 퀴즈','Landmark Quiz'),desc:N2('힌트를 하나씩 열면서 세계의 명소를 맞혀요.','Open the hints one by one and guess the landmark.'),data:()=>P(D.PLACES,E.PLACES)},
  {id:'chosung',cat:'quiz',ko:1,ic:'ㄱㄴ',kind:'chosung',name:N2('초성 퀴즈','Initials Quiz'),desc:N2('첫 자음만 보고 낱말을 맞혀요. 주제를 골라도 돼요.',''),sets:'chosung'},
  {id:'emoji',cat:'quiz',ic:'🎬',kind:'emoji',name:N2('이모지 영화','Emoji Movies'),desc:N2('이모지를 보고 영화나 만화 제목을 맞혀요.','Guess the movie or cartoon from the emoji.'),data:()=>D.EMOJI.map((x,i)=>isEN()?{...x,a:E.EMOJI[i]}:x)},
- {id:'trivia',cat:'quiz',ic:'🧠',kind:'text',name:N2('상식 퀴즈','Trivia'),desc:N2('주관식과 OX 문제가 섞여 나와요.','A mix of questions and true-or-false.'),data:()=>ox(P(D.TRIVIA,E.TRIVIA))},
+ {id:'trivia',cat:'quiz',ic:'🧠',kind:'text',name:N2('상식 퀴즈','Trivia'),desc:N2('주관식과 OX 문제가 섞여 나와요. 객관식(4지선다)으로도 풀 수 있어요.','A mix of questions and true-or-false. You can also play it as multiple choice.'),data:()=>ox(P(D.TRIVIA,E.TRIVIA))},
  {id:'music',cat:'quiz',ic:'🎵',mode:'music',name:N2('음악 퀴즈','Music Quiz'),desc:N2('점수 패널만 있어요. 노래는 진행자가 직접 틀어 주세요. 칸마다 1~3점이에요.','A score board only: the host plays the songs. Each square is worth 1 to 3 points.')},
  {id:'zoom',cat:'quiz',ic:'🔍',kind:'zoom',name:N2('확대 사진 퀴즈','Zoom Quiz'),desc:N2('아주 크게 확대한 사진이 무엇인지 맞혀요. 힌트를 누르면 조금씩 멀어져요.','What is this close-up photo? Each hint zooms out a little.'),data:zoomData},
  {id:'balance',cat:'team',ic:'⚖️',kind:'balance',name:N2('밸런스 게임','Would You Rather'),desc:N2('둘 중 하나만 골라요. 정답은 없어요!','Pick one of two. There is no right answer!'),data:()=>P(D.BALANCE,E.BALANCE)},
@@ -1012,6 +1038,7 @@ const GAMES=[
  {id:'diff',cat:'board',ic:'🔍',mode:'diff',name:N2('틀린 그림 찾기','Find the Differences'),desc:N2('두 그림을 비교해서 다른 곳을 모두 찾아요. 단계가 오를수록 더 꼭꼭 숨어 있어요.','Compare two pictures and find every difference. They hide better as you level up.')},
  {id:'omok',cat:'board',ic:'⚫',mode:'omok',name:N2('오목','Gomoku'),desc:N2('가로, 세로, 대각선으로 돌 다섯 개를 먼저 이으면 이겨요. 컴퓨터나 가족과 대결해요.','Five in a row wins. Play against the computer or each other.')},
  {id:'othello',cat:'board',ic:'⚪',mode:'othello',name:N2('오델로','Othello'),desc:N2('상대 돌을 내 돌 사이에 끼우면 내 색으로 뒤집혀요. 마지막에 돌이 많은 쪽이 이겨요.','Trap your rival\'s discs between yours to flip them. Most discs at the end wins.')},
+ {id:'ttt',cat:'board',ic:'⭕',mode:'ttt',name:N2('틱택토','Tic-Tac-Toe'),desc:N2('O와 X를 번갈아 놓아 3개를 먼저 한 줄로 이으면 이겨요. 오래된 표시가 사라지는 모드도 있어요. 컴퓨터나 가족과 대결해요.','Three in a row wins. Try the vanishing mode where old marks disappear. Play the computer or each other.')},
  {id:'c4',cat:'board',ic:'🔴',mode:'c4',name:N2('커넥트 포','Connect Four'),desc:N2('칸에 동전을 떨어뜨려 가로, 세로, 대각선으로 4개를 먼저 이으면 이겨요.','Drop discs and be first to line up four in a row.')},
  {id:'liar',cat:'board',tool:1,ic:'🕵️',name:N2('라이어 게임','Liar Game')},
  {id:'coin',cat:'tool',tool:1,ic:'🪙',name:N2('동전 던지기','Coin Toss')},
@@ -1038,7 +1065,9 @@ Object.assign(T.en,{msRestart:'Start over',msType:'Puzzle type',msT_eq:'Equation
  arLeft:n=>`${n} arrows left`,arHint:'Hint',arHelp:'Tap an arrow to slide it out head-first. If another arrow is in the way it bumps and you lose a heart!',arWin:'All arrows out! 🎉',arLose:'Out of hearts. Try again!',
  dfFound:(a,b)=>`Found ${a}/${b}`,dfSec:n=>`${n}s`,dfHint:'Hint',dfHelp:'Find what is different and tap it on either picture. Wrong taps cost 5 seconds',dfPen:'-5s',dfWin:'You found every difference! 🎉',dfLose:"Time's up. Check the red circles",
  hYard:'Yard',hYardBtn:'Decorate the yard',hc_yplant:'Trees & flowers',hc_yplay:'Play',hc_ydeco:'Decor',hc_yground:'Ground'});
-const ORDER=['flag','people','place','chosung','emoji','trivia','music','zoom','spot','photo','nonsense','capital','idiom','proverb','eprov','scramble','slang','opposite','math','act','chain','egu','shout','twist','tele','balance','omok','othello','c4','chess','janggi','sudoku','tile','hockey','worm','line','water','flow','tangram','stick','pair','arrow','diff','liar','bingo','coin','balloon','cup','limbo','ladder','bomb','chair','nunchi','zero'];
+Object.assign(T.ko,{ttMeFirst:'내가 먼저 (O)',rlSolo:'랜덤 게임',rlSoloT:'🎲 오늘은 뭐 할까?',ttRule:'규칙',ttClassic:'기본',ttVanish:'사라지는 모드',ttClassicD:'3×3 칸에 O와 X를 번갈아 놓아요. 가로, 세로, 대각선으로 3개를 먼저 이으면 이겨요.',ttVanishD:'각자 판 위에 3개까지만 남아요. 4번째를 놓으면 가장 오래된 내 표시가 사라져서, 누가 이길 때까지 계속돼요.',ttHelp:'가로, 세로, 대각선으로 3개를 먼저 이으면 이겨요.',ttHelpV:'흐려진 표시는 다음에 내가 놓으면 사라져요. 비기는 일 없이 누가 이길 때까지 해요!',trvFmt:'문제 형식',trvMix:'주관식 + OX',trvMC:'객관식 (4지선다)',trvMCD:'보기 4개 중에서 고르고, OX 문제는 O·X 중에서 골라요. 힌트를 누르면 틀린 보기 2개가 지워져요.',mcHint:'틀린 보기 2개를 지웠어요',ldHintOn:'반짝이는 점에서 시작하면 한 번에 그릴 수 있어요. 처음부터 다시 하려면 "처음부터"를 눌러요'});
+Object.assign(T.en,{ttMeFirst:'Me first (O)',rlSolo:'Random',rlSoloT:'🎲 What shall I play?',ttRule:'Rules',ttClassic:'Classic',ttVanish:'Vanishing',ttClassicD:'Take turns placing O and X on a 3×3 board. Three in a row wins.',ttVanishD:'Each player keeps only 3 marks. When you place a 4th, your oldest one vanishes, so play goes on until someone wins.',ttHelp:'Line up three in a row, across, down or diagonally, to win.',ttHelpV:'Your faded mark vanishes when you place your next one. No draws, play until someone wins!',trvFmt:'Question type',trvMix:'Open answer + True/False',trvMC:'Multiple choice',trvMCD:'Pick from 4 choices, or True/False. A hint removes 2 wrong choices.',mcHint:'Two wrong choices removed',ldHintOn:'Start from a glowing dot to draw it in one go. Tap "Start over" to begin again'});
+const ORDER=['flag','people','place','chosung','emoji','trivia','music','zoom','spot','photo','nonsense','capital','idiom','proverb','eprov','scramble','slang','opposite','math','act','chain','egu','shout','twist','tele','balance','omok','othello','c4','ttt','chess','janggi','sudoku','tile','hockey','worm','line','water','flow','tangram','stick','pair','arrow','diff','liar','bingo','coin','balloon','cup','limbo','ladder','bomb','chair','nunchi','zero'];
 GAMES.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
 const GBY=Object.fromEntries(GAMES.map(g=>[g.id,g]));
 const gname=g=>g.name[LANG]||g.name.ko;
@@ -1158,15 +1187,15 @@ $('#fsBtn').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen(
 
 /* ================= 랜덤 게임 뽑기 (파티 모드) ================= */
 let RL_LAST=null,RL_PENDING=false,RL_TOK=0;
-function rlPool(){const ex=['photo','coin','ladder'],extra=['liar','bingo','omok','othello','c4','hockey'];return visible().filter(g=>!ex.includes(g.id)&&(['quiz','team','tool'].includes(g.cat)||extra.includes(g.id)))}
-function roulette(){const pool=rlPool();if(!pool.length)return;let pick;do{pick=rnd(pool)}while(pool.length>1&&pick===RL_LAST);RL_LAST=pick;
-  openDlg(`<div class="rl"><h2>${esc(t('rlTitle'))}</h2><div class="rl-win" id="rlWin"><span class="rl-ic" id="rlIc">🎲</span><b class="rl-nm" id="rlNm">…</b><small id="rlDs"></small></div><div class="rl-btns" id="rlBtns"><button class="btn" id="rlX">${esc(t('close'))}</button></div></div>`);
+function rlPool(){const ex=['photo','coin','ladder'],extra=['liar','bingo','omok','othello','c4','ttt','hockey'];return visible().filter(g=>!ex.includes(g.id)&&(['quiz','team','tool'].includes(g.cat)||extra.includes(g.id)))}
+function roulette(solo){const pool=solo?SOLO_IDS.map(id=>GBY[id]).filter(g=>g&&visible().includes(g)):rlPool();if(!pool.length)return;let pick;do{pick=rnd(pool)}while(pool.length>1&&pick===RL_LAST);RL_LAST=pick;
+  openDlg(`<div class="rl"><h2>${esc(t(solo?'rlSoloT':'rlTitle'))}</h2><div class="rl-win" id="rlWin"><span class="rl-ic" id="rlIc">🎲</span><b class="rl-nm" id="rlNm">…</b><small id="rlDs"></small></div><div class="rl-btns" id="rlBtns"><button class="btn" id="rlX">${esc(t('close'))}</button></div></div>`);
   $('#rlX').onclick=closeDlg;
   const tok=++RL_TOK,N=20;let k=0;const show_=g=>{const ic=$('#rlIc');ic.textContent=g.ic;ic.classList.toggle('txt',/[ㄱ-ㅎ]/.test(g.ic));$('#rlNm').textContent=gname(g)};
   const done=()=>{const w=$('#rlWin');w.classList.add('done');ding();confetti(70);
     $('#rlDs').textContent=pick.tool?'':(pick.desc[LANG]||pick.desc.ko||'');
     const B=$('#rlBtns');B.innerHTML='';const go=el('button','btn pri big',esc(t('rlPlay'))),ag=el('button','btn',esc(t('rlAgain'))),x=el('button','btn',esc(t('close')));
-    go.onclick=()=>{pop();closeDlg();pick.tool?nav('tool',pick.id):nav('lobby',pick.id)};ag.onclick=()=>{pop();roulette()};x.onclick=closeDlg;B.append(go,ag,x);go.focus()};
+    go.onclick=()=>{pop();closeDlg();pick.tool?nav('tool',pick.id):nav('lobby',pick.id)};ag.onclick=()=>{pop();roulette(solo)};x.onclick=closeDlg;B.append(go,ag,x);go.focus()};
   const step=()=>{if(tok!==RL_TOK||!$('#rlWin'))return;const last=k>=N-1;show_(last?pick:rnd(pool));beep(480+k*28,.05,'triangle',.12);k++;
     if(!last)setTimeout(step,40+k*k*.6);else done()};
   step();
@@ -1187,6 +1216,7 @@ function lobby(g){
     if(S.zsrc==='photo')wrap.appendChild(optBox(t('topic'),pills(['','0','1','2','3','4'],String(S.topic.zoom??''),v=>v===''?esc(t('all')):esc(ZCAT[LANG][v]),v=>{S.topic.zoom=v;saveS();redo()})))}
   if(g.mode==='cards'){wrap.appendChild(optBox(t('seconds'),pills([30,60,90,120,0],S.csec,v=>v?t('sec',v):t('unlimited'),v=>{S.csec=v;saveS();redo()})))}
   if(g.id==='math'){const b=optBox(t('mlevel'),pills([1,2,3,4,5],S.mlv,v=>`${v} · ${MLV[LANG][v-1]}`,v=>{S.mlv=v;saveS();redo()}));b.appendChild(el('p','muted',esc(MLVD[LANG][S.mlv-1])));wrap.appendChild(b)}
+  if(g.id==='trivia'){const b=optBox(t('trvFmt'),pills(['mix','mc'],S.trv||'mix',v=>t(v==='mc'?'trvMC':'trvMix'),v=>{S.trv=v;saveS();redo()}));if(S.trv==='mc')b.appendChild(el('p','muted',esc(t('trvMCD'))));wrap.appendChild(b)}
   if(g.kind&&g.kind!=='balance'){wrap.appendChild(optBox(t('qcount'),pills([5,10,15,20,0],S.num,v=>v?String(v):t('qall'),v=>{S.num=v;saveS();redo()})))}
   if(g.kind&&g.kind!=='balance')wrap.appendChild(optBox(t('time'),pills([10,15,20,30,0],S.time,v=>v?t('sec',v):t('unlimited'),v=>{S.time=v;saveS();redo()})));
   if(g.kind==='balance')wrap.appendChild(optBox(t('qcount'),pills([5,10,15,20,0],S.num,v=>v?String(v):t('qall'),v=>{S.num=v;saveS();redo()})));
@@ -1244,7 +1274,7 @@ function startGame(g,rep){
   if(g.mode==='chess'){SES={g,type:'chess',rec:[0,0],solo,lv:solo?glv(g.id):0};chessNew();return nav('play',g.id,rep)}
   if(g.mode==='cards'){const data=itemsOf(g,S.topic[g.id]).map(d=>d.a||d);SES={g,type:'cards',all:data,deck:[],phase:'ready'};return nav('play',g.id)}
   const data=itemsOf(g,S.topic[g.id]);const pf=pickFresh(g,data,g.kind==='balance'?S.num:S.num);toast(pf.note);
-  SES={g,type:'quiz',list:pf.list,idx:0};nav('play',g.id);
+  SES={g,type:'quiz',list:pf.list,idx:0,mc:g.id==='trivia'&&S.trv==='mc',mcO:{}};nav('play',g.id);
 }
 function resume(){if(MODES[SES.type])return MODES[SES.type].show();({quiz:quizShow,cards:cardsShow,music:musicShow,omok:omokShow,chess:chessShow})[SES.type]()}
 
@@ -1288,7 +1318,8 @@ function loadQ(){
   let h='';
   if(k==='flag')h=`<div class="flag">${q.svg||`<img src="${q.img}" alt="">`}</div>`;
   if(k==='chosung'){const c=cho(q.a);h=`<span class="chip">${esc(q.c)}</span><div class="cho${c.length>7?' long':''}">${esc(c)}</div>`}
-  if(k==='text')h=`${q.ox?`<span class="chip">${esc(t('ox'))}</span>`:q.chip?`<span class="chip">${esc(t('idiomChip'))}</span>`:''}<div class="qtext">${esc(q.q)}</div>`;
+  if(k==='text'){const mc=SES.mc&&(q.w||q.ox);let mh='';if(mc){SES.mcO=SES.mcO||{};const o=SES.mcO[SES.idx]||(SES.mcO[SES.idx]=q.ox?(/^(True|False)$/.test(q.a)?['True','False']:['O','X']):shuffle([q.a,...q.w]));mh=`<div class="mcq${q.ox?' two':''}" id="mcq">${o.map((x,i)=>`<button data-o="${i}"><i>${'ABCD'[i]}</i><span>${esc(x)}</span></button>`).join('')}</div>`}
+    h=`${q.ox?`<span class="chip">${esc(t('ox'))}</span>`:q.chip?`<span class="chip">${esc(t('idiomChip'))}</span>`:''}<div class="qtext">${esc(q.q)}</div>${mh}`}
   if(k==='hints')h=`<div class="hints" id="hintBox"></div>`;
   if(k==='emoji')h=`<div class="emo">${q.e}</div>`;
   if(k==='zoom'&&q.img){const ox_=q.f?q.f[0]:40+(SES.idx*37)%21,oy=q.f?q.f[1]:40+(SES.idx*53)%21;h=`<div class="zoom pz" id="zbox"><div class="ld"></div><img id="zi" alt="" style="transform-origin:${ox_}% ${oy}%"><span class="cr">Wikimedia Commons</span></div>`}
@@ -1298,12 +1329,15 @@ function loadQ(){
   if(k==='scramble'){if(!q.s){const cs=[...q.a.replace(/ /g,'')];let s;do{s=shuffle(cs).join('')}while(s===cs.join('')&&cs.length>1);q.s=s}h=`<span class="chip">${esc(t('scrChip'))}</span><div class="cho${q.s.length>7?' long':''}${/[A-Z]/.test(q.s)?' en':''}">${esc(q.s)}</div>`}
   if(k==='balance'){q.v=q.v||[0,0];h=`<div class="bal"><button id="bA">${esc(q.x)}<small id="vA"></small></button><span class="vs">VS</span><button id="bB">${esc(q.y)}<small id="vB"></small></button></div><p class="keys">${esc(t('balTip'))}</p>`}
   $('#qBody').innerHTML=h;
+  {const m=$('#mcq');if(m)m.querySelectorAll('button').forEach(b=>b.onclick=()=>mcPick(b))}
   if(k==='hints')drawHints();
   if(k==='zoom'&&q.img)loadZoomImg(q);
   if(k==='zoom'||k==='photo')drawZoom();
   if(k==='balance'){SES.revealed=true;const dv=()=>{$('#vA').textContent=t('votes',q.v[0]);$('#vB').textContent=t('votes',q.v[1])};dv();$('#bA').onclick=()=>{q.v[0]++;pop();dv()};$('#bB').onclick=()=>{q.v[1]++;pop();dv()}}
   startTimer(k==='balance'?0:S.time);
 }
+/* 객관식: 고른 보기가 맞으면 초록, 틀리면 빨강으로 보여 주고 정답을 공개해요 */
+function mcPick(b){if(SES.revealed)return;const q=SES.list[SES.idx],o=SES.mcO[SES.idx],ok=o[+b.dataset.o]===q.a;b.classList.add(ok?'ok':'no');if(!ok)buzz();reveal(!ok)}
 function drawHints(){const q=SES.list[SES.idx];$('#hintBox').innerHTML=q.h.slice(0,SES.step+1).map((x,i)=>`<div><b>${esc(t('hintN',i+1))}</b><span>${esc(x)}</span></div>`).join('');$('#hintBtn').textContent=SES.step<q.h.length-1?t('nextHint'):t('hintEnd')}
 function loadZoomImg(q){const z=$('#zi'),bx=$('#zbox');let tried=0;
   z.onload=()=>{bx.classList.add('ok')};
@@ -1320,6 +1354,7 @@ function hint(){
   if(k==='hints'){if(SES.step<q.h.length-1){SES.step++;drawHints()}return}
   if(k==='zoom'||(k==='photo'&&q.mode!=='plain')){if(SES.step<2){SES.step++;drawZoom()}else partial(esc(mask(q.a)));return}
   if(k==='match'){const d=[...q.q].map((c,i)=>c!==q.a[i]?t('parts')[i]:'').filter(Boolean);partial(`<small>${esc(t('changed')+d.join(', '))}</small>`);return}
+  if(k==='text'&&SES.mc&&$('#mcq')){if(q.ox||SES.mcCut===SES.idx)return;SES.mcCut=SES.idx;const o=SES.mcO[SES.idx];shuffle([...$('#mcq').querySelectorAll('button')].filter(b=>o[+b.dataset.o]!==q.a)).slice(0,2).forEach(b=>b.classList.add('cut'));toast(t('mcHint'));return}
   if(k==='text'&&q.ox)return;
   if(q.a)partial(esc(mask(q.a)));
 }
@@ -1328,6 +1363,7 @@ function reveal(silent){
   if(k==='hints'){SES.step=q.h.length-1;drawHints()}if(k==='zoom'||k==='photo')drawZoom();
   const a=q.a;
   A.innerHTML=k==='match'?matchSVG(q.a,'#6c4cf5'):(esc(a||t('noAns'))+(q.n?`<small>${esc(q.n)}</small>`:''));
+  {const m=$('#mcq'),o=SES.mcO&&SES.mcO[SES.idx];if(m&&o){m.classList.add('done');m.querySelectorAll('button').forEach(b=>{if(o[+b.dataset.o]===q.a)b.classList.add('ok')})}}
   A.classList.remove('show');void A.offsetWidth;A.classList.add('show');if(!silent)ding();confetti(30);
 }
 function next(){if(!SES.revealed){reveal();return}if(SES.idx<SES.list.length-1){SES.idx++;loadQ();pop()}else{SES.over=true;nav('result',SES.g.id,true)}}
@@ -1686,14 +1722,14 @@ const savePR=()=>{store.set('kk_pr',PR);try{netSoon()}catch(e){}};
 function lvInfo(x=PR.xp){let l=1,need=60;while(x>=need){x-=need;l++;need=60+25*(l-1)}return {l,cur:x,need}}
 const isSolo=()=>S.app==='solo';
 const glv=id=>PR.gl[id]||1;
-const SOLO_IDS=['chess','omok','janggi','othello','c4','sudoku','stick','line','water','tangram','flow','spot','pair','arrow','tile','diff','hockey','worm'];
-const SOLO_BRAIN=['chess','omok','janggi','othello','c4','sudoku','stick','line','water','tangram','flow','spot','pair','arrow'];
+const SOLO_IDS=['chess','omok','janggi','othello','c4','ttt','sudoku','stick','line','water','tangram','flow','spot','pair','arrow','tile','diff','hockey','worm'];
+const SOLO_BRAIN=['chess','omok','janggi','othello','c4','ttt','sudoku','stick','line','water','tangram','flow','spot','pair','arrow'];
 /* 개인 모드 대기 화면 */
 function soloLobby(g,wrap,redo){const L=glv(g.id);
   wrap.appendChild(el('div','card sololv',`<div class="lvbig">Lv.${L}</div><p>${esc(t('soloInfo'))}</p><p class="muted">${esc(t('soloReward',xpFor('win',L)))} · 🪙 +${coinFor('win',L)}</p>${pctLine(g.id)?`<p class="pctl">${esc(pctLine(g.id))}</p>`:''}`));
   if(g.id==='chess')wrap.appendChild(optBox(t('chColor'),pills(['w','b','r'],S.ch.color,v=>t({w:'chWhite',b:'chBlack',r:'chRandom'}[v]),v=>{S.ch.color=v;saveS();redo()})));
   if(g.id==='omok')wrap.appendChild(optBox(t('first'),pills(['me','cpu'],S.om.first,v=>v==='me'?t('meFirst'):t('cpuFirst'),v=>{S.om.first=v;saveS();redo()})));
-  if(g.id==='othello'||g.id==='c4'){const k=g.id==='othello'?'ot':'c4';wrap.appendChild(optBox(t('first'),pills(['me','cpu'],S[k].first,v=>v==='me'?t('meFirst'):t('cpuFirst'),v=>{S[k].first=v;saveS();redo()})))}
+  if(g.id==='othello'||g.id==='c4'||g.id==='ttt'){const k=g.id==='othello'?'ot':g.id;wrap.appendChild(optBox(t('first'),pills(['me','cpu'],S[k].first,v=>v==='me'?t(k==='ttt'?'ttMeFirst':'meFirst'):t('cpuFirst'),v=>{S[k].first=v;saveS();redo()})))}
   const go=el('div','row center');const b=el('button','btn pri big',esc(t('soloGo',L)));b.onclick=()=>startGame(g);go.appendChild(b);wrap.appendChild(go)}
 /* 판이 끝났을 때 */
 const xpFor=(o,L)=>o==='win'?15+10*Math.min(L,40):o==='draw'?6+2*Math.min(L,40):3;
@@ -2639,16 +2675,24 @@ function ldUsed(){const u=new Set();for(let i=1;i<LD.path.length;i++)u.add(ldKey
 function ldPaint(){const sv=$('#ldsv');if(!sv)return;const used=ldUsed(),VW=1000,VH=+sv.dataset.h,P=n=>[LD.pts[n][0]*VW,LD.pts[n][1]*VH];let s='<defs><linearGradient id="ldg"><stop offset="0" stop-color="#6c4cf5"/><stop offset="1" stop-color="#ff4d8d"/></linearGradient></defs>';
   for(const [a,b] of LD.edges){const [x1,y1]=P(a),[x2,y2]=P(b),u=used.has(ldKey(a,b));s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${u?'url(#ldg)':'#d8d2ea'}" stroke-width="${u?26:20}" stroke-linecap="round"/>`}
   const cur=LD.path[LD.path.length-1];for(const n of Object.keys(LD.pts).map(Number)){const [x,y]=P(n);s+=`<circle cx="${x}" cy="${y}" r="${n===cur?34:26}" fill="${n===cur?'#ff4d8d':LD.path.includes(n)?'#6c4cf5':'#fff'}" stroke="#6c4cf5" stroke-width="7"/>`}
-  if(LD.hint&&!LD.path.length)ldStarts().forEach(n=>{const [x,y]=P(n);s+=`<circle class="ldhint" cx="${x}" cy="${y}" r="48"/>`});
+  if(LD.hint)ldStarts().forEach(n=>{const [x,y]=P(n);s+=`<circle class="ldhint" cx="${x}" cy="${y}" r="48"/>`});
+  s+=`<line id="ldrb" class="ldrb" stroke="#ff4d8d" stroke-opacity=".45" stroke-width="16" stroke-linecap="round" stroke-dasharray="2 30" visibility="hidden"/>`;
   sv.innerHTML=s;const c=$('#ldCnt');if(c)c.textContent=`✏️ ${used.size} / ${LD.edges.length}`}
 function ldShow(){const sc=gameBar(`<span class="lvchip">Lv.${LD.L}</span>`);const w=el('div','ldw'),VW=1000,VH=Math.round(1000*LD.H/LD.W);const P=n=>[LD.pts[n][0]*VW,LD.pts[n][1]*VH];
   w.innerHTML=`<div class="sdinfo"><span class="ldname">${LD.ic} ${esc(t('ldDraw',LD.name))}</span><span id="ldCnt"></span></div><div class="ldbox"><svg id="ldsv" class="ldsv" viewBox="0 0 ${VW} ${VH}" data-h="${VH}"></svg></div>`;
-  const tools=el('div','row center');const r=el('button','btn sm',esc(t('ldReset')));r.onclick=()=>{if(LD.done)return;LD.path=[];pop();ldPaint()};const u=el('button','btn sm',esc(t('undo')));u.onclick=()=>{if(LD.done)return;LD.path.pop();pop();ldPaint()};const hb=el('button','btn sm','💡 '+esc(t('ldHintBtn')));hb.onclick=()=>{if(LD.done)return;pop();LD.hint=!LD.hint;if(LD.hint){LD.path=[];toast(t('ldHintTx'))}ldPaint()};tools.append(u,r,hb);
+  const tools=el('div','row center');const r=el('button','btn sm',esc(t('ldReset')));r.onclick=()=>{if(LD.done)return;LD.path=[];pop();ldPaint()};const u=el('button','btn sm',esc(t('undo')));u.onclick=()=>{if(LD.done)return;LD.path.pop();pop();ldPaint()};const hb=el('button','btn sm','💡 '+esc(t('ldHintBtn')));hb.onclick=()=>{if(LD.done)return;pop();LD.hint=!LD.hint;if(LD.hint)toast(t(LD.path.length>1?'ldHintOn':'ldHintTx'));ldPaint()};tools.append(u,r,hb);
   if(!SES.solo){const n=el('button','btn sm',esc(t('sdNew')));n.onclick=()=>{pop();MODES.line.init();ldShow()};tools.appendChild(n)}w.appendChild(tools);
   w.appendChild(el('p','muted center',esc(t('ldHelp'))));sc.appendChild(w);show('play');ldPaint();
-  const sv=$('#ldsv');let drag=false;const near=e=>{const r=sv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*VW,y=(e.clientY-r.top)/r.height*VH;let best=-1,bd=70;for(const n of Object.keys(LD.pts).map(Number)){const [px,py]=P(n),d=Math.hypot(px-x,py-y);if(d<bd){bd=d;best=n}}return best};
-  sv.addEventListener('pointerdown',e=>{const n=near(e);if(n<0)return;drag=true;try{sv.setPointerCapture(e.pointerId)}catch(x){}ldVisit(n,true)});
-  sv.addEventListener('pointermove',e=>{if(!drag)return;const n=near(e);if(n>=0)ldVisit(n,false)});sv.addEventListener('pointerup',()=>drag=false)}
+  /* 손가락 따라가기: 상자 전체에서 받고, 빠르게 움직여도 지나간 점을 놓치지 않게 사이사이를 촘촘히 살펴요.
+     손가락이 끊기거나(pointercancel) 잡기가 풀려도 그린 선은 그대로 둬요. */
+  const sv=$('#ldsv'),box=w.querySelector('.ldbox');let drag=null;
+  const toV=e=>{const r=sv.getBoundingClientRect();return [(e.clientX-r.left)/r.width*VW,(e.clientY-r.top)/r.height*VH]};
+  const nearXY=(x,y,R)=>{let best=-1,bd=R;for(const n of Object.keys(LD.pts).map(Number)){const [px,py]=P(n),d=Math.hypot(px-x,py-y);if(d<bd){bd=d;best=n}}return best};
+  const rb=(x,y)=>{const l=$('#ldrb');if(!l)return;const c=LD.path[LD.path.length-1];if(x==null||c==null||LD.done){l.setAttribute('visibility','hidden');return}const [cx,cy]=P(c);l.setAttribute('x1',cx);l.setAttribute('y1',cy);l.setAttribute('x2',x);l.setAttribute('y2',y);l.setAttribute('visibility','visible')};
+  box.addEventListener('pointerdown',e=>{if(drag)return;const [x,y]=toV(e),n=nearXY(x,y,90);if(n<0)return;e.preventDefault();drag={id:e.pointerId,x,y};try{box.setPointerCapture(e.pointerId)}catch(_){}ldVisit(n,true);rb(x,y)});
+  box.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;e.preventDefault();const [x,y]=toV(e),dx=x-drag.x,dy=y-drag.y,k0=Math.max(1,Math.ceil(Math.hypot(dx,dy)/18));
+    for(let k=1;k<=k0;k++){const n=nearXY(drag.x+dx*k/k0,drag.y+dy*k/k0,70);if(n>=0)ldVisit(n,false)}drag.x=x;drag.y=y;rb(x,y)});
+  const end=e=>{if(drag&&e.pointerId===drag.id){drag=null;rb()}};['pointerup','pointercancel','lostpointercapture'].forEach(k=>box.addEventListener(k,end))}
 function ldVisit(n,tap){if(LD.done)return;const p=LD.path;if(!p.length){p.push(n);pop();return ldPaint()}const cur=p[p.length-1];if(n===cur)return;
   const has=LD.edges.some(([a,b])=>ldKey(a,b)===ldKey(cur,n));if(!has){if(tap&&!ldUsed().size){LD.path=[n];pop();ldPaint()}return}
   if(ldUsed().has(ldKey(cur,n)))return;p.push(n);beep(500+p.length*25,.06,'triangle',.2);
@@ -3561,7 +3605,7 @@ function roomView(ri){syncRooms();const Y=ri==='y';if(Y&&!HZ.yard){HZ.yard={yard
   const up=e=>{if(!drag||(e&&e.pointerId!==drag.id))return;if(drag.raf)cancelAnimationFrame(drag.raf);drag=null;savePR();redraw()};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
   redraw();drawShop()}
 /* 개인 모드 홈 배너 */
-function banner(){defs();const T=TIERS[HZ.tier];const b=el('button','hbanner',`<div class="hbmini">${roomSVG(0).replace('id="hrsvg"','')}</div><div class="hbtx"><b>🏠 ${esc(t('myHouse'))}</b><span>${esc(isEN()?T.en:T.ko)}</span><span class="coinchip">🪙 ${fmtCoin(PR.coins)}</span></div>${typeof msChip==='function'?msChip():'<span class="hbgo">›</span>'}`);b.onclick=e=>{if(e.target.closest('.hbms')){pop();return msDialog()}pop();nav('house')};return b}
+function banner(){defs();const T=TIERS[HZ.tier];const b=el('button','hbanner',`<div class="hbmini">${roomSVG(0).replace('id="hrsvg"','')}</div><div class="hbtx"><b>🏠 ${esc(t('myHouse'))}</b><span>${esc(isEN()?T.en:T.ko)}</span><span class="coinchip">🪙 ${fmtCoin(PR.coins)}</span></div>${typeof msChip==='function'?`<div class="hbrl" role="button" tabindex="0" aria-label="${esc(t('rlSolo'))}"><span aria-hidden="true">🎲</span><small>${esc(t('rlSolo'))}</small></div>`+msChip():'<span class="hbgo">›</span>'}`);b.onclick=e=>{if(e.target.closest('.hbrl')){pop();return roulette(true)}if(e.target.closest('.hbms')){pop();return msDialog()}pop();nav('house')};return b}
 const withView=(H,fn)=>{const old=HV;HV=H;try{return fn()}finally{HV=old}};
 return {houseView,roomView,banner,IT,CAT,TIERS,WALLS,FLOORS,YGROUNDS,art,roomSVG,houseSVG,withView}})();
 const houseView=()=>HOUSE.houseView(),roomView=i=>HOUSE.roomView(i);
@@ -4507,6 +4551,74 @@ function c4Human(c){if(C4.over||C4.busy)return;if(C4.mode!=='two'&&C4.turn!==C4.
 function c4Cpu(){if(C4.mode!=='cpu'||C4.over||C4.turn===C4.human||C4.busy)return;C4.busy=true;
   later(()=>{const c=c4AI(C4.b,C4.turn,C4.L);C4.busy=false;c4Play(c);if(SES.solo&&SES.ended)return;c4Show();c4Cpu()},520)}
 function c4Undo(){if(C4.busy||!C4.hist.length)return;do{const i=C4.hist.pop();C4.b[i]=0;C4.turn=C4.hist.length%2===0?1:2}while(C4.mode==='cpu'&&C4.hist.length&&C4.turn!==C4.human);C4.over=false;C4.win=null;C4.drop=-1;c4Show();c4Cpu()}
+
+/* ================= 틱택토 (OX 게임) =================
+   기본: 3×3에 O나 X 세 개를 먼저 한 줄로 놓으면 이겨요.
+   사라지는 모드: 각자 판 위에 3개까지만 남아요. 4번째를 놓으면 가장 오래된 것이 사라져서, 누군가 이길 때까지 계속돼요. */
+S.ttt=Object.assign({mode:'cpu',level:'normal',first:'me',rule:'classic'},S.ttt||{});
+let TT=null;
+const TT_LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const TT_KEEP=3;
+function ttLine(b,p){for(const L of TT_LINES)if(L.every(i=>b[i]===p))return L;return null}
+/* 둔 뒤의 판: 사라지는 모드면 가장 오래된 것을 빼요 */
+function ttNext(st,i){const b=st.b.slice(),q={1:st.q[1].slice(),2:st.q[2].slice()},p=st.turn;b[i]=p;q[p].push(i);
+  let gone=-1;if(st.vanish&&q[p].length>TT_KEEP){gone=q[p].shift();b[gone]=0}
+  return {b,q,turn:3-p,vanish:st.vanish,gone,goneP:p}}
+/* 컴퓨터 생각: 이기면 +, 지면 −, 빨리 이길수록 점수가 커요 */
+function ttSearch(st,me,d,a,be){const p=st.turn,op=3-p;
+  if(ttLine(st.b,op))return -(100+d);
+  const moves=[];for(let i=0;i<9;i++)if(!st.b[i])moves.push(i);
+  if(!moves.length)return 0;if(!d)return ttEval(st,p);
+  let best=-1e9;for(const i of [4,0,2,6,8,1,3,5,7]){if(st.b[i])continue;const v=-ttSearch(ttNext(st,i),me,d-1,-be,-a);if(v>best)best=v;if(best>a)a=best;if(a>=be)break}return best}
+function ttEval(st,p){let s=0;const op=3-p;for(const L of TT_LINES){let a=0,o=0;for(const i of L){if(st.b[i]===p)a++;else if(st.b[i]===op)o++}if(!o&&a===2)s+=3;if(!a&&o===2)s-=3}return s}
+/* L: 1(아주 쉬움)~8(완벽) */
+function ttAI(st,L){const moves=[];for(let i=0;i<9;i++)if(!st.b[i])moves.push(i);if(moves.length===1)return moves[0];
+  const slip=Math.max(0,.6-(L-1)*.12);
+  if(Math.random()<slip*.6)return moves[Math.random()*moves.length|0];
+  for(const i of moves)if(ttLine(ttNext(st,i).b,st.turn))return i;
+  if(Math.random()>=slip)for(const i of moves){const n=ttNext({...st,turn:3-st.turn},i);if(ttLine(n.b,3-st.turn))return i}
+  const depth=st.vanish?(L<=2?2:L<=4?4:L<=6?6:10):(L<=2?2:L<=4?4:9);
+  let best=moves[0],bv=-1e9;for(const i of moves){const v=-ttSearch(ttNext(st,i),st.turn,depth-1,-1e9,1e9)+(Math.random()-.5)*(L<=4?3:.2);if(v>bv){bv=v;best=i}}return best}
+const ttLv=()=>SES.solo?Math.min(8,1+(Math.max(1,SES.lv)-1)*.35):({easy:2,normal:5,hard:8})[S.ttt.level]||5;
+function ttRuleBox(wrap,redo){const b=optBox(t('ttRule'),pills(['classic','vanish'],S.ttt.rule,v=>t(v==='classic'?'ttClassic':'ttVanish'),v=>{S.ttt.rule=v;saveS();redo()}));b.appendChild(el('p','muted',esc(t(S.ttt.rule==='vanish'?'ttVanishD':'ttClassicD'))));wrap.appendChild(b)}
+MODES.ttt={lobby(g,wrap,redo){ttRuleBox(wrap,redo);if(isSolo())return;
+    wrap.appendChild(optBox(t('omMode'),pills(['cpu','two'],S.ttt.mode,v=>v==='cpu'?t('vsCpu'):t('vs2'),v=>{S.ttt.mode=v;saveS();redo()})));
+    if(S.ttt.mode==='cpu'){wrap.appendChild(optBox(t('level'),pills(['easy','normal','hard'],S.ttt.level,v=>t(v),v=>{S.ttt.level=v;saveS();redo()})));
+      wrap.appendChild(optBox(t('first'),pills(['me','cpu'],S.ttt.first,v=>v==='me'?t('ttMeFirst'):t('cpuFirst'),v=>{S.ttt.first=v;saveS();redo()})))}},
+  init(){SES.rec=SES.rec||[0,0];const mode=SES.solo?'cpu':S.ttt.mode;
+    TT={b:Array(9).fill(0),q:{1:[],2:[]},turn:1,vanish:S.ttt.rule==='vanish',mode,human:mode==='two'?1:(S.ttt.first==='me'?1:2),over:false,win:null,busy:false,hist:[],last:-1,gone:-1,goneP:0,moves:0,L:ttLv()}},
+  show(){ttShow();ttCpu()}};
+const ttName=p=>TT.mode==='cpu'?(p===TT.human?t('me'):t('cpu')):teamName(p-1);
+const TTCOL=['','#2f7bff','#ff4d8d'];
+function ttMark(p,i,cls){const r=(i/3)|0,c=i%3,x=c*100+50,y=r*100+50;
+  if(p===1)return `<circle class="${cls}" cx="${x}" cy="${y}" r="30" fill="none" stroke="${TTCOL[1]}" stroke-width="13" stroke-linecap="round"/>`;
+  return `<g class="${cls}" stroke="${TTCOL[2]}" stroke-width="13" stroke-linecap="round"><line x1="${x-27}" y1="${y-27}" x2="${x+27}" y2="${y+27}"/><line x1="${x+27}" y1="${y-27}" x2="${x-27}" y2="${y+27}"/></g>`}
+function ttBoard(){let s='';const fade=TT.vanish&&!TT.over&&TT.q[TT.turn].length>=TT_KEEP?TT.q[TT.turn][0]:-1;
+  for(let i=0;i<9;i++){const r=(i/3)|0,c=i%3;s+=`<rect class="ttc${!TT.b[i]&&ttCanTap()?' can':''}" data-i="${i}" x="${c*100+4}" y="${r*100+4}" width="92" height="92" rx="14"/>`}
+  s+=`<g stroke="#5b4aa8" stroke-width="6" stroke-linecap="round" opacity=".55"><line x1="100" y1="12" x2="100" y2="288"/><line x1="200" y1="12" x2="200" y2="288"/><line x1="12" y1="100" x2="288" y2="100"/><line x1="12" y1="200" x2="288" y2="200"/></g>`;
+  for(let i=0;i<9;i++)if(TT.b[i])s+=ttMark(TT.b[i],i,'ttm'+(i===TT.last?' pop':'')+(i===fade?' fade':'')+(TT.win&&TT.win.includes(i)?' win':''));
+  if(TT.gone>=0&&!TT.b[TT.gone])s+=ttMark(TT.goneP,TT.gone,'ttm gone');
+  if(TT.win){const a=TT.win[0],b=TT.win[2],P=i=>[(i%3)*100+50,((i/3)|0)*100+50],[x1,y1]=P(a),[x2,y2]=P(b);s+=`<line class="ttwl" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#ffcc33" stroke-width="12" stroke-linecap="round"/>`}
+  return `<svg class="ttsvg" viewBox="0 0 300 300">${s}</svg>`}
+const ttCanTap=()=>!TT.over&&!TT.busy&&(TT.mode==='two'||TT.turn===TT.human);
+function ttShow(){const sc=gameBar(SES.solo?`<span class="lvchip">Lv.${SES.lv}</span>`:'');const wrap=el('div','omok');
+  const bw=el('div','ttwrap');bw.innerHTML=ttBoard();wrap.appendChild(bw);const cpuM=TT.mode==='cpu';
+  const side=el('div','card side');const st=p=>`<div class="pl${!TT.over&&TT.turn===p?' on':''}"><svg class="ttico" viewBox="0 0 100 100" aria-label="${p===1?'O':'X'}">${ttMark(p,0,'')}</svg>${esc(ttName(p))}${TT.vanish?`<span class="muted" style="margin-left:auto;font-weight:700">${TT.q[p].length}/${TT_KEEP}</span>`:''}</div>`;
+  const msg=TT.over?(TT.win?(cpuM?(TT.turn===TT.human?t('youWin'):t('cpuWin')):t('winMsg',ttName(TT.turn))):t('drawMsg')):(TT.busy?t('thinking'):(cpuM&&TT.turn===TT.human?t('yourTurn'):t('turn',ttName(TT.turn))));
+  side.innerHTML=`${st(1)}${st(2)}<div class="msg">${esc(msg)}</div><p class="muted" style="font-size:14px;line-height:1.6">${esc(t(TT.vanish?'ttHelpV':'ttHelp'))}</p><p class="muted" style="font-weight:800">${esc(t('record'))}: ${esc(ttName(1))} ${SES.rec[0]} : ${SES.rec[1]} ${esc(ttName(2))}</p>`;
+  const r=el('div','row');const u=el('button','btn sm',esc(t('undo')));u.onclick=ttUndo;const n=el('button','btn sm pri',esc(t('restart')));
+  n.onclick=()=>{pop();if(SES.solo&&!TT.over&&TT.hist.length)return startGame(SES.g,true);SES.ended=false;MODES.ttt.init();ttShow();ttCpu()};if(!SES.solo)r.append(u);r.append(n);side.appendChild(r);wrap.appendChild(side);sc.appendChild(wrap);
+  bw.querySelector('svg').addEventListener('click',e=>{const c=e.target.closest('[data-i]');if(c)ttHuman(+c.dataset.i)});show('play')}
+function ttPlay(i){if(TT.b[i])return false;TT.hist.push({b:TT.b.slice(),q:{1:TT.q[1].slice(),2:TT.q[2].slice()},turn:TT.turn});
+  const p=TT.turn,n=ttNext(TT,i);TT.b=n.b;TT.q=n.q;TT.last=i;TT.gone=n.gone;TT.goneP=p;TT.moves++;beep(p===1?420:560,.07,'triangle',.22);if(n.gone>=0)beep(260,.12,'sine',.12,.08);
+  const w=ttLine(TT.b,p);if(w){TT.over=true;TT.win=w;SES.rec[p-1]++;if(SES.solo){soloEnd(p===TT.human?'win':'lose');return true}if(TT.mode==='two'||p===TT.human){fanfare();confetti(120)}else buzz();return true}
+  if(!TT.vanish&&TT.b.every(v=>v)){TT.over=true;if(SES.solo){soloEnd('draw');return true}ding();return true}
+  if(TT.vanish&&TT.moves>=120){TT.over=true;if(SES.solo){soloEnd('draw');return true}ding();return true}
+  TT.turn=3-p;return true}
+function ttHuman(i){if(!ttCanTap())return;if(!ttPlay(i))return;ttShow();if(SES.solo&&SES.ended)return;ttCpu()}
+function ttCpu(){if(TT.mode!=='cpu'||TT.over||TT.turn===TT.human||TT.busy)return;TT.busy=true;ttShow();
+  later(()=>{const i=ttAI(TT,TT.L);TT.busy=false;ttPlay(i);ttShow();if(SES.solo&&SES.ended)return;ttCpu()},560)}
+function ttUndo(){if(TT.busy||!TT.hist.length)return;pop();do{const h=TT.hist.pop();TT.b=h.b;TT.q=h.q;TT.turn=h.turn;TT.moves=Math.max(0,TT.moves-1)}while(TT.mode==='cpu'&&TT.hist.length&&TT.turn!==TT.human);TT.over=false;TT.win=null;TT.last=-1;TT.gone=-1;ttShow();ttCpu()}
 
 /* ================= 온라인: 친구 · 채팅 · 같이 하기 · 놀러 가기 · 순위 ================= */
 const FB_CFG={apiKey:"AIzaSyDFsnHX4B9OQ_sKTJHX1M2iKPt48dRlw4Y",authDomain:"kongkong-party.firebaseapp.com",databaseURL:"https://kongkong-party-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"kongkong-party",storageBucket:"kongkong-party.firebasestorage.app",messagingSenderId:"928678207797",appId:"1:928678207797:web:9cb4192ba973fe6c88ac7c"};
