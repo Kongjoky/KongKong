@@ -209,8 +209,8 @@ function thumbOf(id){if(TC.has(id))return TC.get(id);let url=null;try{const it=H
     const rad=Math.max(sz.x*.62,sz.y*.8,sz.z*.6,8),d=rad/Math.sin(13*PI/180)*1.02;const dir=new T.Vector3(.38,.42,1).normalize();tcam.position.copy(c).addScaledVector(dir,d);tcam.lookAt(c);tcam.updateProjectionMatrix();
     tsun.target.position.copy(c);tsun.position.copy(c).add(new T.Vector3(260,520,420));
     R.setPixelRatio(1);R.setSize(200,150,false);R.render(TS,tcam);url=CV.toDataURL('image/png');TS.remove(g)}}catch(e){url=null}TC.set(id,url);return url}
-function tPump(){tBusy=0;if(!TQ.length)return;const t0=performance.now();while(TQ.length&&performance.now()-t0<40){const [el,id]=TQ.shift();if(!document.body.contains(el))continue;const u=thumbOf(id);if(u){el.innerHTML='<img class="h3dimg" alt="" src="'+u+'">'}}
-  drawNow();if(TQ.length){tBusy=1;setTimeout(tPump,30)}}
+function tPump(){tBusy=0;if(!TQ.length)return;const t0=performance.now();while(TQ.length&&performance.now()-t0<40){const [el,id]=TQ.shift();if(!document.body.contains(el))continue;let u=null;try{u=thumbOf(id)}catch(e){console.warn('h3d',e)}if(u){el.innerHTML='<img class="h3dimg" alt="" src="'+u+'">'}}
+  try{drawNow()}catch(e){console.warn('h3d',e)}if(TQ.length){tBusy=1;setTimeout(tPump,30)}}
 K.thumbQ=function(el,id){if(!el)return;if(TC.has(id)){const u=TC.get(id);if(u)el.innerHTML='<img class="h3dimg" alt="" src="'+u+'">';return}TQ.push([el,id]);if(!tBusy){tBusy=1;setTimeout(tPump,0)}};
 addEventListener('resize',()=>draw());
 })();
