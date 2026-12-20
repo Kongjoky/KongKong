@@ -1123,6 +1123,34 @@ html,body{overscroll-behavior-y:none}
 .colc{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"i b" "i e" "p p";align-items:center;gap:2px 10px;padding:12px}
 .colc .ci{grid-area:i;font-size:28px}.colc b{grid-area:b;font-size:13.5px;line-height:1.2}.colc em{grid-area:e;font-size:17px}.colc .ap{grid-area:p;margin-top:6px}
 .clstage .seg button{white-space:nowrap;font-size:12.5px;padding-left:4px;padding-right:4px}
+.kk3dlive{display:block;width:100%;height:100%;cursor:grab}
+.clstage .clspot .big.lv3{width:150px;height:190px;margin-bottom:-22px;position:relative;z-index:1}
+.khch.lv3{width:122px;height:140px;margin:0 0 -6px -4px}
+.khch.lv3.jump .kk3dlive{animation:none}
+svg.av3 image{image-rendering:auto}
+.av3.kkph image{opacity:0}
+
+/* v35 첫 화면 배치 */
+.khtop{display:flex;align-items:center;gap:5px;min-width:0;margin-right:-6px}
+.khtop.en small{font-size:11px}.khtop.en{gap:4px;margin-right:-8px}.kkhero .khtop.en .khs{padding:2px 5px;font-size:10px}
+.khtop small{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.khmini{display:flex;gap:4px;flex:none}
+.kkhero .khs{position:relative;display:inline-flex;align-items:center;gap:2px;padding:2px 6px;border-radius:999px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);color:#fff;font:800 10.5px/1.15 var(--body);white-space:nowrap;cursor:pointer}
+.kkhero .khs span{font-size:11px}
+.kkhero .khs .khdot{top:-3px;right:-3px;width:8px;height:8px;border-width:1.5px}
+.kkhero .khs:active{transform:scale(.94)}
+.khq{margin-top:14px}
+.kkhero.nok3 .khq{margin-top:60px}
+.hbanner .hbrl{position:relative}
+.hbanner .hbrl .khdot{top:3px;right:4px;width:9px;height:9px}
+.hbspin{background:linear-gradient(135deg,rgba(255,212,59,.35),rgba(155,109,255,.38))}
+.hbspin span{animation:spSpin 6s linear infinite}
+@keyframes spSpin{to{transform:rotate(360deg)}}
+@media (max-width:420px){.hbanner{gap:6px;padding:10px 8px 10px 12px}.hbanner .hbrl{min-width:0;width:62px;padding:7px 2px}.hbanner .hbrl small{font-size:11px}.hbanner .hbms{min-width:0;width:70px;padding:7px 4px}.hbtx{min-width:0;flex:1}.hbanner .hbms small{font-size:10.5px;white-space:normal;text-align:center;line-height:1.1}.hbtx .coinchip{font-size:14px;padding:4px 9px}}
+@media (prefers-reduced-motion:reduce){.hbspin span{animation:none}}
+.h3dcv{position:absolute;pointer-events:none;z-index:1}
+.hprev .h3dimg{width:100%;height:100%;object-fit:contain;display:block}
+.hcv{position:relative}
 </style>
 </head>
 <body>
@@ -1154,7 +1182,10 @@ html,body{overscroll-behavior-y:none}
 <section class="screen" id="play"></section>
 <section class="screen" id="result"></section>
 
-<script src="data.js?v=34"></script>
+<script src="data.js?v=35"></script>
+<script src="kk3d-three.js?v=35"></script>
+<script src="kk3d.js?v=35"></script>
+<script src="kk3d-house.js?v=35"></script>
 <script>
 /* ================= 데이터 ================= */
 
@@ -2090,7 +2121,7 @@ function avHat(h,f,line){const star=avStar,heart=avHeart;
     helmet:`<circle cx="60" cy="62" r="45" fill="#bfe9ff" fill-opacity=".28" stroke="#dfe6ef" stroke-width="5"/><path d="M30 34Q44 22 58 22" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>`,
     flowercrown:[34,44,54,66,76,86].map((x,k)=>`<g transform="translate(${x} ${32-Math.sin(k/5*Math.PI)*6})">${[0,90,180,270].map(a=>`<circle cx="${(3.5*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(3.5*Math.sin(a*Math.PI/180)).toFixed(1)}" r="3.2" fill="${['#ff9ec4','#ffd23f','#b59cff','#7ee6c8'][k%4]}"/>`).join('')}<circle r="2" fill="#fff"/></g>`).join('')};
     return H[h]||''}
-function avatarSVG(eq=PR.eq,cls='av',gender=PR.gender,view){try{const fm=formOf(eq);if(fm!=='bean')return humanSVG(eq,cls,gender,fm,view)}catch(e){if(window.__avErr!==1){window.__avErr=1;console.warn(e)}}const n=++AVN,id=s=>s+n;const [fill0,line]=BODY[eq.body]||BODY.green;const f=fill0.replace(/url\(#(\w+)\)/,(m,x)=>`url(#${id(x)})`);const D='#2a2340';
+function avatarSVG(eq=PR.eq,cls='av',gender=PR.gender,view){if(window.KK3D&&KK3D.ok&&!window.__no3d){try{return KK3D.svg(eq||{},cls,gender,view,formOf(eq))}catch(e){if(window.__av3Err!==1){window.__av3Err=1;console.warn(e)}}}try{const fm=formOf(eq);if(fm!=='bean')return humanSVG(eq,cls,gender,fm,view)}catch(e){if(window.__avErr!==1){window.__avErr=1;console.warn(e)}}const n=++AVN,id=s=>s+n;const [fill0,line]=BODY[eq.body]||BODY.green;const f=fill0.replace(/url\(#(\w+)\)/,(m,x)=>`url(#${id(x)})`);const D='#2a2340';
   const star=avStar,heart=avHeart;
   const BODYP='M60 24C86 24 95 46 94 70C93 96 79 109 60 109C41 109 27 96 26 70C25 46 34 24 60 24Z';const clip=`clip-path="url(#${id('bc')})"`;
   /* 배경 */
@@ -2195,6 +2226,7 @@ function closet(){const sc=$('#lobby');sc.innerHTML='';sc.appendChild(topBar(t('
   wrap.appendChild(grid);
   const recs=el('div','card opt');recs.appendChild(el('h3','',esc(t('myRecords'))));const rl=el('div','recs');SOLO_IDS.forEach(id=>{const g=GBY[id];if(!g)return;rl.appendChild(el('div','rec',`<span>${g.ic}</span><b>${esc(gname(g))}</b><em>Lv.${glv(id)}</em><small>${esc(t('winsN',PR.wins[id]||0))}</small>`))});recs.appendChild(rl);wrap.appendChild(recs);
   sc.appendChild(wrap);show('lobby');
+  {const big=wrap.querySelector('.clspot .big');if(big&&window.KK3D&&KK3D.ok&&KK3D.live){big.classList.add('lv3');big.innerHTML='';KK3D.live(big,PR.eq,PR.gender,formOf(PR.eq))}}
   {const sel=wrap.querySelector('.cltabs .sel');if(sel&&sel.scrollIntoView)try{sel.parentElement.scrollLeft=sel.offsetLeft-sel.parentElement.offsetLeft-12}catch(e){}}
   {const ch=$('#clHouse');if(ch)ch.onclick=()=>{pop();nav('house')}}
   const nm=$('#clName');nm.oninput=()=>{PR.name=nm.value.trim().slice(0,10);savePR();renderHud()};
@@ -2221,6 +2253,10 @@ const H_ITEMS=[
  ['m_smile','hmouth',15,'미소','Smile','','skta'],['m_open','hmouth',15,'활짝','Big smile','','skta'],['m_cat','hmouth',25,'고양이 입','Cat mouth','','skta'],['m_tongue','hmouth',30,'메롱','Tongue out','','skta'],['m_soft','hmouth',45,'살짝 미소','Soft smile','','skta'],['m_grin','hmouth',55,'이빨 웃음','Grin','','skta'],['m_fang','hmouth',70,'송곳니','Fang','','skta'],['m_smirk','hmouth',90,'씨익','Smirk','','skta'],['m_pout','hmouth',100,'뾰로통','Pout','','skta'],['m_lips','hmouth',120,'촉촉 입술','Glossy lips','g','skta'],['m_cool','hmouth',120,'쿨한 입','Cool','b','skta'],
  ['school','outfit',45,'교복','School uniform','','skta'],['street','outfit',65,'스트릿 패션','Streetwear','','skta'],['magic','outfit',85,'마법소녀 드레스','Magical dress','g','skta'],['knight','outfit',85,'기사 갑옷','Knight armor','b','skta'],['gown','outfit',120,'별빛 드레스','Starlight gown','g','skta'],['tux','outfit',120,'화이트 턱시도','White tuxedo','b','skta'],['hero','outfit',150,'히어로 슈트','Hero suit','','skta'],['kpop','outfit',170,'K-팝 무대 의상','K-pop stage outfit','','skta']];
 H_ITEMS.forEach(it=>{ITEMS.push(it);ITEM[it[1]+':'+it[0]]=it});
+/* v35: 3D 캐릭터용 새 머리·옷·모자 */
+[['h_sidetail','hair',20,'사이드 포니','Side ponytail','g','skta'],['h_braid','hair',25,'옆으로 땋은 머리','Side braid','g','skta'],['h_pixie','hair',30,'픽시컷','Pixie cut','','skta'],['h_curly','hair',35,'곱슬머리','Curly','','skta'],['h_drill','hair',40,'드릴 트윈테일','Drill twin tails','g','skta'],['h_highpony','hair',45,'높은 포니테일','High ponytail','g','skta'],['h_mohawk','hair',45,'모히칸','Mohawk','b','skta'],['h_afro','hair',55,'아프로','Afro','','skta'],
+ ['pajama','outfit',15,'별 잠옷','Star pajamas','','skta'],['track','outfit',18,'트레이닝복','Tracksuit','','skta'],['dino','outfit',20,'공룡 옷','Dino suit','','skta'],['duckrain','outfit',25,'노랑 우비','Yellow raincoat','','skta'],['chef','outfit',30,'요리사 옷','Chef outfit','','skta'],['denim','outfit',35,'청재킷','Denim jacket','','skta'],['racer','outfit',40,'레이서 슈트','Racing suit','','skta'],['cheer','outfit',50,'치어리더','Cheerleader','g','skta'],['pilot','outfit',55,'파일럿 재킷','Pilot jacket','','skta'],['gothic','outfit',75,'블랙 프릴 드레스','Black frill dress','g','skta'],
+ ['bucket','hat',20,'버킷햇','Bucket hat',''],['beret','hat',25,'베레모','Beret',''],['chefhat','hat',30,'요리사 모자','Chef hat',''],['tophat','hat',40,'실크햇','Top hat','']].forEach(it=>{ITEMS.push(it);ITEM[it[1]+':'+it[0]]=it});
 const SLOTS_H=[['form',15],['skin',15],['hair',15],['hairc',15],['heye',15],['eyec',15],['hbrow',15],['nose',15],['hmouth',15],['body',15],['outfit',15],['hat',15],['shoes',15],['glasses',15],['acc',15],['hand',15],['face',15],['bg',15]];
 const SKIN={s1:['#fff1e8','#f2cbb6'],s2:['#ffe2cf','#efb99b'],s3:['#f7cda8','#e0a27a'],s4:['#dca37a','#bf8058'],s5:['#ad744f','#8a5638'],s6:['#7a4b33','#5a3523']};
 const HAIRC={c_black:['#3b3448','#1d1826','#7a7092'],c_brown:['#7d4c33','#4a2a1c','#b9835e'],c_choco:['#5b3727','#341d13','#8f5f48'],c_blonde:['#f2cc68','#c39232','#fff3c2'],c_red:['#d9493c','#962820','#ff9278'],c_pink:['#ff9fca','#dc5f98','#ffd6ea'],c_blue:['#4f86f7','#2a52bd','#a6c8ff'],c_silver:['#d9deea','#949cb4','#ffffff'],c_purple:['#9b6dff','#6237cf','#d2bdff'],c_mint:['#62dcc1','#2c9f86','#bff7ea'],c_ombre:['url(#OMB)','#b8417a','#ffd7a6'],c_galaxy:['url(#GLX)','#221a58','#c6b2ff']};
@@ -3672,6 +3708,7 @@ function art(id){if(id==='me')return D.me();if(memo[id])return memo[id];const it
 const depth=y=>.78+.22*Math.max(0,Math.min(1,(y-172)/(246-172)));
 function geom(o){const it=IT[o.id]||IT.me,[w,h]=art(o.id);if(it.anc==='floor'){const k=depth(o.y);return {x:o.x-w*k/2,y:o.y-h*k,w:w*k,h:h*k,k}}if(it.anc==='ceil')return {x:o.x-w/2,y:8,w,h,k:1};return {x:o.x-w/2,y:o.y-h/2,w,h,k:1}}
 function itemG(o,k,sel){const it=IT[o.id]||IT.me,[w,h,s]=art(o.id),g=geom(o);let sh='';
+  if(window.__h3d&&(it.anc==='floor'||it.anc==='ceil'||it.anc==='me')&&!it.flat){const fl=o.f?` translate(${w} 0) scale(-1 1)`:'';return `<g data-k="${k}" class="hit" transform="translate(${g.x.toFixed(1)} ${g.y.toFixed(1)}) scale(${g.k.toFixed(3)})${fl}"><rect width="${w}" height="${h}" fill="transparent"/></g>`}
   if(it.anc==='floor'&&!it.flat)sh=El(o.x,o.y-1,g.w*.5,4*g.k,'url(#hCont)');
   if((it.anc==='floor'||it.anc==='me')&&!it.flat&&o.y<200)sh+=El(o.x,o.y-2,g.w*.3,2*g.k,'#000',' opacity=".12"');
   const fl=o.f?` translate(${w} 0) scale(-1 1)`:'';
@@ -3838,7 +3875,7 @@ function roomView(ri){syncRooms();const Y=ri==='y';if(Y&&!HZ.yard){HZ.yard={yard
   const tabs=el('div','row htabs');TABS.forEach(([k,ic])=>{const b=el('button','pill'+(RM.tab===k?' sel':''),`${ic} ${esc(t('hc_'+k))}`);b.onclick=()=>{pop();RM.tab=k;drawShop()};tabs.appendChild(b)});wrap.appendChild(tabs);
   const shop=el('div','hshop');wrap.appendChild(shop);sc.appendChild(wrap);show('lobby');
   const L=lvInfo().l,rm=Y?HZ.yard:HZ.rooms[ri];
-  function redraw(){cv.innerHTML=roomSVG(ri,RM.sel);drawBar();const ch=sc.querySelector('.coinchip');if(ch)ch.textContent='🪙 '+fmtCoin(PR.coins)}
+  function redraw(){const h3=!!(window.KK3D&&KK3D.room3d);window.__h3d=h3;try{cv.innerHTML=roomSVG(ri,RM.sel)}finally{window.__h3d=false}if(h3)KK3D.room(cv,rm,RM.sel);drawBar();const ch=sc.querySelector('.coinchip');if(ch)ch.textContent='🪙 '+fmtCoin(PR.coins)}
   function drawBar(){bar.innerHTML='';const o=rm.items[RM.sel];if(!o){bar.appendChild(el('span','muted',esc(t('hHint'))));return}const it=IT[o.id]||IT.me;
     bar.appendChild(el('span','chip',esc(isEN()?it.en:it.ko)));
     const mk=(lab,fn)=>{const b=el('button','btn sm',esc(lab));b.onclick=()=>{pop();fn()};bar.appendChild(b)};
@@ -3855,9 +3892,9 @@ function roomView(ri){syncRooms();const Y=ri==='y';if(Y&&!HZ.yard){HZ.yard={yard
         const prev=`<svg viewBox="0 ${W?0:WH} ${RW} ${W?WH:RH-WH}" preserveAspectRatio="xMidYMid slice">${W?wallSVG(id):GR?groundSVG(id):floorSVG(id)}</svg>`;
         shop.appendChild(card(prev,isEN()?en:ko,cur?'✅ '+esc(t('hUsing')):own?esc(t('hOwned')):lock?'🔒 Lv.'+lv:'🪙 '+fmtCoin(price),lock?'lock':cur?'on':own?'own':'',()=>{if(cur)return;const apply=()=>{if(W)rm.wall=id;else rm.floor=id;savePR();redraw();drawShop()};if(!own){if(lock)return toast(t('hNeedLv',lv));return buyAsk({name:isEN()?en:ko,price,note:t('hPrevNote'),preview:prevWith(()=>{if(W)rm.wall=id;else rm.floor=id;return -1}),onYes:()=>{HZ.own[id]=1;ding();apply()}})}apply()}))});return}
     if(RM.tab==='inv'){const ids=Object.keys(HZ.inv).filter(k=>HZ.inv[k]>0&&IT[k]&&(IT[k].cat[0]==='y')===Y);if(!ids.length){shop.appendChild(el('p','muted center',esc(t('hInvEmpty'))));return}
-      ids.forEach(id=>{const it=IT[id],[w,h,s]=art(id);shop.appendChild(card(`<svg viewBox="-4 -4 ${w+8} ${h+8}">${s}</svg>`,isEN()?it.en:it.ko,'×'+HZ.inv[id],'own',()=>{HZ.inv[id]--;if(!HZ.inv[id])delete HZ.inv[id];place(id);drawShop()}))});return}
+      ids.forEach(id=>{const it=IT[id],[w,h,s]=art(id);const cd=card(`<svg viewBox="-4 -4 ${w+8} ${h+8}">${s}</svg>`,isEN()?it.en:it.ko,'×'+HZ.inv[id],'own',()=>{HZ.inv[id]--;if(!HZ.inv[id])delete HZ.inv[id];place(id);drawShop()});shop.appendChild(cd);if(window.KK3D&&KK3D.thumbQ)KK3D.thumbQ(cd.querySelector('.hprev'),id)});return}
     CAT.filter(x=>x.cat===RM.tab).sort((a,b)=>a.lv-b.lv||a.price-b.price).forEach(it=>{const lock=L<it.lv,[w,h,s]=art(it.id);
-      shop.appendChild(card(`<svg viewBox="-4 -4 ${w+8} ${h+8}">${s}</svg>`,isEN()?it.en:it.ko,lock?'🔒 Lv.'+it.lv:'🪙 '+fmtCoin(it.price),lock?'lock':'',()=>{if(lock)return toast(t('hNeedLv',it.lv));const pos=newPos(it.id);buyAsk({name:isEN()?it.en:it.ko,price:it.price,note:t('hPrevNote'),preview:prevWith(()=>{rm.items.push(Object.assign({},pos));return rm.items.length-1}),onYes:()=>{ding();toast(t('hBought',isEN()?it.en:it.ko));place(it.id,pos);try{msEvent('deco')}catch(e){}}})}))})}
+      const cd=card(`<svg viewBox="-4 -4 ${w+8} ${h+8}">${s}</svg>`,isEN()?it.en:it.ko,lock?'🔒 Lv.'+it.lv:'🪙 '+fmtCoin(it.price),lock?'lock':'',()=>{if(lock)return toast(t('hNeedLv',it.lv));const pos=newPos(it.id);buyAsk({name:isEN()?it.en:it.ko,price:it.price,note:t('hPrevNote'),preview:prevWith(()=>{rm.items.push(Object.assign({},pos));return rm.items.length-1}),onYes:()=>{ding();toast(t('hBought',isEN()?it.en:it.ko));place(it.id,pos);try{msEvent('deco')}catch(e){}}})});shop.appendChild(cd);if(window.KK3D&&KK3D.thumbQ)KK3D.thumbQ(cd.querySelector('.hprev'),it.id)})}
   function clampO(o){const it=IT[o.id]||IT.me,[w,h]=art(o.id);if(it.anc==='floor'||it.anc==='me'){o.y=Math.max(174,Math.min(248,o.y));const k=depth(o.y);o.x=Math.max(w*k/2,Math.min(RW-w*k/2,o.x))}else if(it.anc==='wall'){o.x=Math.max(w/2,Math.min(RW-w/2,o.x));o.y=Math.max(h/2+10,Math.min(WH-8-h/2,o.y))}else{o.x=Math.max(w/2,Math.min(RW-w/2,o.x));o.y=0}o.x=Math.round(o.x);o.y=Math.round(o.y)}
   /* 끌어서 옮기기 */
   let drag=null;const pt=e=>{const sv=cv.querySelector('svg'),m=sv.getScreenCTM().inverse();return [e.clientX*m.a+e.clientY*m.c+m.e,e.clientX*m.b+e.clientY*m.d+m.f]};
@@ -3866,14 +3903,14 @@ function roomView(ri){syncRooms();const Y=ri==='y';if(Y&&!HZ.yard){HZ.yard={yard
   cv.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;e.preventDefault();const [x,y]=pt(e);if(!drag.moved&&Math.hypot(x-drag.sx,y-drag.sy)<2)return;drag.moved=true;drag.o.x=drag.ox+x-drag.sx;drag.o.y=drag.oy+y-drag.sy;clampO(drag.o);
     /* 끄는 동안엔 그 가구 위치만 옮기고(한 프레임에 한 번), 손을 떼면 방 전체를 다시 그려요 */
     if(drag.raf)return;drag.raf=requestAnimationFrame(()=>{if(!drag)return;drag.raf=0;const gEl=cv.querySelector(`[data-k="${drag.k}"]`);if(!gEl){cv.innerHTML=roomSVG(ri,RM.sel);return}
-      const o=drag.o,[w]=art(o.id),g=geom(o),fl=o.f?` translate(${w} 0) scale(-1 1)`:'';gEl.setAttribute('transform',`translate(${g.x.toFixed(1)} ${g.y.toFixed(1)}) scale(${g.k.toFixed(3)})${fl}`);
+      const o=drag.o,[w]=art(o.id),g=geom(o),fl=o.f?` translate(${w} 0) scale(-1 1)`:'';gEl.setAttribute('transform',`translate(${g.x.toFixed(1)} ${g.y.toFixed(1)}) scale(${g.k.toFixed(3)})${fl}`);if(window.KK3D&&KK3D.roomMove)KK3D.roomMove(drag.k,drag.o);
       if(!drag.hid){drag.hid=1;const n=gEl.nextElementSibling;if(n&&n.tagName.toLowerCase()==='rect')n.style.display='none';let p=gEl.previousElementSibling;for(let i=0;i<2&&p&&p.tagName.toLowerCase()==='ellipse';i++){p.style.display='none';p=p.previousElementSibling}}})});
   const up=e=>{if(!drag||(e&&e.pointerId!==drag.id))return;if(drag.raf)cancelAnimationFrame(drag.raf);drag=null;savePR();redraw()};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
   redraw();drawShop()}
 /* 개인 모드 홈 배너 */
-function banner(){defs();const T=TIERS[HZ.tier];const b=el('button','hbanner',`<div class="hbmini">${roomSVG(0).replace('id="hrsvg"','')}</div><div class="hbtx"><b>🏠 ${esc(t('myHouse'))}</b><span>${esc(isEN()?T.en:T.ko)}</span><span class="coinchip">🪙 ${fmtCoin(PR.coins)}</span></div>${typeof msChip==='function'?`<div class="hbrl" role="button" tabindex="0" aria-label="${esc(t('rlSolo'))}"><span aria-hidden="true">🎲</span><small>${esc(t('rlSolo'))}</small></div>`+msChip():'<span class="hbgo">›</span>'}`);b.onclick=e=>{if(e.target.closest('.hbrl')){pop();return roulette(true)}if(e.target.closest('.hbms')){pop();return msDialog()}pop();nav('house')};return b}
+function banner(){defs();const T=TIERS[HZ.tier];const b=el('button','hbanner',`<div class="hbmini">${roomSVG(0).replace('id="hrsvg"','')}</div><div class="hbtx"><b>🏠 ${esc(t('myHouse'))}</b><span>${esc(isEN()?T.en:T.ko)}</span><span class="coinchip">🪙 ${fmtCoin(PR.coins)}</span></div>${typeof msChip==='function'?`<div class="hbrl" role="button" tabindex="0" aria-label="${esc(t('rlSolo'))}"><span aria-hidden="true">🎲</span><small>${esc(t('rlSolo'))}</small></div>`+(typeof spinDialog==='function'?`<div class="hbrl hbspin" role="button" tabindex="0" aria-label="${esc(t('spinT'))}"><span aria-hidden="true">🎡</span><small>${esc(t('spinT'))}</small>${spinReady()?'<i class="khdot"></i>':''}</div>`:'')+msChip():'<span class="hbgo">›</span>'}`);b.onclick=e=>{if(e.target.closest('.hbspin')){pop();return spinDialog()}if(e.target.closest('.hbrl')){pop();return roulette(true)}if(e.target.closest('.hbms')){pop();return msDialog()}pop();nav('house')};return b}
 const withView=(H,fn)=>{const old=HV;HV=H;try{return fn()}finally{HV=old}};
-return {houseView,roomView,banner,IT,CAT,TIERS,WALLS,FLOORS,YGROUNDS,art,roomSVG,houseSVG,withView}})();
+return {houseView,roomView,banner,IT,CAT,TIERS,WALLS,FLOORS,YGROUNDS,art,roomSVG,houseSVG,withView,FAB,WD,depth,geom}})();
 const houseView=()=>HOUSE.houseView(),roomView=i=>HOUSE.roomView(i);
 
 /* ================= 출석 체크 (매일 콩머니 + 연속 출석 보너스) ================= */
@@ -5851,18 +5888,22 @@ function heroCard(){const li=lvInfo(),nx=heroNextEvo(),c=el('div','kkhero'),fr=l
   const sp=[[8,18,9],[22,70,6],[88,14,7],[93,58,10],[70,8,5],[46,88,6]].map(([x,y,s],i)=>`<i style="left:${x}%;top:${y}%;width:${s}px;height:${s}px;animation-delay:${i*.45}s"></i>`).join('');
   c.innerHTML=`<div class="khsp" aria-hidden="true">${sp}</div>
   <div class="khst" role="button" tabindex="0" aria-label="${esc(t('heroTap'))}">${fr?`<div class="khfrm f-${fr[1]}" aria-hidden="true"></div><div class="khfrin" aria-hidden="true"></div>`:'<div class="khglow"></div>'}<div class="khch">${avatarSVG(PR.eq&&PR.eq.bg?PR.eq:Object.assign({},PR.eq,{bg:'none'}),'av')}</div><div class="khsh"></div>${badgeHere('khbdg')}${petHere('khpet')}<div class="khbub" aria-live="polite"></div></div>
-  <div class="khin"><small>${esc(heroGreet())}</small><b class="khnm">${esc(PR.name||t('myChar'))}</b>
+  <div class="khin"><div class="khtop${isEN()?' en':''}"><small>${esc(heroGreet())}</small><span class="khmini"></span></div><b class="khnm">${esc(PR.name||t('myChar'))}</b>
    <div class="khlv"><span>Lv.${li.l}</span><i><s style="width:${Math.round(li.cur/li.need*100)}%"></s></i>${fr?`<em class="khfrc f-${fr[1]}" title="${esc(t('frameNow',fr[isEN()?3:2]))}">${esc(fr[isEN()?3:2])}</em>`:''}</div>
    <div class="khrow"><span class="khcoin">🪙 ${fmtCoin(PR.coins||0)}</span>${nx?`<span class="khevo" title="${esc(t('heroEvo',nx[1],isEN()?nx[3]:nx[2]))}">✨ ${esc(t('heroEvo2',nx[1],isEN()?nx[3]:nx[2]))}</span>`:''}</div></div>
   <div class="khq"></div>`;
   const st=c.querySelector('.khst'),ch=c.querySelector('.khch'),bub=c.querySelector('.khbub');
+  if(!(window.KK3D&&KK3D.ok&&KK3D.live)&&formOf(PR.eq)!=='bean')c.classList.add('nok3');
+  if(window.KK3D&&KK3D.ok&&KK3D.live){ch.classList.add('lv3');setTimeout(()=>{if(document.body.contains(ch)){ch.innerHTML='';KK3D.live(ch,PR.eq.bg?PR.eq:Object.assign({},PR.eq,{bg:'none'}),PR.gender,formOf(PR.eq))}},0)}
   const say=(txt,ms=2600)=>{bub.textContent=txt;bub.classList.remove('on');void bub.offsetWidth;bub.classList.add('on');clearTimeout(heroCard._t);heroCard._t=setTimeout(()=>bub.classList.remove('on'),ms)};
   const poke=()=>{pop();ch.classList.remove('jump');void ch.offsetWidth;ch.classList.add('jump');const L=HERO_TALK[isEN()?'en':'ko'];heroCard._k=((heroCard._k||0)+1+Math.floor(Math.random()*(L.length-1)))%L.length;say(L[heroCard._k])};
   st.onclick=poke;st.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();poke()}};
   /* 빠른 메뉴 */
   const q=c.querySelector('.khq'),mk=(ic,lab,fn,dot)=>{const b=el('button','khb',`<span class="khi">${ic}</span><small>${esc(lab)}</small>${dot?'<i class="khdot"></i>':''}`);b.type='button';b.onclick=()=>{pop();fn()};q.appendChild(b);return b};
   const fb=$('#frBtn');if(fb){fb.classList.add('khb','khfr');fb.dataset.lab=t('friends');q.appendChild(fb)}
-  mk('🎡',t('spinT'),spinDialog,spinReady());mk('🏆',t('recBtn'),recDialog);mk('👕',t('closet'),()=>nav('me'));mk('🏅',t('achBtn'),()=>nav('ach'),achUnclaimed()>0).dataset.k='ach';mk('🐾',t('petBtn'),()=>nav('pets'),petNeeds()).dataset.k='pet';
+  mk('👕',t('closet'),()=>nav('me'));mk('🐾',t('petBtn'),()=>nav('pets'),petNeeds()).dataset.k='pet';
+  const mn=c.querySelector('.khmini'),sm=(ic,lab,fn,dot)=>{const b=el('button','khs',`${isEN()?'':`<span aria-hidden="true">${ic}</span>`}${esc(lab)}${dot?'<i class="khdot"></i>':''}`);b.type='button';b.onclick=e=>{e.stopPropagation();pop();fn()};mn.appendChild(b);return b};
+  sm('🏆',t('recS'),recDialog);sm('🏅',t('achS'),()=>nav('ach'),achUnclaimed()>0).dataset.k='ach';
   /* 처음 한 번 말 걸기 */
   if(!heroCard._said){heroCard._said=1;setTimeout(()=>{if(!document.body.contains(bub))return;const M=typeof msToday==='function'?msToday():null;
     say(spinReady()?t('heroSpin'):M&&!M.bon?t('heroMission'):heroGreet(),3200)},1400)}
@@ -5880,7 +5921,7 @@ function spinDialog(){const ready=spinReady();
   <div class="lwbox"><div class="lwrot" id="spRot">${spinWheelSVG()}</div><div class="lwpin">▼</div></div>
   <button class="btn pri big" id="spGo" ${ready?'':'disabled'}>${esc(ready?t('spinGo'):t('spinTmr'))}</button><button class="btn" id="spX" style="margin-top:8px;width:100%">${esc(t('close'))}</button></div>`);
   $('#spX').onclick=()=>{pop();closeDlg()};
-  $('#spGo').onclick=()=>{if(!spinReady())return;PR.spinD=dayKey();try{pcnt('spin')}catch(e){}savePR();const go=$('#spGo');go.disabled=true;$('#spX').disabled=true;
+  $('#spGo').onclick=()=>{if(!spinReady())return;PR.spinD=dayKey();document.querySelectorAll('.hbspin .khdot').forEach(d=>d.remove());try{pcnt('spin')}catch(e){}savePR();const go=$('#spGo');go.disabled=true;$('#spX').disabled=true;
     let r=Math.random()*SPIN_P.reduce((a,x)=>a+x[1],0),k=0;for(;k<SPIN_P.length-1;k++){r-=SPIN_P[k][1];if(r<0)break}
     const n=SPIN_P.length,deg=360*6+(360-k*360/n)+(Math.random()-.5)*(360/n)*.6,rot=$('#spRot');try{tick()}catch(e){}
     rot.style.transition='transform 4.2s cubic-bezier(.12,.75,.12,1)';requestAnimationFrame(()=>rot.style.transform=`rotate(${deg}deg)`);
@@ -5929,7 +5970,7 @@ Object.assign(T.ko,{
  wsMoves:n=>`${n}번 옮김`,wsGoal:'한 시험관에 한 가지 색만!',wsHelp:'시험관을 누른 다음 부을 시험관을 눌러요. 같은 색 위나 빈 시험관에만 부을 수 있어요.',wsExtra:n=>`빈 시험관 추가 (${n})`,wsWin:'색깔 맞추기 완성! 🎉',
  flGoal:'같은 색 잇고 모든 칸 채우기',flHelp:'점에서 시작해 같은 색 점까지 손가락으로 길을 그려요. 다른 색 길과 겹칠 수 없어요.',flWin:'모두 연결했어요! 🎉',flFill:'연결은 다 됐어요! 빈 칸도 모두 채워 봐요',
  party:'파티 모드',solo:'개인 모드',myChar:'내 캐릭터',closet:'꾸미기',xpNext:n=>`다음 레벨까지 ${n} XP`,totalWins:n=>`개인 모드 승리 ${n}번`,
- msTap:'미션을 누르면 바로 그 게임으로 가요',close:'닫기',heroTap:'내 캐릭터와 놀기',heroEvo:(l,f)=>`Lv.${l} ${f}로 진화`,heroSpin:'오늘 행운 룰렛 아직 안 돌렸어요! 🎡',heroMission:'오늘의 미션 같이 깨 볼까? 🎯',spinT:'행운 룰렛',spinSub:'하루에 한 번 무료! 콩머니를 받아 가세요',spinDone:'오늘은 이미 돌렸어요. 내일 또 만나요!',spinGo:'돌리기!',spinTmr:'내일 또 돌릴 수 있어요',spinWin:v=>`🎉 ${v} 콩머니 당첨!`,recT:'내 기록',recRank:'전체 순위 참여',recRankNote:'이름 없이 게임별 레벨 숫자만 보내 상위 몇 %인지 계산해요',recRankOff:'끄기',recRankOn:'켜기',recRankOffQ:'전체 순위에서 빠질까요? 서버에 있는 내 레벨 기록도 지워지고, 상위 몇 %가 더 이상 보이지 않아요.',recBtn:'내 기록',recLv:'내 레벨',recWins:'이긴 판',recNoTier:'아직 등수 없음',recNone:'아직 등수가 없어요',recWinN:n=>`${n}승`,msPick:'여기서 골라 보세요! 👇',jgSetup:'상차림',jgMe:'나',jgCpu:'컴퓨터',buyAsk:'이걸 살까요?',buyYes:'살게요',buyNo:'안 살래요',buyBal:(a,b)=>`내 콩머니 🪙 ${a} → 🪙 ${b}`,hPrevNote:'사면 이렇게 보여요',hUpNote:'더 큰 집으로 이사해요. 꾸민 방은 그대로예요',wskTitle:'지렁이 옷장',wskHelp:'멋진 지렁이를 골라 보세요. 비쌀수록 더 화려해요!',chsTitle:'체스 말 세트',chsHelp:'반짝이는 말로 체스를 둬 보세요!',shopUse:'입기',shopGot:n=>`✨ ${n}을(를) 샀어요!`,omDbl:'한 번 더 두기',omDblOn:'한 번 더! 돌 2개를 놓으세요',omDblUsed:'한 번 더 두기 사용함',omDblWait:'내 차례에 쓸 수 있어요',omDblNote:'내 차례에 돌을 연달아 2개 놓을 수 있어요. 한 판에 1번만 쓸 수 있어요.',omDblGo:'⚡ 이번 차례에 돌을 2개 놓으세요!',omDblMore:'⚡ 한 번 더 두세요!',msTitle:'오늘의 미션',msDone:'미션 완료!',msAll:'오늘의 미션 모두 완료!',msReset:n=>`${n} 뒤에 새 미션이 나와요`,msGot:'받음',msBonus:'3개 모두 하면 보너스',msOk:'확인',visGoHouse:'친구 집에 놀러 가기',visNotFr:'지금은 친구가 아니에요',visChatOff:'채팅이 꺼져 있어요. 친구 화면의 보호자 설정에서 켤 수 있어요',slot_form:'모습',formAuto:'자동 진화',slot_skin:'피부',slot_hair:'머리 모양',slot_hairc:'머리 색',slot_heye:'눈',slot_eyec:'눈동자 색',slot_hbrow:'눈썹',slot_nose:'코',slot_hmouth:'입',evolved:n=>`✨ ${n}(으)로 진화했어요!`,formNew:'새 모습',slot_body:'몸 색',slot_eyes:'눈',slot_mouth:'입',slot_outfit:'옷',slot_shoes:'신발',slot_brows:'눈썹',slot_acc:'액세서리',namePh:'캐릭터 이름 짓기',girlBean:'여자 콩',boyBean:'남자 콩',basicItem:'기본',slot_hat:'모자',slot_glasses:'안경',slot_hand:'손에 들기',slot_face:'얼굴 꾸미기',slot_bg:'배경',slotLocked:n=>`레벨 ${n}이 되면 열려요!`,itemLocked:n=>`레벨 ${n}이 되면 쓸 수 있어요!`,noItem:'없음',
+ msTap:'미션을 누르면 바로 그 게임으로 가요',close:'닫기',heroTap:'내 캐릭터와 놀기',recS:'기록',achS:'업적',heroEvo:(l,f)=>`Lv.${l} ${f}로 진화`,heroSpin:'오늘 행운 룰렛 아직 안 돌렸어요! 🎡',heroMission:'오늘의 미션 같이 깨 볼까? 🎯',spinT:'행운 룰렛',spinSub:'하루에 한 번 무료! 콩머니를 받아 가세요',spinDone:'오늘은 이미 돌렸어요. 내일 또 만나요!',spinGo:'돌리기!',spinTmr:'내일 또 돌릴 수 있어요',spinWin:v=>`🎉 ${v} 콩머니 당첨!`,recT:'내 기록',recRank:'전체 순위 참여',recRankNote:'이름 없이 게임별 레벨 숫자만 보내 상위 몇 %인지 계산해요',recRankOff:'끄기',recRankOn:'켜기',recRankOffQ:'전체 순위에서 빠질까요? 서버에 있는 내 레벨 기록도 지워지고, 상위 몇 %가 더 이상 보이지 않아요.',recBtn:'내 기록',recLv:'내 레벨',recWins:'이긴 판',recNoTier:'아직 등수 없음',recNone:'아직 등수가 없어요',recWinN:n=>`${n}승`,msPick:'여기서 골라 보세요! 👇',jgSetup:'상차림',jgMe:'나',jgCpu:'컴퓨터',buyAsk:'이걸 살까요?',buyYes:'살게요',buyNo:'안 살래요',buyBal:(a,b)=>`내 콩머니 🪙 ${a} → 🪙 ${b}`,hPrevNote:'사면 이렇게 보여요',hUpNote:'더 큰 집으로 이사해요. 꾸민 방은 그대로예요',wskTitle:'지렁이 옷장',wskHelp:'멋진 지렁이를 골라 보세요. 비쌀수록 더 화려해요!',chsTitle:'체스 말 세트',chsHelp:'반짝이는 말로 체스를 둬 보세요!',shopUse:'입기',shopGot:n=>`✨ ${n}을(를) 샀어요!`,omDbl:'한 번 더 두기',omDblOn:'한 번 더! 돌 2개를 놓으세요',omDblUsed:'한 번 더 두기 사용함',omDblWait:'내 차례에 쓸 수 있어요',omDblNote:'내 차례에 돌을 연달아 2개 놓을 수 있어요. 한 판에 1번만 쓸 수 있어요.',omDblGo:'⚡ 이번 차례에 돌을 2개 놓으세요!',omDblMore:'⚡ 한 번 더 두세요!',msTitle:'오늘의 미션',msDone:'미션 완료!',msAll:'오늘의 미션 모두 완료!',msReset:n=>`${n} 뒤에 새 미션이 나와요`,msGot:'받음',msBonus:'3개 모두 하면 보너스',msOk:'확인',visGoHouse:'친구 집에 놀러 가기',visNotFr:'지금은 친구가 아니에요',visChatOff:'채팅이 꺼져 있어요. 친구 화면의 보호자 설정에서 켤 수 있어요',slot_form:'모습',formAuto:'자동 진화',slot_skin:'피부',slot_hair:'머리 모양',slot_hairc:'머리 색',slot_heye:'눈',slot_eyec:'눈동자 색',slot_hbrow:'눈썹',slot_nose:'코',slot_hmouth:'입',evolved:n=>`✨ ${n}(으)로 진화했어요!`,formNew:'새 모습',slot_body:'몸 색',slot_eyes:'눈',slot_mouth:'입',slot_outfit:'옷',slot_shoes:'신발',slot_brows:'눈썹',slot_acc:'액세서리',namePh:'캐릭터 이름 짓기',girlBean:'여자 콩',boyBean:'남자 콩',basicItem:'기본',slot_hat:'모자',slot_glasses:'안경',slot_hand:'손에 들기',slot_face:'얼굴 꾸미기',slot_bg:'배경',slotLocked:n=>`레벨 ${n}이 되면 열려요!`,itemLocked:n=>`레벨 ${n}이 되면 쓸 수 있어요!`,noItem:'없음',
  myRecords:'게임별 내 단계',winsN:n=>`승리 ${n}`,soloInfo:'이길 때마다 다음 단계로 올라가고, 상대가 점점 강해져요. 높은 단계일수록 XP를 많이 받아요.',soloReward:n=>`이기면 +${n} XP`,soloGo:n=>`Lv.${n} 도전하기`,
  soloWin:'이겼어요! 🎉',soloLose:'아쉬워요! 다시 도전해요',soloDraw:'비겼어요',soloNext:n=>`Lv.${n} 도전`,soloRetry:'다시 도전',soloOut:'나가기',levelUp:n=>`레벨 업! 이제 Lv.${n}`,newSlot:'새 꾸미기 칸',
  secSoloBoard:'두뇌 보드 게임',secSoloMini:'혼자 하는 미니 게임',levelN:'단계 (1~10)',
@@ -5969,7 +6010,7 @@ Object.assign(T.en,{
  wsMoves:n=>`${n} moves`,wsGoal:'One color per tube!',wsHelp:'Tap a tube, then tap where to pour. You can only pour onto the same color or into an empty tube.',wsExtra:n=>`Extra tube (${n})`,wsWin:'All sorted! 🎉',
  flGoal:'Join colors and fill every square',flHelp:'Draw from a dot to the dot of the same color. Paths cannot cross each other.',flWin:'All connected! 🎉',flFill:'All joined! Now fill the empty squares too',
  party:'Party',solo:'Solo',myChar:'My character',closet:'Dress up',xpNext:n=>`${n} XP to the next level`,totalWins:n=>`${n} solo wins`,
- msTap:'Tap a mission to jump right there',close:'Close',heroTap:'Play with my character',heroEvo:(l,f)=>`Evolves into ${f} at Lv.${l}`,heroSpin:"You haven't spun the lucky wheel today! 🎡",heroMission:"Let's finish today's missions! 🎯",spinT:'Lucky Spin',spinSub:'Free once a day! Win some coins',spinDone:'You already spun today. See you tomorrow!',spinGo:'Spin!',spinTmr:'Come back tomorrow',spinWin:v=>`🎉 You won ${v} coins!`,recT:'My Records',recRank:'Global ranking',recRankNote:'Only your level numbers are sent, with no name, to work out your top %',recRankOff:'Turn off',recRankOn:'Turn on',recRankOffQ:'Leave the global ranking? Your level records on the server are deleted and top % is no longer shown.',recBtn:'Records',recLv:'My level',recWins:'Wins',recNoTier:'No rank yet',recNone:'No rank yet',recWinN:n=>`${n} wins`,msPick:'Pick one here! 👇',jgSetup:'Setup',jgMe:'Me',jgCpu:'CPU',buyAsk:'Buy this?',buyYes:'Buy',buyNo:'Not now',buyBal:(a,b)=>`My coins 🪙 ${a} → 🪙 ${b}`,hPrevNote:'This is how it will look',hUpNote:'Move to a bigger house. Your rooms stay as they are',wskTitle:'Worm wardrobe',wskHelp:'Pick a cool worm. Pricier ones are fancier!',chsTitle:'Chess piece sets',chsHelp:'Play chess with shiny pieces!',shopUse:'Use',shopGot:n=>`✨ You bought ${n}!`,omDbl:'Move twice',omDblOn:'Move twice! Place 2 stones',omDblUsed:'Move twice used',omDblWait:'Use it on your turn',omDblNote:'Place 2 stones in a row on your turn. Once per game.',omDblGo:'⚡ Place 2 stones this turn!',omDblMore:'⚡ Go again!',msTitle:'Daily missions',msDone:'Mission complete!',msAll:'All daily missions done!',msReset:n=>`New missions in ${n}`,msGot:'Got it',msBonus:'Bonus for finishing all 3',msOk:'OK',visGoHouse:"Visit their house",visNotFr:'Not your friend right now',visChatOff:'Chat is off. A grown-up can turn it on in the Friends screen',slot_form:'Look',formAuto:'Auto evolve',slot_skin:'Skin',slot_hair:'Hairstyle',slot_hairc:'Hair color',slot_heye:'Eyes',slot_eyec:'Eye color',slot_hbrow:'Eyebrows',slot_nose:'Nose',slot_hmouth:'Mouth',evolved:n=>`✨ You evolved into ${n}!`,formNew:'New look',slot_body:'Color',slot_eyes:'Eyes',slot_mouth:'Mouth',slot_outfit:'Outfits',slot_shoes:'Shoes',slot_brows:'Eyebrows',slot_acc:'Accessories',namePh:'Name your character',girlBean:'Girl',boyBean:'Boy',basicItem:'Basic',slot_hat:'Hats',slot_glasses:'Glasses',slot_hand:'Hand items',slot_face:'Face',slot_bg:'Backgrounds',slotLocked:n=>`Unlocks at level ${n}!`,itemLocked:n=>`Unlocks at level ${n}!`,noItem:'None',
+ msTap:'Tap a mission to jump right there',close:'Close',recS:'Records',achS:'Awards',heroTap:'Play with my character',heroEvo:(l,f)=>`Evolves into ${f} at Lv.${l}`,heroSpin:"You haven't spun the lucky wheel today! 🎡",heroMission:"Let's finish today's missions! 🎯",spinT:'Lucky Spin',spinSub:'Free once a day! Win some coins',spinDone:'You already spun today. See you tomorrow!',spinGo:'Spin!',spinTmr:'Come back tomorrow',spinWin:v=>`🎉 You won ${v} coins!`,recT:'My Records',recRank:'Global ranking',recRankNote:'Only your level numbers are sent, with no name, to work out your top %',recRankOff:'Turn off',recRankOn:'Turn on',recRankOffQ:'Leave the global ranking? Your level records on the server are deleted and top % is no longer shown.',recBtn:'Records',recLv:'My level',recWins:'Wins',recNoTier:'No rank yet',recNone:'No rank yet',recWinN:n=>`${n} wins`,msPick:'Pick one here! 👇',jgSetup:'Setup',jgMe:'Me',jgCpu:'CPU',buyAsk:'Buy this?',buyYes:'Buy',buyNo:'Not now',buyBal:(a,b)=>`My coins 🪙 ${a} → 🪙 ${b}`,hPrevNote:'This is how it will look',hUpNote:'Move to a bigger house. Your rooms stay as they are',wskTitle:'Worm wardrobe',wskHelp:'Pick a cool worm. Pricier ones are fancier!',chsTitle:'Chess piece sets',chsHelp:'Play chess with shiny pieces!',shopUse:'Use',shopGot:n=>`✨ You bought ${n}!`,omDbl:'Move twice',omDblOn:'Move twice! Place 2 stones',omDblUsed:'Move twice used',omDblWait:'Use it on your turn',omDblNote:'Place 2 stones in a row on your turn. Once per game.',omDblGo:'⚡ Place 2 stones this turn!',omDblMore:'⚡ Go again!',msTitle:'Daily missions',msDone:'Mission complete!',msAll:'All daily missions done!',msReset:n=>`New missions in ${n}`,msGot:'Got it',msBonus:'Bonus for finishing all 3',msOk:'OK',visGoHouse:"Visit their house",visNotFr:'Not your friend right now',visChatOff:'Chat is off. A grown-up can turn it on in the Friends screen',slot_form:'Look',formAuto:'Auto evolve',slot_skin:'Skin',slot_hair:'Hairstyle',slot_hairc:'Hair color',slot_heye:'Eyes',slot_eyec:'Eye color',slot_hbrow:'Eyebrows',slot_nose:'Nose',slot_hmouth:'Mouth',evolved:n=>`✨ You evolved into ${n}!`,formNew:'New look',slot_body:'Color',slot_eyes:'Eyes',slot_mouth:'Mouth',slot_outfit:'Outfits',slot_shoes:'Shoes',slot_brows:'Eyebrows',slot_acc:'Accessories',namePh:'Name your character',girlBean:'Girl',boyBean:'Boy',basicItem:'Basic',slot_hat:'Hats',slot_glasses:'Glasses',slot_hand:'Hand items',slot_face:'Face',slot_bg:'Backgrounds',slotLocked:n=>`Unlocks at level ${n}!`,itemLocked:n=>`Unlocks at level ${n}!`,noItem:'None',
  myRecords:'My game levels',winsN:n=>`${n} wins`,soloInfo:'Every win takes you to the next level and a tougher opponent. Higher levels give more XP.',soloReward:n=>`Win to earn +${n} XP`,soloGo:n=>`Play level ${n}`,
  soloWin:'You won! 🎉',soloLose:'So close! Try again',soloDraw:'It is a draw',soloNext:n=>`Play level ${n}`,soloRetry:'Try again',soloOut:'Leave',levelUp:n=>`Level up! You are now level ${n}`,newSlot:'New dress-up slot',
  secSoloBoard:'Brain board games',secSoloMini:'Solo mini games',levelN:'Level (1-10)',
@@ -6053,7 +6094,7 @@ let ACH_BUSY=false;
 function achCheck(quiet){if(ACH_BUSY)return [];ACH_BUSY=true;const nw=[];try{PR.cnt.cmax=Math.max(PR.cnt.cmax||0,PR.coins||0);
   for(const a of ACH){if(PR.ach[a[0]])continue;if(achVal(a[4])>=a[3]){PR.ach[a[0]]=Date.now();nw.push(a)}}
   if(nw.length){store.set('kk_pr',PR);if(!quiet){const a=nw[0];setTimeout(()=>{toast(`🏅 ${t('achGot')} ${a[1]} ${achName(a)}${nw.length>1?` (+${nw.length-1})`:''}`);try{ding()}catch(e){}},600)}
-    try{document.querySelectorAll('.khb[data-k="ach"]').forEach(b=>{if(!b.querySelector('.khdot'))b.insertAdjacentHTML('beforeend','<i class="khdot"></i>')})}catch(e){}}
+    try{document.querySelectorAll('.khb[data-k="ach"],.khs[data-k="ach"]').forEach(b=>{if(!b.querySelector('.khdot'))b.insertAdjacentHTML('beforeend','<i class="khdot"></i>')})}catch(e){}}
  }finally{ACH_BUSY=false}return nw}
 {const _rh=renderHud;renderHud=function(){_rh.apply(this,arguments);try{achCheck()}catch(e){console.warn(e)}}}
 const badgeTag=(id,cls='')=>{const a=ACHB[id];return a?`<span class="bdg t${a[2]}${cls?' '+cls:''}" title="${esc(achName(a))}"><i>${a[1]}</i></span>`:''};
