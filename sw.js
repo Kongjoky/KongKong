@@ -1,9 +1,9 @@
 // 콩콩 파티게임: 한 번 열면 인터넷 없이도 열리도록 파일을 저장해 둡니다.
 // 게임을 고친 뒤에는 아래 버전 숫자를 올려 주세요.
-const VERSION = 'kongkong-v35b';
+const VERSION = 'kongkong-v36';
 // 확대 사진 퀴즈 사진은 버전이 바뀌어도 지우지 않는 별도 보관함에 둡니다.
 const IMG = 'kk-img';
-const FILES = ['./', './index.html', './data.js?v=35', './kk3d-three.js?v=35', './kk3d.js?v=35', './kk3d-house.js?v=35b', './manifest.json', './kk-icon-192.png', './kk-icon-512.png', './kk-icon-maskable.png', './kk-apple-touch-icon.png', './fb.js'];
+const FILES = ['./', './index.html', './data.js?v=36', './kk3d-three.js?v=36', './kk3d.js?v=36', './kk3d-house.js?v=36', './kk-ui.css?v=36', './kk-ui.js?v=36', './kk-games.js?v=36', './kk-bagel.woff2', './manifest.json', './kk-icon-192.png', './kk-icon-512.png', './kk-icon-maskable.png', './kk-apple-touch-icon.png', './fb.js'];
 
 self.addEventListener('install', e => {
   // 새 버전 파일은 브라우저 캐시를 건너뛰고 서버에서 바로 받아 둡니다
@@ -18,6 +18,12 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   // 게임 파일: 저장해 둔 것을 바로 보여 줘서 빠르게 켜집니다.
   // 새 버전은 위 VERSION 숫자가 바뀌면 설치 단계에서 한꺼번에 받아 두고, 앱이 한 번 새로 고쳐집니다.
+  // 배경음악: 한 번 받으면 버전이 바뀌어도 다시 받지 않습니다
+  if (url.origin === location.origin && url.pathname.includes('/bgm/')) {
+    e.respondWith(caches.open(IMG).then(c => c.match(req.url).then(hit => hit ||
+      fetch(req.url).then(r => { if (r.ok && r.status === 200) c.put(req.url, r.clone()); return r; }))));
+    return;
+  }
   if (url.origin === location.origin) {
     e.respondWith(caches.open(VERSION).then(async c => {
       const nav = req.mode === 'navigate';
