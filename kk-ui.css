@@ -148,8 +148,7 @@ button.setr:active{background:#f6f2ff}
  background:radial-gradient(60% 34% at 50% 0,rgba(255,226,170,.34),transparent 70%),radial-gradient(3px 3px at 14% 22%,rgba(255,255,255,.7),transparent),radial-gradient(2px 2px at 82% 14%,rgba(255,255,255,.7),transparent),radial-gradient(2.5px 2.5px at 70% 46%,rgba(255,255,255,.4),transparent),radial-gradient(2px 2px at 30% 60%,rgba(255,255,255,.4),transparent),linear-gradient(180deg,#3a2470 0%,#261552 50%,#170b38 100%)!important;
  box-shadow:inset 0 0 0 2px rgba(255,214,140,.55),inset 0 0 0 7px rgba(30,14,66,.55),inset 0 0 0 8px rgba(255,214,140,.22),0 6px 0 #0e0626,0 20px 34px rgba(30,12,80,.35)!important}
 .wst{transition:transform .16s cubic-bezier(.3,1.5,.5,1)}
-.wsf{position:absolute;left:calc(var(--gx)/-2 - 1px);right:calc(var(--gx)/-2 - 1px);bottom:-13px;height:11px;pointer-events:none;background:linear-gradient(180deg,#ffe9b8 0,#e2b562 22%,#a8762c 60%,#6f4a16 100%);box-shadow:0 8px 12px rgba(0,0,0,.42)}
-.wst.sel .wsf{transform:translateY(18px)}
+.wsf{position:absolute;height:11px;pointer-events:none;background:linear-gradient(180deg,#ffe9b8 0,#e2b562 22%,#a8762c 60%,#6f4a16 100%);box-shadow:0 8px 12px rgba(0,0,0,.42)}
 .wst::before{left:-4px;right:-4px;top:-6px;height:11px;border-radius:8px;background:linear-gradient(180deg,#fff7dd 0,#f3cf83 40%,#c2913f 75%,#8b5f1e);box-shadow:0 2px 4px rgba(0,0,0,.4),inset 0 1px 0 #fff}
 .wsg{border:2px solid rgba(255,255,255,.55);border-top:0;background:linear-gradient(90deg,rgba(255,255,255,.24),rgba(255,255,255,.05) 26%,rgba(255,255,255,.03) 70%,rgba(255,255,255,.2));box-shadow:inset 5px 0 9px rgba(255,255,255,.12),inset -5px 0 9px rgba(0,0,0,.22),0 0 0 1px rgba(20,8,50,.4)}
 .wsg::before{content:'';position:absolute;right:9%;top:7%;width:6%;height:60%;border-radius:99px;z-index:2;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0))}
@@ -201,6 +200,25 @@ button.setr:active{background:#f6f2ff}
 .hfx.f-bubble i,.hfx.f-note i,.hfx.f-heart i{top:auto;bottom:4%;animation-name:hfxU}@keyframes hfxU{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:.85}50%{transform:translate(14px,-110px) scale(1)}100%{transform:translate(-10px,-240px) scale(1.1);opacity:0}}
 .hfx.f-spark i,.hfx.f-star i{top:auto;animation:hfxT 3s ease-in-out infinite!important}.hfx.f-spark i:nth-child(odd),.hfx.f-star i:nth-child(odd){top:18%}.hfx.f-spark i:nth-child(even),.hfx.f-star i:nth-child(even){top:42%}.hfx i:nth-child(3n){margin-top:8%}@keyframes hfxT{0%,100%{transform:scale(.4);opacity:0}50%{transform:scale(1.1);opacity:.9}}
 @media (prefers-reduced-motion:reduce){.hfx{display:none}}
+
+/* ---------- v37 ---------- */
+.gtr{display:flex;align-items:center;justify-content:center;gap:2px;padding:0 8px 0 6px;font-size:14px;white-space:nowrap}.gtr b{font-family:var(--display);font-weight:400;font-size:12.5px;line-height:1;color:#4a2fc4}
+/* 물 색깔 맞추기: 덩어리 안에는 가로 줄이 생기지 않게 */
+.wsq{background:linear-gradient(90deg,var(--cd) 0%,var(--c) 24%,var(--cl) 42%,var(--c) 62%,var(--cd) 100%)}
+.wsq:not(.top)::before{content:'';position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0))}
+.wsq.top::after{top:auto;bottom:20px}
+/* 꾸미기: 이름 */
+.clnm{grid-column:1/3;font-family:var(--display);font-weight:400;font-size:22px;line-height:1.15;color:#fff;text-shadow:0 2px 0 rgba(20,20,90,.28);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.clnew{grid-column:1/3;display:flex;gap:6px;width:100%}.clstage .clnew .clname{flex:1;min-width:0;width:auto}.clnew button{flex:none;border-radius:12px;padding:0 13px;height:34px;font-weight:800;font-size:14px;color:#fff;background:linear-gradient(180deg,#8be45c,#43b52f);box-shadow:0 3px 0 #2b7f1d}
+/* 내 집: 마당 꾸미기 작은 버튼, 집 그림은 한 화면 안에 */
+.hhead{flex-wrap:nowrap}.hht{display:grid;gap:1px;min-width:0}.hht small{font-size:13px}.hyardb{flex:none;border-radius:12px;padding:8px 12px;font-size:13.5px;font-weight:800;color:#2f7a2a;background:#e6f8dc;box-shadow:inset 0 0 0 1.5px #c4eab2,0 2px 0 #c4eab2;white-space:nowrap}.hyardb:active{transform:translateY(2px);box-shadow:inset 0 0 0 1.5px #c4eab2}
+.hcard .hhouse{max-height:max(230px,calc(100dvh - 330px));border-radius:16px;margin:0 auto}
+/* 설정: 영어처럼 긴 글자도 화면 폭을 넘지 않게 */
+.setv,.setg,.setl{min-width:0}.setv{grid-template-columns:minmax(0,1fr)}.setr{flex-wrap:nowrap;min-width:0}.setr:has(>.sgs){flex-wrap:wrap}.setr:has(>.sgs) .sx{flex:1 1 92px}.sgs{max-width:100%;margin-left:auto}
+html{overflow-x:clip}
+/* 음악 퀴즈: 다섯 칸이 휴대폰 화면 폭 안에 모두 들어오게 */
+.mgrid{grid-template-columns:repeat(5,minmax(0,1fr));width:min(100%,1080px)}
+@media (max-width:560px){.mgrid{gap:6px}.mgrid .hd{font-size:11px;padding:6px 0;line-height:1.25;overflow-wrap:anywhere}.mcell{aspect-ratio:1.15;font-size:19px;padding:0;border-radius:13px}.mcell.done{font-size:11px}}
 
 /* ===== v36 새 게임 ===== */
 @font-face{font-family:'KK Display';src:url(kk-bagel.woff2) format('woff2');font-display:swap}
@@ -412,7 +430,7 @@ html.dark #home .top.scrolled{border-bottom-color:rgba(108,76,245,.12);box-shado
 html.dark .hud{background:#26203f;border:1px solid var(--line);box-shadow:0 8px 22px rgba(80,60,160,.12);color:inherit}
 html.dark .hud .hl i,html.dark .xpb{background:#352e48}
 html.dark .hud .hl s,html.dark .xpb s{background:linear-gradient(90deg,#6c4cf5,#ff4d8d)}
-html.dark .clname{border:2px solid var(--line);background:#26203f;color:inherit}
+html.dark .clname{border:2px solid var(--line);background:#fff;color:inherit}
 html.dark .clname:focus{outline:none;border-color:#6c4cf5}
 html.dark .clit{background:#26203f;border:2px solid var(--line);color:inherit}
 html.dark .clit.on{border-color:#6c4cf5;box-shadow:0 0 0 3px rgba(108,76,245,.18)}
@@ -929,6 +947,13 @@ html.dark .hsn .on{background:#4fc437;color:#fff}
 html.dark .hsets em small{color:var(--muted)}
 html.dark .hsay{background:#fff;color:#3a2a6a;box-shadow:0 3px 0 rgba(60,40,120,.18),0 6px 14px rgba(40,20,90,.2)}
 html.dark .hsay::after{border:6px solid transparent;border-bottom:0;border-top-color:#fff}
+html.dark .gtr b{color:#4a2fc4}
+html.dark .wsq{background:linear-gradient(90deg,var(--cd) 0%,var(--c) 24%,var(--cl) 42%,var(--c) 62%,var(--cd) 100%)}
+html.dark .wsq:not(.top)::before{background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0))}
+html.dark .clnm{color:#fff;text-shadow:0 2px 0 rgba(20,20,90,.28)}
+html.dark .clnew button{color:#fff;background:linear-gradient(180deg,#8be45c,#43b52f);box-shadow:0 3px 0 #2b7f1d}
+html.dark .hyardb{color:#d6e8d5;background:#3a522c;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12),0 2px 0 rgba(255,255,255,.12)}
+html.dark .hyardb:active{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12)}
 html.dark .gp{background:linear-gradient(180deg,#6c55d8,#4a34ad);color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 3px 0 #2f1f7a}
 html.dark .gp.gold{background:linear-gradient(180deg,#ffc04f,#f08e1c);box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 3px 0 #b25f08}
 html.dark .gp.sky{background:linear-gradient(180deg,#5cc6ff,#2a8df0);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 3px 0 #1459a8}
@@ -999,3 +1024,5 @@ html.dark .contc .go{color:#fff}
 html.dark .pl.on .muted,html.dark .pl.on small{color:#e4dcff}
 html.dark{color-scheme:dark}
 html.dark :where(input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea,select){background-color:#312955;color:#f1edff}
+html.dark .hyardb{color:#b6f09c;background:#2c4a2c;box-shadow:inset 0 0 0 1.5px rgba(182,240,156,.25),0 2px 0 #130e29}
+html.dark .gtr b{color:#d9ceff}html.dark .clnm{color:#fff}

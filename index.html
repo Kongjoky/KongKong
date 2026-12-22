@@ -839,7 +839,7 @@ img,svg{-webkit-user-drag:none}
 .hroom{touch-action:pan-y!important}
 @media (orientation:landscape) and (min-width:761px){.hcv .hroom{max-height:62vh;width:auto;max-width:100%;margin:0 auto}}
 .frways{gap:6px;margin:6px 0 8px}.frway{flex-direction:row;justify-content:center;gap:5px;padding:8px 4px;border-radius:12px}.frway span{font-size:18px}.frway b{font-size:12.5px;white-space:nowrap}.frway small{display:none}
-.hyardbtn{display:block;margin:0 auto 12px}
+
 /* v32: 당겨서 새로 고침 막기 · 개인 모드 랜덤 뽑기 · 틱택토 · 객관식 퀴즈 */
 html,body{overscroll-behavior-y:none}
 .hbrl{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 8px;border-radius:16px;background:linear-gradient(135deg,rgba(255,138,61,.35),rgba(255,77,141,.35));border:1.5px solid rgba(255,255,255,.28);min-width:68px;cursor:pointer;transition:transform .12s}.hbrl:active{transform:scale(.94)}
@@ -1153,7 +1153,7 @@ svg.av3 image{image-rendering:auto}
 .hprev .h3dimg{width:100%;height:100%;object-fit:contain;display:block}
 .hcv{position:relative}
 </style>
-<link rel="stylesheet" href="kk-ui.css?v=36">
+<link rel="stylesheet" href="kk-ui.css?v=37">
 </head>
 <body>
 <div id="splash" aria-hidden="true"><div class="spl-rays"></div><div class="spl-glow"></div><i class="spl-p" style="--a:0deg;--d:120px;--c:#ffd23f;--s:8px"></i><i class="spl-p" style="--a:22deg;--d:157px;--c:#ff6fa3;--s:13px"></i><i class="spl-p" style="--a:45deg;--d:194px;--c:#7dff8a;--s:9px"></i><i class="spl-p" style="--a:68deg;--d:141px;--c:#5fe0ff;--s:14px"></i><i class="spl-p" style="--a:90deg;--d:178px;--c:#ffffff;--s:10px"></i><i class="spl-p" style="--a:112deg;--d:125px;--c:#ff9b4a;--s:15px"></i><i class="spl-p" style="--a:135deg;--d:162px;--c:#b88cff;--s:11px"></i><i class="spl-p" style="--a:158deg;--d:199px;--c:#ffd23f;--s:16px"></i><i class="spl-p" style="--a:180deg;--d:146px;--c:#ff6fa3;--s:12px"></i><i class="spl-p" style="--a:202deg;--d:183px;--c:#7dff8a;--s:8px"></i><i class="spl-p" style="--a:225deg;--d:130px;--c:#5fe0ff;--s:13px"></i><i class="spl-p" style="--a:248deg;--d:167px;--c:#ffffff;--s:9px"></i><i class="spl-p" style="--a:270deg;--d:204px;--c:#ff9b4a;--s:14px"></i><i class="spl-p" style="--a:292deg;--d:151px;--c:#b88cff;--s:10px"></i><i class="spl-p" style="--a:315deg;--d:188px;--c:#ffd23f;--s:15px"></i><i class="spl-p" style="--a:338deg;--d:135px;--c:#ff6fa3;--s:11px"></i><div class="spl-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6c4cf5"/><stop offset=".55" stop-color="#ff4d8d"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#lgs)"/><ellipse cx="23" cy="35" rx="11" ry="14" fill="#fff6e2"/><ellipse cx="41" cy="35" rx="11" ry="14" fill="#ffd77a"/><path d="M18 33q5-5 10 0M36 33q5-5 10 0" stroke="#2a1f4a" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="12" cy="13" r="2.5" fill="#fff"/><circle cx="52" cy="12" r="2" fill="#ffe27a"/><circle cx="50" cy="54" r="2.2" fill="#fff"/></svg></div><div class="spl-title"><span>콩</span><span>콩</span></div><div class="spl-sub">PARTY GAME</div><div class="spl-dots"><i></i><i></i><i></i></div></div>
@@ -1183,10 +1183,10 @@ svg.av3 image{image-rendering:auto}
 <section class="screen" id="play"></section>
 <section class="screen" id="result"></section>
 
-<script src="data.js?v=36"></script>
-<script src="kk3d-three.js?v=36"></script>
-<script src="kk3d.js?v=36"></script>
-<script src="kk3d-house.js?v=36"></script>
+<script src="data.js?v=37"></script>
+<script src="kk3d-three.js?v=37"></script>
+<script src="kk3d.js?v=37"></script>
+<script src="kk3d-house.js?v=37"></script>
 <script>
 /* ================= 데이터 ================= */
 
@@ -1357,7 +1357,7 @@ Object.assign(T.en,{msRestart:'Start over',msType:'Puzzle type',msT_eq:'Equation
  pgGot:(a,b)=>`Pairs ${a}/${b}`,pgMoves:n=>`${n} flips`,pgHelp:'Flip two cards at a time and find the matching pairs',pgWin:n=>`All found in ${n} flips! 🎉`,pgLose:'Out of tries. Give it another go!',
  arLeft:n=>`${n} arrows left`,arHint:'Hint',arHelp:'Tap an arrow to slide it out head-first. If another arrow is in the way it bumps and you lose a heart!',arWin:'All arrows out! 🎉',arLose:'Out of hearts. Try again!',
  dfFound:(a,b)=>`Found ${a}/${b}`,dfSec:n=>`${n}s`,dfHint:'Hint',dfHelp:'Find what is different and tap it on either picture. Wrong taps cost 5 seconds',dfPen:'-5s',dfWin:'You found every difference! 🎉',dfLose:"Time's up. Check the red circles",
- hYard:'Yard',hYardBtn:'Decorate the yard',hc_yplant:'Trees & flowers',hc_yplay:'Play',hc_ydeco:'Decor',hc_yground:'Ground'});
+ hYard:'Yard',hYardBtn:'Edit yard',hc_yplant:'Trees & flowers',hc_yplay:'Play',hc_ydeco:'Decor',hc_yground:'Ground'});
 Object.assign(T.ko,{ttMeFirst:'내가 먼저 (O)',rlSolo:'랜덤 게임',rlSoloT:'🎲 오늘은 뭐 할까?',ttRule:'규칙',ttClassic:'기본',ttVanish:'사라지는 모드',ttClassicD:'3×3 칸에 O와 X를 번갈아 놓아요. 가로, 세로, 대각선으로 3개를 먼저 이으면 이겨요.',ttVanishD:'각자 판 위에 3개까지만 남아요. 4번째를 놓으면 가장 오래된 내 표시가 사라져서, 누가 이길 때까지 계속돼요.',ttHelp:'가로, 세로, 대각선으로 3개를 먼저 이으면 이겨요.',ttHelpV:'흐려진 표시는 다음에 내가 놓으면 사라져요. 비기는 일 없이 누가 이길 때까지 해요!',trvFmt:'문제 형식',trvMix:'주관식 + OX',trvMC:'객관식 (4지선다)',trvMCD:'보기 4개 중에서 고르고, OX 문제는 O·X 중에서 골라요. 힌트를 누르면 틀린 보기 2개가 지워져요.',mcHint:'틀린 보기 2개를 지웠어요',ldHintOn:'반짝이는 점에서 시작하면 한 번에 그릴 수 있어요. 처음부터 다시 하려면 "처음부터"를 눌러요'});
 Object.assign(T.en,{ttMeFirst:'Me first (O)',rlSolo:'Random',rlSoloT:'🎲 What shall I play?',ttRule:'Rules',ttClassic:'Classic',ttVanish:'Vanishing',ttClassicD:'Take turns placing O and X on a 3×3 board. Three in a row wins.',ttVanishD:'Each player keeps only 3 marks. When you place a 4th, your oldest one vanishes, so play goes on until someone wins.',ttHelp:'Line up three in a row, across, down or diagonally, to win.',ttHelpV:'Your faded mark vanishes when you place your next one. No draws, play until someone wins!',trvFmt:'Question type',trvMix:'Open answer + True/False',trvMC:'Multiple choice',trvMCD:'Pick from 4 choices, or True/False. A hint removes 2 wrong choices.',mcHint:'Two wrong choices removed',ldHintOn:'Start from a glowing dot to draw it in one go. Tap "Start over" to begin again'});
 Object.assign(T.ko,{ttFadeTap:'흐려진 칸은 내 다음 표시를 놓으면 비워져요. 다른 빈칸을 골라요',frCodePh2:'친구 코드',mpRaceT:'🏁 누가 먼저 풀까 · 같은 퍼즐 경주',mpRule_race:'모두 같은 난이도의 퍼즐을 자기 폰으로 풀어요. 먼저 다 푼 사람이 이겨요!',rcTime:'제한 시간',rcMinN:n=>`${n}분`,rcSec:s=>`${s}초`,rcMin:(m,s)=>`${m}분 ${s}초`,rcGo:'풀기 시작',rcCont:'이어서 풀기',rcFin:'다 풀었어요!',rcBoard:'순위 보기',rcFail:'아쉬워요!',rcFailS:'시간은 계속 가요. 다시 도전해 볼까요?',rcRetry:'다시 도전',rcGiveUp:'그만하기',rcDNF:'못 풀었어요',rcSolving:'푸는 중…',rcMine:x=>`내 기록 ${x}`,rcDoneN:(a,b)=>`다 푼 사람 ${a}/${b}`,rcTimeUp:'⏰ 시간이 다 됐어요',rcNoWin:'아무도 못 풀었어요'});
@@ -2222,8 +2222,10 @@ function renderHud(){const h=$('#hud');if(!h)return;const li=lvInfo();h.innerHTM
 let CLOSET_SLOT='body';
 const SLOT_IC={form:'🌟',body:'🫘',skin:'🎨',hair:'💇',hairc:'🌈',heye:'👀',eyec:'🔵',hbrow:'〰️',nose:'👃',hmouth:'👄',eyes:'👀',mouth:'👄',brows:'〰️',outfit:'👗',hat:'🎩',shoes:'👟',glasses:'👓',acc:'📿',hand:'🎈',face:'✨',bg:'🖼️'};
 const itRar=it=>it[1]==='form'?0:it[2]>=130?3:it[2]>=70?2:it[2]>=20?1:0;
+/* 이름 다듬기: 욕설·전화번호·링크는 가리고 10글자까지 */
+const nameClean=v=>chatClean(v).replace(/[🔒♥]/g,'').trim().slice(0,10);
 function closet(){const sc=$('#lobby');sc.innerHTML='';sc.appendChild(topBar(t('closet'),'👕'));const li=lvInfo(),wrap=el('div','closet');
-  const top=el('div','card cltop clstage',`<div class="clspot"><div class="big">${avatarSVG(PR.eq.bg?PR.eq:Object.assign({},PR.eq,{bg:'none'}),'av xl')}</div>${badgeHere('clbdg')}${petHere('clpet')}</div><div class="clinfo"><input id="clName" class="clname" maxlength="10" placeholder="${esc(t('namePh'))}" value="${esc(PR.name)}"><div class="seg clg"><button data-g="girl" class="${PR.gender==='girl'?'on':''}">👧 ${esc(t('girlBean'))}</button><button data-g="boy" class="${PR.gender==='boy'?'on':''}">👦 ${esc(t('boyBean'))}</button></div><h1>Lv.${li.l}</h1><div class="xpb"><s style="width:${Math.round(li.cur/li.need*100)}%"></s></div><p class="muted">${esc(t('xpNext',li.need-li.cur))} · ${esc(t('totalWins',Object.values(PR.wins).reduce((a,b)=>a+b,0)))}</p><div class="clrings" role="group" aria-label="${esc(t('frames'))}">${LV_FRAMES.slice().reverse().map(f=>{const on=li.l>=f[0],cu=lvFrame(li.l);return `<button type="button" class="clr${on?' on':''}${cu&&cu[1]===f[1]?' cur':''}" data-fr="${f[0]}|${esc(f[isEN()?3:2])}"><span class="avf f-${f[1]}"><i></i></span></button>`}).join('')}</div></div>`);wrap.appendChild(top);
+  const top=el('div','card cltop clstage',`<div class="clspot"><div class="big">${avatarSVG(PR.eq.bg?PR.eq:Object.assign({},PR.eq,{bg:'none'}),'av xl')}</div>${badgeHere('clbdg')}${petHere('clpet')}</div><div class="clinfo">${PR.name?`<b class="clnm">${esc(PR.name)}</b>`:`<div class="clnew"><input id="clName" class="clname" maxlength="10" placeholder="${esc(t('namePh'))}"><button id="clNmOk" type="button">${esc(t('nameSet'))}</button></div>`}<div class="seg clg"><button data-g="girl" class="${PR.gender==='girl'?'on':''}">👧 ${esc(t('girlBean'))}</button><button data-g="boy" class="${PR.gender==='boy'?'on':''}">👦 ${esc(t('boyBean'))}</button></div><h1>Lv.${li.l}</h1><div class="xpb"><s style="width:${Math.round(li.cur/li.need*100)}%"></s></div><p class="muted">${esc(t('xpNext',li.need-li.cur))} · ${esc(t('totalWins',Object.values(PR.wins).reduce((a,b)=>a+b,0)))}</p><div class="clrings" role="group" aria-label="${esc(t('frames'))}">${LV_FRAMES.slice().reverse().map(f=>{const on=li.l>=f[0],cu=lvFrame(li.l);return `<button type="button" class="clr${on?' on':''}${cu&&cu[1]===f[1]?' cur':''}" data-fr="${f[0]}|${esc(f[isEN()?3:2])}"><span class="avf f-${f[1]}"><i></i></span></button>`}).join('')}</div></div>`);wrap.appendChild(top);
   top.querySelectorAll('.clr').forEach(b=>b.onclick=()=>{pop();const [l,n]=b.dataset.fr.split('|');toast(t(li.l>=+l?'frHave':'frNeed',n,l))});
   const FM=formOf(PR.eq),SL=FM==='bean'?[['form',1]].concat(SLOTS):SLOTS_H.filter(x=>x[0]!=='body'||FM==='sprout');if(!SL.some(x=>x[0]===CLOSET_SLOT))CLOSET_SLOT='form';
   const tabs=el('div','row cltabs clscroll');SL.forEach(([s,need])=>{const lock=li.l<need;const b=el('button','pill'+(s===CLOSET_SLOT?' sel':'')+(lock?' lock':''),lock?`🔒 ${esc(t('slot_'+s))} · Lv.${need}`:`<span aria-hidden="true">${SLOT_IC[s]||'✨'}</span>${esc(t('slot_'+s))}`);b.onclick=()=>{pop();if(lock)return toast(t('slotLocked',need));CLOSET_SLOT=s;closet()};tabs.appendChild(b)});wrap.appendChild(tabs);
@@ -2239,7 +2241,7 @@ function closet(){const sc=$('#lobby');sc.innerHTML='';sc.appendChild(topBar(t('
   {const big=wrap.querySelector('.clspot .big');if(big&&window.KK3D&&KK3D.ok&&KK3D.live){big.classList.add('lv3');big.innerHTML='';KK3D.live(big,PR.eq,PR.gender,formOf(PR.eq))}}
   {const sel=wrap.querySelector('.cltabs .sel');if(sel&&sel.scrollIntoView)try{sel.parentElement.scrollLeft=sel.offsetLeft-sel.parentElement.offsetLeft-12}catch(e){}}
   {const ch=$('#clHouse');if(ch)ch.onclick=()=>{pop();nav('house')}}
-  const nm=$('#clName');nm.oninput=()=>{PR.name=nm.value.trim().slice(0,10);savePR();renderHud()};
+  const nm=$('#clName');if(nm){const ok=()=>{const v=nameClean(nm.value);if(!v){buzz();nm.focus();return}PR.name=v;savePR();renderHud();ding();toast(t('nameOnce',v));closet()};$('#clNmOk').onclick=ok;nm.onkeydown=e=>{if(e.key==='Enter')ok()}}
   sc.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{if(PR.gender===b.dataset.g)return;PR.gender=b.dataset.g;for(const k of Object.keys(PR.eq)){const it=ITEM[k+':'+PR.eq[k]];if(it&&!fitsG(it))PR.eq[k]=k==='body'?'green':k==='mouth'?'smile':''}savePR();renderHud();pop();closet()})}
 
 /* ===== 캐릭터 진화: 레벨이 오르면 아기 콩 → 콩 꼬마 → 어린이 → 청소년 → 스타 ===== */
@@ -3249,10 +3251,13 @@ function wsLayout(){const n=Math.max(WS.slots||0,WS.tubes.length),play=$('#play'
   for(let rows=1;rows<=3;rows++){const pr=Math.ceil(n/rows);if(rows>1&&Math.ceil(n/(rows-1))===pr)continue;let tw=Math.min(78,aw/(pr+.38*(pr-1)));let th=Math.min(tw*3.3,(ah-rows*46)/rows);tw=Math.min(tw,th/2.55);
     if(tw<26)continue;const sc=tw*th;if(!best||sc>best.sc)best={rows,pr,tw:Math.floor(tw),th:Math.floor(th),sc}}
   if(!best)best={rows:2,pr:Math.ceil(n/2),tw:30,th:90};best.gx=Math.max(8,Math.round(best.tw*.38));return best}
-function wsTube(tb,i,lay){const full=wsFull(tb),u=100/WS.cap;let segs='';tb.forEach((c,k)=>{segs+=wsSeg(c,k===tb.length-1,u)});
-  return `<button class="wst${i===WS.sel?' sel':''}${full?' full':''}" data-i="${i}" style="width:${lay.tw}px;height:${lay.th}px;--tw:${lay.tw}px"><span class="wsf"></span><span class="wsg"><span class="wsl">${segs}</span></span></button>`}
+/* 이어진 같은 색은 층을 나누지 않고 한 덩어리로 그려요: [[색, 칸 수], ...] */
+function wsRuns(tb){const R=[];tb.forEach(c=>{const l=R[R.length-1];if(l&&l[0]===c)l[1]++;else R.push([c,1])});return R}
+function wsTube(tb,i,lay){const full=wsFull(tb),u=100/WS.cap,R=wsRuns(tb);let segs='';R.forEach(([c,n],k)=>{segs+=wsSeg(c,k===R.length-1,u*n)});
+  return `<button class="wst${i===WS.sel?' sel':''}${full?' full':''}" data-i="${i}" style="width:${lay.tw}px;height:${lay.th}px;--tw:${lay.tw}px"><span class="wsg"><span class="wsl">${segs}</span></span></button>`}
 function wsDraw(){const box=$('#wsbox');if(!box)return;const lay=wsLayout();WS.lay=lay;
-  box.style.cssText=`--pr:${lay.pr};--tw:${lay.tw}px;--gx:${lay.gx}px`;box.innerHTML=WS.tubes.map((tb,i)=>wsTube(tb,i,lay)).join('')+(WS.extra&&!WS.done&&WS.tubes.length<WS.slots?`<button class="wst wsadd" data-add="1" style="width:${lay.tw}px;height:${lay.th}px;--tw:${lay.tw}px" aria-label="${esc(t('wsExtra',WS.extra))}"><span class="wsf"></span><span class="wsg"><b>+</b></span></button>`:'');
+  box.style.cssText=`--pr:${lay.pr};--tw:${lay.tw}px;--gx:${lay.gx}px`;box.innerHTML=WS.tubes.map((tb,i)=>wsTube(tb,i,lay)).join('')+(WS.extra&&!WS.done&&WS.tubes.length<WS.slots?`<button class="wst wsadd" data-add="1" style="width:${lay.tw}px;height:${lay.th}px;--tw:${lay.tw}px" aria-label="${esc(t('wsExtra',WS.extra))}"><span class="wsg"><b>+</b></span></button>`:'');
+  box.insertAdjacentHTML('beforeend',[...box.querySelectorAll('.wst')].map(e=>`<span class="wsf" style="left:${e.offsetLeft-lay.gx/2-1}px;top:${e.offsetTop+lay.th+2}px;width:${lay.tw+lay.gx+2}px"></span>`).join(''));
   const mv=$('#wsMv');if(mv)mv.textContent='🧪 '+t('wsMoves',WS.moves);
   const u=$('#wsUndo');if(u)u.disabled=!WS.hist.length||WS.done;const r=$('#wsReset');if(r)r.disabled=WS.done;const x=$('#wsExtra');if(x){x.disabled=(!WS.extra&&!SES.solo)||WS.done;x.textContent=t('wsExtra',WS.extra)}}
 function wsShow(){const sc=gameBar(`<span class="lvchip">Lv.${WS.L}</span>`);const w=el('div','wsw');
@@ -3287,9 +3292,12 @@ function wsPour(si,di,c,n,preA,preB){const box=$('#wsbox'),A=box&&box.querySelec
   beep(300+preB*90,.16,'sine',.18);
   const timers=[];WS.anim={timers,after};
   timers.push(setTimeout(()=>{const la=A.querySelector('.wsl'),lb=B.querySelector('.wsl'),u=100/WS.cap;
-    const segA=[...la.children];segA.forEach(e=>e.classList.remove('top'));for(let k=preA-n;k<preA;k++){const e=segA[k];if(e){e.style.transition=`height ${WS_T[1]}ms linear`;e.style.height='0%'}}if(segA[preA-n-1])segA[preA-n-1].classList.add('top');
-    [...lb.children].forEach(e=>e.classList.remove('top'));const add=[];for(let k=0;k<n;k++){lb.insertAdjacentHTML('beforeend',wsSeg(c,k===n-1,0));add.push(lb.lastElementChild)}
-    add.forEach(e=>e.style.transition=`height ${WS_T[1]}ms linear`);requestAnimationFrame(()=>requestAnimationFrame(()=>add.forEach(e=>e.style.height=u+'%')));
+    /* 따르는 쪽: 맨 위 덩어리가 n칸만큼 줄고, 받는 쪽: 같은 색 덩어리가 그대로 늘어나요 */
+    const grow=(e,h)=>{e.style.transition=`height ${WS_T[1]}ms linear`;requestAnimationFrame(()=>requestAnimationFrame(()=>{e.style.height=h+'%'}))};
+    const ra=wsRuns(WS.tubes[si]),lastA=ra[ra.length-1],left=lastA&&lastA[0]===c?lastA[1]:0,topA=la.lastElementChild;
+    if(topA){if(!left){topA.classList.remove('top');if(topA.previousElementSibling)topA.previousElementSibling.classList.add('top')}grow(topA,u*left)}
+    const rb=wsRuns(WS.tubes[di]),nb=rb[rb.length-1][1];let topB=lb.lastElementChild;
+    if(!topB||nb===n){if(topB)topB.classList.remove('top');lb.insertAdjacentHTML('beforeend',wsSeg(c,true,0));topB=lb.lastElementChild}grow(topB,u*nb);
     const st=document.createElement('span');st.className='wsstream';const sx=tx+side*tw*.06,sw=Math.max(5,tw*.13),sy=ty+4,ey=B.offsetTop+th-4-(preB/WS.cap)*(th*.84);
     st.style.cssText=`left:${sx-sw/2}px;top:${sy}px;width:${sw}px;height:${Math.max(10,ey-sy)}px;background:linear-gradient(90deg,${wsShade(WS_COL[c],-.25)},${WS_COL[c]},${wsShade(WS_COL[c],.3)});transition:transform 70ms linear,opacity 90ms linear`;
     box.appendChild(st);requestAnimationFrame(()=>st.classList.add('on'));
@@ -3910,9 +3918,8 @@ function daily(){return 0}
 /* ---------- 화면: 집 전체 ---------- */
 function houseView(){syncRooms();const sc=$('#lobby');sc.innerHTML='';const bonus=daily();sc.appendChild(topBar(t('myHouse'),'🏠',coinChip()));if(typeof renderHud==='function')renderHud();
   const T=TIERS[HZ.tier],nx=TIERS[HZ.tier+1],L=lvInfo().l,wrap=el('div','hwrap');RM.ri=0;wrap.appendChild(scoreBar(()=>houseView()));
-  const card=el('div','card hcard');card.innerHTML=`<div class="hhead"><b>${esc(isEN()?T.en:T.ko)}</b><span class="muted">${esc(t('hTap'))}</span></div><div class="hscroll">${houseSVG()}</div>`;wrap.appendChild(card);
-  card.addEventListener('click',e=>{if(e.target.closest('.hyd')){pop();nav('room','yard');return}const g=e.target.closest('.hrm');if(g){pop();nav('room','r'+g.dataset.r)}});
-  {const yb=el('button','btn pri hyardbtn','🌳 '+esc(t('hYardBtn')));yb.onclick=()=>{pop();nav('room','yard')};wrap.appendChild(yb)}
+  const card=el('div','card hcard');card.innerHTML=`<div class="hhead"><span class="hht"><b>${esc(isEN()?T.en:T.ko)}</b><small class="muted">${esc(t('hTap'))}</small></span><button type="button" class="hyardb">🌳 ${esc(t('hYardBtn'))}</button></div><div class="hscroll">${houseSVG()}</div>`;wrap.appendChild(card);
+  card.addEventListener('click',e=>{if(e.target.closest('.hyd,.hyardb')){pop();nav('room','yard');return}const g=e.target.closest('.hrm');if(g){pop();nav('room','r'+g.dataset.r)}});
   if(nx){const ok=L>=nx.lv,rich=PR.coins>=nx.price;const up=el('div','card hup',`<div><h3>🏗️ ${esc(t('hNext'))}: ${esc(isEN()?nx.en:nx.ko)}</h3><p class="muted">${esc(t('hRooms',nx.rows*nx.cols))} · ${ok?'':'🔒 '}Lv.${nx.lv} · 🪙 ${fmtCoin(nx.price)}</p></div>`);
     const b=el('button','btn pri',esc(t('hUpgrade')));b.disabled=!ok||!rich;b.onclick=()=>{if(!ok||PR.coins<nx.price)return;buyAsk({name:isEN()?nx.en:nx.ko,price:nx.price,note:t('hUpNote'),preview:'<div style="font-size:64px">🏡✨</div>',onYes:()=>{HZ.tier++;syncRooms();savePR();fanfare();confetti(160);toast(t('hUpgraded',isEN()?nx.en:nx.ko));houseView()}})};up.appendChild(b);
     if(!ok)up.appendChild(el('p','muted',esc(t('hNeedLv',nx.lv))));else if(!rich)up.appendChild(el('p','muted',esc(t('hNeedCoin',fmtCoin(nx.price-PR.coins)))));wrap.appendChild(up)}
@@ -5142,7 +5149,7 @@ function friendsView(){const sc=$('#lobby');const keep=document.activeElement&&d
   if(!PR.netOn){const c=el('div','card frcard frintro');c.innerHTML=`<div class="frbig">👫</div><h3>${esc(t('netIntroT'))}</h3><p>${esc(t('netIntro'))}</p><ul>${t('netIntroL').map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;const b=el('button','btn pri big',esc(t('netIntroBtn')));b.onclick=async()=>{if(!(await netAdult()))return;PR.netOn=true;savePR();netStart();setTimeout(friendsView,300);setTimeout(friendsView,2500)};c.appendChild(b);wrap.appendChild(c);sc.appendChild(wrap);return show('lobby')}
   if(NET.st!=='on'){wrap.appendChild(el('div','card frcard center',`<p>${esc(NET.st==='loading'?t('netLoading'):t('netOff'))}</p>`));if(NET.st!=='loading'){const b=el('button','btn pri',esc(t('netRetry')));b.onclick=()=>{netStart();setTimeout(friendsView,1500)};wrap.lastChild.appendChild(b)}else setTimeout(()=>{if(history.state&&history.state.v==='friends')friendsView()},1500);sc.appendChild(wrap);return show('lobby')}
   if(!PR.name){const c=el('div','card frcard');c.innerHTML=`<h3>${esc(t('frNameAsk'))}</h3><div class="row"><input id="frNm" maxlength="10" placeholder="${esc(t('frNamePh'))}"><button class="btn pri" id="frNmOk">${esc(t('ldSave'))}</button></div>`;wrap.appendChild(c);
-    sc.appendChild(wrap);show('lobby');$('#frNmOk').onclick=()=>{const v=chatClean($('#frNm').value).replace(/[🔒♥]/g,'').trim().slice(0,10);if(!v)return;PR.name=v;savePR();renderHud();netSync();friendsView()};return}
+    sc.appendChild(wrap);show('lobby');$('#frNmOk').onclick=()=>{const v=nameClean($('#frNm').value);if(!v)return;PR.name=v;savePR();renderHud();netSync();friendsView()};return}
   const me=el('div','card frme');me.innerHTML=`<div class="frav">${avatarF()}</div><div class="frinfo"><b>${esc(myName())}</b><div class="frcode"><span class="frlv">Lv.${lvInfo().l}</span><code title="${esc(t('frMyCode'))}">${esc(NET.code||'······')}</code><button class="btn sm" id="frCopy">📋 ${esc(t('frCopyS'))}</button></div><small class="muted frcodet">${esc(t('frMyCode'))}</small></div>`;wrap.appendChild(me);
   {const mpc=el('div','card frcard mpfr');mpc.innerHTML=`<div class="mpfrh"><div class="mpfric">🎉</div><div class="mpfrt"><h3>${esc(t('mpTitle'))}</h3><p class="muted">${esc(t('mpCardS'))}</p></div></div>`;const mb=el('button','btn pri',`🎮 ${esc(t('mpMake'))}`);mb.onclick=()=>{pop();mpPickDlg()};mpc.querySelector('.mpfrh').appendChild(mb);const rb=el('div','mprooms');mpc.appendChild(rb);mpRoomsBox(rb);wrap.appendChild(mpc)}
   const add=el('div','card frcard fradd');add.innerHTML=`<div class="fraddh"><h3>➕ ${esc(t('frAdd'))}</h3><input id="frCode" maxlength="6" autocapitalize="characters" autocomplete="off" placeholder="${esc(t('frCodePh2'))}" aria-label="${esc(t('frCodePh'))}"><button class="btn pri sm" id="frAddBtn">${esc(t('frSend'))}</button></div><div class="frchips"><button class="frchip" id="frInv" type="button">🔗 ${esc(t('frInvBtn'))}</button><button class="frchip" id="frQR" type="button">📱 ${esc(t('frQRBtn'))}</button><button class="frchip" id="frScan" type="button">📷 ${esc(t('frScanBtn'))}</button></div>`;wrap.appendChild(add);
@@ -6468,8 +6475,8 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){addEventL
   const hadSW=!!navigator.serviceWorker.controller;let swNew=false;const swApply=()=>{if(swNew&&!swApply.done&&(!history.state||!history.state.v||history.state.v==='home')&&!$('#ov').classList.contains('on')){swApply.done=1;location.reload()}};
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadSW)return;swNew=true;swApply()});addEventListener('popstate',()=>setTimeout(swApply,300))}
 </script>
-<script src="kk-ui.js?v=36"></script>
-<script src="kk-games.js?v=36"></script>
+<script src="kk-ui.js?v=37"></script>
+<script src="kk-games.js?v=37"></script>
 <script>route(history.state||{v:'home'});</script>
 </body>
 </html>
