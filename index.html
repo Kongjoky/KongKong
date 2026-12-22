@@ -1153,7 +1153,7 @@ svg.av3 image{image-rendering:auto}
 .hprev .h3dimg{width:100%;height:100%;object-fit:contain;display:block}
 .hcv{position:relative}
 </style>
-<link rel="stylesheet" href="kk-ui.css?v=38">
+<link rel="stylesheet" href="kk-ui.css?v=39">
 </head>
 <body>
 <div id="splash" aria-hidden="true"><div class="spl-rays"></div><div class="spl-glow"></div><i class="spl-p" style="--a:0deg;--d:120px;--c:#ffd23f;--s:8px"></i><i class="spl-p" style="--a:22deg;--d:157px;--c:#ff6fa3;--s:13px"></i><i class="spl-p" style="--a:45deg;--d:194px;--c:#7dff8a;--s:9px"></i><i class="spl-p" style="--a:68deg;--d:141px;--c:#5fe0ff;--s:14px"></i><i class="spl-p" style="--a:90deg;--d:178px;--c:#ffffff;--s:10px"></i><i class="spl-p" style="--a:112deg;--d:125px;--c:#ff9b4a;--s:15px"></i><i class="spl-p" style="--a:135deg;--d:162px;--c:#b88cff;--s:11px"></i><i class="spl-p" style="--a:158deg;--d:199px;--c:#ffd23f;--s:16px"></i><i class="spl-p" style="--a:180deg;--d:146px;--c:#ff6fa3;--s:12px"></i><i class="spl-p" style="--a:202deg;--d:183px;--c:#7dff8a;--s:8px"></i><i class="spl-p" style="--a:225deg;--d:130px;--c:#5fe0ff;--s:13px"></i><i class="spl-p" style="--a:248deg;--d:167px;--c:#ffffff;--s:9px"></i><i class="spl-p" style="--a:270deg;--d:204px;--c:#ff9b4a;--s:14px"></i><i class="spl-p" style="--a:292deg;--d:151px;--c:#b88cff;--s:10px"></i><i class="spl-p" style="--a:315deg;--d:188px;--c:#ffd23f;--s:15px"></i><i class="spl-p" style="--a:338deg;--d:135px;--c:#ff6fa3;--s:11px"></i><div class="spl-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6c4cf5"/><stop offset=".55" stop-color="#ff4d8d"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#lgs)"/><ellipse cx="23" cy="35" rx="11" ry="14" fill="#fff6e2"/><ellipse cx="41" cy="35" rx="11" ry="14" fill="#ffd77a"/><path d="M18 33q5-5 10 0M36 33q5-5 10 0" stroke="#2a1f4a" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="12" cy="13" r="2.5" fill="#fff"/><circle cx="52" cy="12" r="2" fill="#ffe27a"/><circle cx="50" cy="54" r="2.2" fill="#fff"/></svg></div><div class="spl-title"><span>콩</span><span>콩</span></div><div class="spl-sub">PARTY GAME</div><div class="spl-dots"><i></i><i></i><i></i></div></div>
@@ -1183,10 +1183,10 @@ svg.av3 image{image-rendering:auto}
 <section class="screen" id="play"></section>
 <section class="screen" id="result"></section>
 
-<script src="data.js?v=38"></script>
-<script src="kk3d-three.js?v=38"></script>
-<script src="kk3d.js?v=38"></script>
-<script src="kk3d-house.js?v=38"></script>
+<script src="data.js?v=39"></script>
+<script src="kk3d-three.js?v=39"></script>
+<script src="kk3d.js?v=39"></script>
+<script src="kk3d-house.js?v=39"></script>
 <script>
 /* ================= 데이터 ================= */
 
@@ -6482,9 +6482,9 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){addEventL
   const hadSW=!!navigator.serviceWorker.controller;let swNew=false;const swApply=()=>{if(swNew&&!swApply.done&&(!history.state||!history.state.v||history.state.v==='home')&&!$('#ov').classList.contains('on')){swApply.done=1;location.reload()}};
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadSW)return;swNew=true;swApply()});addEventListener('popstate',()=>setTimeout(swApply,300))}
 </script>
-<script src="kk-ui.js?v=38"></script>
-<script src="kk-games.js?v=38"></script>
-<script src="kk-mp.js?v=38"></script>
+<script src="kk-ui.js?v=39"></script>
+<script src="kk-games.js?v=39"></script>
+<script src="kk-mp.js?v=39"></script>
 <script>route(history.state||{v:'home'});</script>
 </body>
 </html>

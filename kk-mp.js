@@ -1,5 +1,5 @@
 /* 콩콩 파티게임: 같이 놀기(방) — 홈 카드, 게임 고르기, 보드게임 도장깨기, 점수 대결, 파티게임 */
-Object.assign(T.ko,{tgT:'친구랑 같이 놀기',tgS:'각자 폰으로 최대 6명까지',tgMake:'방 만들기',tgOpen:'지금 열린 방',tgNone:'열린 방이 없어요. 방을 만들어 친구를 불러 보세요!',tgOn:n=>`접속 중 ${n}명`,tgOff:'친구를 추가하면 같이 놀 수 있어요',tgStart:'같이 놀기 시작',tgStartS:'친구와 방을 만들어 여러 게임을 함께 해요',tgAdd:'친구 추가',tgConn:'연결하는 중…',tgRetry:'다시 연결',tgCall:'부르기',tgWith:'친구랑 같이 하기',msMini:n=>`미션 ${n}/3`,spinM:'행운 룰렛',
+Object.assign(T.ko,{tgT:'친구랑 같이 놀기',tgS:'각자 폰으로 최대 6명까지',tgMake:'방 만들기',tgOpen:'열린 방',tgNone:'열린 방이 없어요. 방을 만들어 친구를 불러 보세요!',tgOn:n=>`접속 중 ${n}명`,tgOff:'친구를 추가하면 같이 놀 수 있어요',tgStart:'같이 놀기 시작',tgStartS:'친구와 방을 만들어 여러 게임을 함께 해요',tgAdd:'친구 추가',tgConn:'연결하는 중…',tgRetry:'다시 연결',tgCall:'부르기',tgWith:'친구랑 같이 하기',msMini:n=>`미션 ${n}/3`,spinM:'행운 룰렛',
  pkAll:'전체',pkParty:'파티',pkBoard:'보드',pkScore:'점수 대결',pkPuzzle:'퍼즐 대결',pkQuiz:'퀴즈',pkRand:'아무거나!',pkN:n=>`${n}가지 게임`,
  mpRule_duel:'두 명이 두고 나머지는 구경해요. 이긴 사람이 계속 두는 도장깨기!',mpRule_score:'같은 시간 동안 누가 점수를 가장 많이 낼까요?',mpRule_nunchi:'차례 없이 눈치껏 숫자를 외쳐요. 동시에 외치거나 마지막까지 남으면 걸려요!',mpRule_zero:'엄지를 몇 개 들지 고르고, 차례인 사람이 전체 엄지 수를 맞혀요. 두 손을 먼저 빼면 승리!',mpRule_bomb:'문제를 맞혀야 폭탄을 넘길 수 있어요. 내 손에서 터지면 걸려요!',mpRule_chair:'음악이 멈추면 재빨리 의자에 앉아요. 가장 늦은 사람이 나가요',mpRule_coin:'앞면일까 뒷면일까? 끝까지 맞히는 사람이 승리!',mpRule_balloon:'한 번에 1~3번 바람을 넣어요. 터뜨린 사람이 걸려요!',mpRule_ladder:'모두 같은 사다리를 타요. 누가 뽑힐까요?',mpRule_show:'한 사람이 설명하고 나머지가 맞혀요. 같은 곳에 있거나 영상 통화할 때 좋아요',
  duVs:(a,b)=>`${a} 대 ${b}`,duWatch:'구경 중',duMine:'내 차례예요!',duTurn:n=>`${n} 차례`,duGive:'기권',duGiveQ:'정말 기권할까요?',duWin:n=>`${n}이(가) 이겼어요!`,duDraw:'비겼어요!',duNext:(a,b)=>`다음 판: ${a} 대 ${b}`,duTime:'한 수 제한 시간',duSec:n=>`${n}초`,duOut:n=>`${n}의 시간이 끝났어요`,duLeft:n=>`${n}이(가) 나갔어요`,duGave:n=>`${n}이(가) 기권했어요`,duWinN:n=>`${n}승`,duAgain:'다음 판',duRule:'틱택토 규칙',
@@ -13,7 +13,7 @@ Object.assign(T.ko,{tgT:'친구랑 같이 놀기',tgS:'각자 폰으로 최대 6
  baMy:'내 차례! 몇 번 불까요?',baTurn:n=>`${n}이(가) 바람을 넣어요`,baP:n=>`${n}번`,baBoom:'펑! 풍선이 터졌어요',
  laGo:'사다리 출발!',laMode:'무엇을 정할까요?',laM_order:'순서',laM_win:'당첨 1명',laM_pen:'벌칙 1명',laRes:'사다리 결과',laPrize:'당첨!',laBlank:'꽝',laPen:'벌칙!',laPass:'통과',laAgain:'다시 타기',laRank:n=>`${n}등`,
  shYou:'내가 설명할 차례예요',shYouS:'친구들에게 화면이 안 보이게 들어요',shTurn:n=>`${n}이(가) 설명해요`,shAct:'말없이 몸짓으로만!',shShout:'소리 내지 말고 입 모양으로만!',shPass:'패스',shWho:'맞힌 친구를 눌러요',shGot:n=>`${n} 정답!`,shCnt:n=>`맞힌 개수 ${n}`,shTime:'한 사람 시간',shRes:(n,k)=>`${n}: ${k}개 성공`});
-Object.assign(T.en,{tgT:'Play together',tgS:'Up to 6 friends, each on their own phone',tgMake:'Create room',tgOpen:'Open rooms',tgNone:'No open rooms yet. Create one and call your friends!',tgOn:n=>`${n} online`,tgOff:'Add friends to play together',tgStart:'Play together',tgStartS:'Create a room and play lots of games with friends',tgAdd:'Add friends',tgConn:'Connecting…',tgRetry:'Reconnect',tgCall:'Call',tgWith:'Play with friends',msMini:n=>`Goals ${n}/3`,spinM:'Spin',
+Object.assign(T.en,{tgT:'Play together',tgS:'Up to 6 friends, each on their own phone',tgMake:'Create room',tgOpen:'Rooms',tgNone:'No open rooms yet. Create one and call your friends!',tgOn:n=>`${n} online`,tgOff:'Add friends to play together',tgStart:'Play together',tgStartS:'Create a room and play lots of games with friends',tgAdd:'Add friends',tgConn:'Connecting…',tgRetry:'Reconnect',tgCall:'Call',tgWith:'Play with friends',msMini:n=>`Goals ${n}/3`,spinM:'Spin',
  pkAll:'All',pkParty:'Party',pkBoard:'Board',pkScore:'Score battle',pkPuzzle:'Puzzle race',pkQuiz:'Quiz',pkRand:'Random!',pkN:n=>`${n} games`,
  mpRule_duel:'Two play, the rest watch. The winner stays on!',mpRule_score:'Who can score the most in the same time?',mpRule_nunchi:'No turns: call the next number when you dare. Same time or last one standing loses!',mpRule_zero:'Pick how many thumbs to raise. The caller guesses the total. Drop both hands first to win!',mpRule_bomb:'Answer the question to pass the bomb. Do not be holding it when it blows!',mpRule_chair:'Grab a chair as soon as the music stops. The slowest is out',mpRule_coin:'Heads or tails? The last one guessing right wins!',mpRule_balloon:'Pump 1 to 3 times each turn. Whoever pops it loses!',mpRule_ladder:'Everyone rides the same ladder. Who gets picked?',mpRule_show:'One explains, the others guess. Best in the same room or on a video call',
  duVs:(a,b)=>`${a} vs ${b}`,duWatch:'Watching',duMine:'Your turn!',duTurn:n=>`${n}'s turn`,duGive:'Resign',duGiveQ:'Resign this game?',duWin:n=>`${n} wins!`,duDraw:"It's a draw!",duNext:(a,b)=>`Next: ${a} vs ${b}`,duTime:'Time per move',duSec:n=>`${n}s`,duOut:n=>`${n} ran out of time`,duLeft:n=>`${n} left`,duGave:n=>`${n} resigned`,duWinN:n=>`${n} win${n===1?'':'s'}`,duAgain:'Next game',duRule:'Tic-tac-toe rules',
@@ -58,28 +58,33 @@ mpPickDlg=function(fid,change){if(NET.st!=='on')return toast(t('netOff'));const 
   document.querySelectorAll('.pktabs button').forEach(b=>b.onclick=()=>{pop();PKC=b.dataset.c;document.querySelectorAll('.pktabs button').forEach(x=>x.classList.toggle('on',x===b));draw()});
   $('#pkR').onclick=()=>{const L=all.filter(g=>(PKC==='all'||mpCat(g)===PKC)&&!(change&&g.max&&n>g.max)&&(!change||g.min<=n));if(!L.length)return;ding();go(rnd(L).id)};$('#pgNo').onclick=closeDlg};
 
-/* ---------- 홈: 친구랑 같이 놀기 카드 ---------- */
+/* ---------- 홈: 친구랑 같이 놀기 (얇은 줄) ---------- */
 function tgCard(){const c=el('div','card tgc');c.id='tgCard';tgcPaint(c);return c}
-function tgcPaint(c){c=c||$('#tgCard');if(!c)return;const on=PR.netOn&&NET.st==='on',ids=on?Object.keys(NET.fr||{}).filter(f=>NET.mut[f]!==false):[],live=ids.filter(f=>(NET.stat[f]||{}).on);
-  const k=[PR.netOn?1:0,NET.st,ids.length,live.join(),LANG].join('|');if(c._k===k&&c.firstChild){const rb=c.querySelector('.tgr');if(rb)tgRooms(rb);return}c._k=k;
-  const head=(sub,right)=>`<div class="tgh"><span class="tgic" aria-hidden="true">🎉</span><div class="tgt"><b>${esc(t('tgT'))}</b><small>${sub}</small></div>${right||''}</div>`;
-  if(!PR.netOn){c.innerHTML=head(esc(t('tgStartS')))+`<button class="btn pri big tgb" type="button">👫 ${esc(t('tgStart'))}</button>`;c.querySelector('.tgb').onclick=()=>{pop();nav('friends')};return}
-  if(!on){const ld=NET.st==='loading'||NET.st==null;c.innerHTML=head(esc(ld?t('tgConn'):t('netOff')))+(ld?'<div class="tgld"><i></i></div>':`<button class="btn tgb" type="button">🔄 ${esc(t('tgRetry'))}</button>`);const b=c.querySelector('.tgb');if(b)b.onclick=()=>{pop();netStart();setTimeout(()=>tgcPaint(),400)};return}
-  c.innerHTML=head(live.length?`<em class="tgon">● ${esc(t('tgOn',live.length))}</em>`:esc(ids.length?t('tgS'):t('tgOff')),live.length?`<div class="tgav">${live.slice(0,4).map(f=>`<button type="button" data-f="${esc(f)}" aria-label="${esc(netName(NET.prof[f])+' '+t('tgCall'))}">${mpAv(NET.prof[f])}</button>`).join('')}</div>`:'')+
-    `<div class="tgg"><button class="btn pri big tgb" type="button">🎮 ${esc(t('tgMake'))}</button><button class="btn tga" type="button" aria-label="${esc(t('tgAdd'))}">${ids.length?'👫':'➕ '+esc(t('tgAdd'))}</button></div><div class="tgr"></div>`;
-  c.querySelector('.tgb').onclick=()=>{pop();mpPickDlg()};c.querySelector('.tga').onclick=()=>{pop();nav('friends')};c.querySelectorAll('.tgav [data-f]').forEach(b=>b.onclick=()=>{pop();const f=b.dataset.f,s=NET.stat[f]||{};if(s.r)return netJoin(s.r);mpPickDlg(f)});tgRooms(c.querySelector('.tgr'))}
-/* 지금 열린 방: 친구가 들어가 있는 방 + 나를 부른 방. 바뀐 게 있을 때만 다시 그려요 */
-function tgRooms(box){const now=Date.now(),R=new Map(),add=r=>{if(!R.has(r))R.set(r,{fr:[],inv:null});return R.get(r)};
-  for(const [f,s] of Object.entries(NET.stat||{}))if(s&&s.on&&s.r&&NET.fr[f]&&NET.mut[f]!==false)add(s.r).fr.push(f);
+function tgcPaint(c){c=c||$('#tgCard');if(!c)return;const on=PR.netOn&&NET.st==='on',ids=on?Object.keys(NET.fr||{}).filter(f=>NET.mut[f]!==false):[],live=ids.filter(f=>(NET.stat[f]||{}).on).length;
+  const k=[PR.netOn?1:0,NET.st,ids.length,live,LANG].join('|');if(c._k===k&&c.firstChild){if(on)tgCount(c);return}c._k=k;
+  const head=(sub)=>`<div class="tgh"><b>🎉 ${esc(t('tgT'))}</b>${sub?`<small>${sub}</small>`:''}</div>`;
+  if(!PR.netOn){c.className='card tgc one';c.innerHTML=head('')+`<button class="btn pri tgb" type="button">${esc(t('tgStart'))}</button>`;c.querySelector('.tgb').onclick=()=>{pop();nav('friends')};return}
+  if(!on){const ld=NET.st==='loading'||NET.st==null;c.className='card tgc one';c.innerHTML=head(ld?esc(t('tgConn')):'')+(ld?'':`<button class="btn tgb" type="button">🔄 ${esc(t('tgRetry'))}</button>`);const b=c.querySelector('.tgb');if(b)b.onclick=()=>{pop();netStart();setTimeout(()=>tgcPaint(),400)};return}
+  c.className='card tgc';c.innerHTML=head(live?`<em class="tgon">● ${esc(t('tgOn',live))}</em>`:ids.length?'':esc(t('tgOff')))+`<div class="tgg"><button class="btn pri tgb" type="button">🎮 ${esc(t('tgMake'))}</button><button class="btn tgo" type="button">🚪 ${esc(t('tgOpen'))} <i>${TGN.n}</i></button></div>`;
+  c.querySelector('.tgb').onclick=()=>{pop();mpPickDlg()};c.querySelector('.tgo').onclick=()=>{pop();tgOpenDlg()};tgCount(c)}
+/* 지금 열린 방: 친구가 들어가 있는 방 + 나를 부른 방 */
+const TGN={n:0,inv:0};
+function tgLoad(){const now=Date.now(),R=new Map(),add=r=>{if(!R.has(r))R.set(r,{inv:null});return R.get(r)};
+  for(const [f,s] of Object.entries(NET.stat||{}))if(s&&s.on&&s.r&&NET.fr[f]&&NET.mut[f]!==false)add(s.r);
   for(const [f,v] of Object.entries(NET.inv||{}))if(v&&v.r&&v.at&&now-v.at<15*60000&&GBY[v.g])add(v.r).inv=[f,v];
-  const put=(k,h,after)=>{if(box._k===k)return;box._k=k;box.innerHTML=`<h4>🚪 ${esc(t('tgOpen'))}${after?` <i>${after}</i>`:''}</h4>${h}`};
-  if(!R.size)return put('none',`<p class="tgno">${esc(t('tgNone'))}</p>`,0);
-  Promise.all([...R.entries()].map(([r,o])=>mpRoomGet(r).then(rd=>[r,o,rd]))).then(rows=>{if(!box.isConnected)return;
+  return Promise.all([...R.entries()].map(([r,o])=>mpRoomGet(r).then(rd=>[r,o,rd]))).then(rows=>{
     const L=rows.filter(([r,o,rd])=>rd&&!rd.lf&&(rd.mp?MPGB[rd.g]:GBY[rd.g])&&!(MP&&MP.pid===r)).map(([r,o,rd])=>{const mg=rd.mp?MPGB[rd.g]:null,pl=rd.pl||{},cnt=rd.mp?Object.keys(pl).length:(rd.gu?2:1),max=rd.mp?mpMaxOf(rd.g):2,ok=(rd.h===NET.uid||!!NET.fr[rd.h]),full=cnt>=max&&!pl[NET.uid];
       return {r,o,g:GBY[mg?mg.base:rd.g],nm:mg?mpName(mg):msGN(rd.g),host:netName(NET.prof[rd.h]||{n:rd.hn}),wait:rd.st==='wait'||(!rd.mp&&!rd.gu),cnt,max,full,ok,pl:Object.values(pl).slice(0,4)}}).sort((a,b)=>(b.o.inv?1:0)-(a.o.inv?1:0)||(b.wait?1:0)-(a.wait?1:0));
-    if(!L.length)return put('none',`<p class="tgno">${esc(t('tgNone'))}</p>`,0);
-    put(JSON.stringify(L.map(x=>[x.r,x.nm,x.cnt,x.wait,!!x.o.inv,x.ok,LANG])),L.map(x=>`<div class="tgrow${x.o.inv?' inv':''}">${gArt(x.g)}</span><div class="tgrt"><b>${esc(x.nm)}</b><small>👑 ${esc(x.host)} · ${esc(x.o.inv?'📨 '+t('mpInvitedMe'):x.wait?t('mpWaiting'):t('mpPlaying'))}</small><span class="tgrp">${x.pl.map(p=>mpAv(p)).join('')}<em>${x.cnt}/${x.max}</em></span></div><button class="btn sm ${x.full||!x.ok?'':'pri'}" type="button" data-r="${esc(x.r)}" ${x.full||!x.ok?'disabled':''}>${esc(x.full?t('mpFull'):!x.ok?t('mpOnlyHostF'):t('mpEnter'))}</button></div>`).join(''),L.length);
-    box.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{pop();netJoin(b.dataset.r)})})}
+    TGN.n=L.length;TGN.inv=L.filter(x=>x.o.inv).length;return L})}
+const tgBadge=c=>{const b=(c||document).querySelector('.tgo');if(!b)return;b.querySelector('i').textContent=TGN.n;b.classList.toggle('has',TGN.n>0);b.classList.toggle('inv',TGN.inv>0)};
+function tgCount(c){tgBadge(c);tgLoad().then(()=>tgBadge()).catch(()=>{})}
+/* 누르면 열리는 방 목록 창 */
+function tgOpenDlg(){openDlg(`<div class="tgdl"><h3>🚪 ${esc(t('tgOpen'))}</h3><div class="tgr" id="tgR"><div class="tgld"><i></i></div></div><div class="pkb"><button class="btn" id="tgNo">${esc(t('close'))}</button><button class="btn pri" id="tgMk">🎮 ${esc(t('tgMake'))}</button></div></div>`);
+  $('#tgNo').onclick=closeDlg;$('#tgMk').onclick=()=>{pop();closeDlg();mpPickDlg()};const box=$('#tgR');tgRooms(box);const id=setInterval(()=>{if(!box.isConnected||!$('#ov').classList.contains('on'))return clearInterval(id);tgRooms(box)},4000)}
+function tgRooms(box){const put=(k,h)=>{if(box._k===k)return;box._k=k;box.innerHTML=h};
+  return tgLoad().then(L=>{tgBadge();if(!box.isConnected)return;if(!L.length)return put('none',`<p class="tgno">${esc(t('tgNone'))}</p>`);
+    put(JSON.stringify(L.map(x=>[x.r,x.nm,x.cnt,x.wait,!!x.o.inv,x.ok,LANG])),L.map(x=>`<div class="tgrow${x.o.inv?' inv':''}">${gArt(x.g)}</span><div class="tgrt"><b>${esc(x.nm)}</b><small>👑 ${esc(x.host)} · ${esc(x.o.inv?'📨 '+t('mpInvitedMe'):x.wait?t('mpWaiting'):t('mpPlaying'))}</small><span class="tgrp">${x.pl.map(p=>mpAv(p)).join('')}<em>${x.cnt}/${x.max}</em></span></div><button class="btn sm ${x.full||!x.ok?'':'pri'}" type="button" data-r="${esc(x.r)}" ${x.full||!x.ok?'disabled':''}>${esc(x.full?t('mpFull'):!x.ok?t('mpOnlyHostF'):t('mpEnter'))}</button></div>`).join(''));
+    box.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{pop();closeDlg();netJoin(b.dataset.r)})}).catch(()=>{if(box.isConnected&&!box._k)put('none',`<p class="tgno">${esc(t('tgNone'))}</p>`)})}
 const onHomeV=()=>$('#home').classList.contains('on');
 {const f=netBadge;netBadge=function(){f();if(onHomeV()){clearTimeout(tgcPaint._t);tgcPaint._t=setTimeout(()=>tgcPaint(),350)}}}
 setInterval(()=>{if(!document.hidden&&onHomeV()&&PR.netOn)tgcPaint()},8000);
