@@ -64,8 +64,9 @@ Object.assign(T.en,{nameSet:'Set',nameOnce:n=>`Nice to meet you, ${n}! You can c
  tabGame:'Games',contT:'Keep playing',spinS:'Lucky spin',msS:"Today's missions",newG:'NEW'});
 
 /* ---------- 앱 버전과 공지 ---------- */
-const APPV='37',APPD='2026.12.22',CONTACT='';
+const APPV='38',APPD='2026.12.22',CONTACT='';
 const NEWS=[
+ ['38','2026.12.22',['홈 화면 한가운데에 [방 만들기]와 [지금 열린 방]이 생겼어요','방에서 같이 할 수 있는 게임이 크게 늘었어요: 체스·장기·오목 도장깨기, 눈치 게임, 폭탄 돌리기, 의자 뺏기, 사다리, 점수 대결 등','게임을 하고 나온 뒤 뒤로 버튼이 메인으로 안 가던 문제 해결','방 안에서 친구에게 표정을 보낼 수 있어요'],['Create a room and Open rooms are now front and center on Home','Many more room games: Chess, Janggi and Omok king-of-the-hill, Nunchi, Bomb, Musical Chairs, Ladder, score battles and more','Fixed the Back button not returning to Home after a game','Send reactions to friends inside a room']],
  ['37','2026.12.22',['헥사 블록이 더 또렷하고 입체적으로 보여요','물 색깔 맞추기에서 같은 색 물은 한 덩어리로 보여요','게임마다 내 순위를 %로 보여 줘요','이름은 처음 한 번만 정하고, 바꿀 때는 설정에서 해요','내 집 화면 정리, 영어 화면이 커지던 문제 해결','같은 그림 맞추기에서 폭탄을 쓴 뒤 멈추던 문제 해결'],['Hexa blocks look clearer and more 3D','Same-colored water now shows as one body in Water Sort','Your top % is shown on every game','Pick your name once, then change it in Settings','Tidier My House screen, and the English layout no longer zooms','Fixed Match 3 freezing after a bomb']],
  ['36','2026.12.22',['새 게임 4개: 2048(무한 모드), 헥사, 같은 그림 맞추기, 두더지 잡기','배경음악과 설정 화면(소리, 진동, 화면 방향, 언어, 다크 모드)','게임 아이콘과 버튼을 새로 그리고, 아래쪽 메뉴를 만들었어요','스도쿠: 단계마다 정해진 문제, 나의 최고 기록과 전체 최고 기록','내 집: 인테리어 점수, 테마 세트, 자동 배치, 새 가구'],['4 new games: 2048 (endless), Hexa, Picture Match and Whack-a-Mole','Music and a settings screen (sound, vibration, orientation, language, dark mode)','New game icons, buttons and a bottom menu','Sudoku: fixed puzzle per level, your best and world best times','My house: interior score, theme sets, auto-arrange and new furniture']],
  ['35','2026.12.2',['캐릭터와 방 꾸미기가 3D로 바뀌었어요','머리 모양·옷·모자가 늘었어요'],['3D characters and rooms','More hairstyles, outfits and hats']],
@@ -117,12 +118,8 @@ function gArt(g,k){const bg=GI_BG[g.id]||EM_BG[(k==null?GAMES.indexOf(g):k)%EM_B
 const NEWG=['g2048','hexa','match3','mole'];
 function gTile(g,k){const solo=isSolo(),p=solo&&typeof NET!=='undefined'&&NET.pct&&NET.pct[g.id],fresh=NEWG.includes(g.id)&&!(PR.wins&&PR.wins[g.id])&&!(S.seen&&S.seen[g.id]);
   return `${gArt(g,k)}${solo?`<em class="gtl">Lv.${glv(g.id)}</em>`:''}${p?`<i class="gtr" title="${esc(t('topPct',p.top))}">${rTier(p.top)[1]}<b>${p.top}%</b></i>`:''}${fresh?`<i class="gtn">${esc(t('newG'))}</i>`:''}</span><span class="nm">${esc(gname(g))}</span>`}
-/* 빠른 메뉴: 랜덤 · 룰렛 · 미션 */
-function quickRow(){const M=msToday(),n=M.l.filter(m=>m.ok).length,r=el('div','qkrow');
-  const mk=(a,b,c,html,fn)=>{const x=el('button','qk',html);x.type='button';x.style.cssText=`--a:${a};--b:${b};--c:${c}`;x.onclick=()=>{pop();fn()};r.appendChild(x)};
-  mk('#ffb45e','#f27a2a','#ad4b0d',`<span>🎲</span><b>${esc(t('rlSolo'))}</b>`,()=>roulette(true));
-  mk('#ff8fc0','#e8458c','#a01f5c',`<span>🎡</span><b>${esc(t('spinS'))}</b>${spinReady()?'<i class="khdot"></i>':''}`,()=>spinDialog());
-  mk('#5cc6ff','#2a8df0','#1459a8',`<span class="st">${M.l.map(m=>`<i class="${m.ok?'on':''}">★</i>`).join('')}</span><b>${esc(t('msS'))} ${n}/3</b>${M.l.every(m=>m.ok)&&!M.bon?'<i class="khdot"></i>':''}`,()=>msDialog());return r}
+/* 빠른 메뉴(랜덤 · 룰렛 · 미션)는 kk-mp.js에서 채워요 */
+function quickRow(r){return r}
 /* 이어서 하기: 마지막에 한 게임 */
 function contCard(){const g=S.last&&GBY[S.last];if(!g||!SOLO_IDS.includes(g.id)||!visible().includes(g))return null;
   const b=el('button','contc',`${gArt(g)}</span><span class="cx"><small>${esc(t('contT'))}</small><b>${esc(gname(g))} · Lv.${glv(g.id)}</b></span><span class="go"><svg viewBox="0 0 24 24"><path d="M7 4.5v15c0 .9 1 1.4 1.700.9l11-7.5c.6-.4.6-1.3 0-1.7l-11-7.6C8 3.1 7 3.6 7 4.5z" fill="currentColor"/></svg></span>`);b.type='button';b.onclick=()=>{pop();nav('lobby',g.id)};return b}

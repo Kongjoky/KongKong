@@ -1153,7 +1153,7 @@ svg.av3 image{image-rendering:auto}
 .hprev .h3dimg{width:100%;height:100%;object-fit:contain;display:block}
 .hcv{position:relative}
 </style>
-<link rel="stylesheet" href="kk-ui.css?v=37">
+<link rel="stylesheet" href="kk-ui.css?v=38">
 </head>
 <body>
 <div id="splash" aria-hidden="true"><div class="spl-rays"></div><div class="spl-glow"></div><i class="spl-p" style="--a:0deg;--d:120px;--c:#ffd23f;--s:8px"></i><i class="spl-p" style="--a:22deg;--d:157px;--c:#ff6fa3;--s:13px"></i><i class="spl-p" style="--a:45deg;--d:194px;--c:#7dff8a;--s:9px"></i><i class="spl-p" style="--a:68deg;--d:141px;--c:#5fe0ff;--s:14px"></i><i class="spl-p" style="--a:90deg;--d:178px;--c:#ffffff;--s:10px"></i><i class="spl-p" style="--a:112deg;--d:125px;--c:#ff9b4a;--s:15px"></i><i class="spl-p" style="--a:135deg;--d:162px;--c:#b88cff;--s:11px"></i><i class="spl-p" style="--a:158deg;--d:199px;--c:#ffd23f;--s:16px"></i><i class="spl-p" style="--a:180deg;--d:146px;--c:#ff6fa3;--s:12px"></i><i class="spl-p" style="--a:202deg;--d:183px;--c:#7dff8a;--s:8px"></i><i class="spl-p" style="--a:225deg;--d:130px;--c:#5fe0ff;--s:13px"></i><i class="spl-p" style="--a:248deg;--d:167px;--c:#ffffff;--s:9px"></i><i class="spl-p" style="--a:270deg;--d:204px;--c:#ff9b4a;--s:14px"></i><i class="spl-p" style="--a:292deg;--d:151px;--c:#b88cff;--s:10px"></i><i class="spl-p" style="--a:315deg;--d:188px;--c:#ffd23f;--s:15px"></i><i class="spl-p" style="--a:338deg;--d:135px;--c:#ff6fa3;--s:11px"></i><div class="spl-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6c4cf5"/><stop offset=".55" stop-color="#ff4d8d"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#lgs)"/><ellipse cx="23" cy="35" rx="11" ry="14" fill="#fff6e2"/><ellipse cx="41" cy="35" rx="11" ry="14" fill="#ffd77a"/><path d="M18 33q5-5 10 0M36 33q5-5 10 0" stroke="#2a1f4a" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="12" cy="13" r="2.5" fill="#fff"/><circle cx="52" cy="12" r="2" fill="#ffe27a"/><circle cx="50" cy="54" r="2.2" fill="#fff"/></svg></div><div class="spl-title"><span>콩</span><span>콩</span></div><div class="spl-sub">PARTY GAME</div><div class="spl-dots"><i></i><i></i><i></i></div></div>
@@ -1183,10 +1183,10 @@ svg.av3 image{image-rendering:auto}
 <section class="screen" id="play"></section>
 <section class="screen" id="result"></section>
 
-<script src="data.js?v=37"></script>
-<script src="kk3d-three.js?v=37"></script>
-<script src="kk3d.js?v=37"></script>
-<script src="kk3d-house.js?v=37"></script>
+<script src="data.js?v=38"></script>
+<script src="kk3d-three.js?v=38"></script>
+<script src="kk3d.js?v=38"></script>
+<script src="kk3d-house.js?v=38"></script>
 <script>
 /* ================= 데이터 ================= */
 
@@ -1249,7 +1249,10 @@ Object.assign(T.ko,{rlBtn:'무슨 게임 할까?',rlSub:'고민될 땐 랜덤으
 Object.assign(T.en,{rlBtn:'What should we play?',rlSub:"Can't decide? Let the dice pick",rlGo:'Spin',rlTitle:'🎲 Random game',rlPlay:'▶ Play this game',rlAgain:'🎲 Spin again',rlNext:'🎲 Pick the next game',
   cdReady:'Get ready!',cdGo:'Go!',shareRes:'📤 Share the result',resCopied:'Result and link copied. Paste it to your friends',
   shareTx:(g,w,p)=>w?`🎉 ${w} won '${g}' with ${p} pts on Kong Kong Party Game!\nPlay free with family and friends 👇`:`🎉 It's a tie in '${g}' on Kong Kong Party Game!\nPlay free with family and friends 👇`});
-const t=(k,...a)=>{const v=T[LANG][k]!==undefined?T[LANG][k]:T.ko[k];return typeof v==='function'?v(...a):v};
+/* 이름 뒤의 이(가)·을(를) 같은 조사를 받침에 맞게 골라요 */
+const josa=r=>r.replace(/(^|[^가-힣])나이\(가\)/g,'$1내가').replace(/([가-힣])(이\(가\)|을\(를\)|은\(는\)|와\(과\)|\(으\)로)/g,(m,c,j)=>{const b=(c.charCodeAt(0)-44032)%28;return c+(j[0]==='이'?(b?'이':'가'):j[0]==='을'?(b?'을':'를'):j[0]==='은'?(b?'은':'는'):j[0]==='와'?(b?'과':'와'):b&&b!==8?'으로':'로')});
+const youEn=r=>r.replace(/(^|, )Me is /,'$1You are ').replace(/(^|, )Me wins/,'$1You win').replace(/(^|, )Me (?=got|ran|left|resigned)/,'$1You ').replace(/^Me: /,'You: ');
+const t=(k,...a)=>{const v=T[LANG][k]!==undefined?T[LANG][k]:T.ko[k];if(typeof v!=='function')return v;const r=v(...a);return typeof r!=='string'?r:LANG==='ko'?(r.includes('(')?josa(r):r):r.includes('Me')?youEn(r):r};
 
 /* ================= 문제 묶음 ================= */
 const ox=list=>list.map(q=>{const s=String(q.q);if(s.startsWith('OX:'))return {...q,q:s.slice(3).trim(),ox:1};if(s.startsWith('True or false: '))return {...q,q:s.slice(15),ox:1};return q});
@@ -1416,10 +1419,13 @@ const every=(f,ms)=>{const id=setInterval(f,ms);timers.add(id);return id};
 function stopAll(){timers.forEach(id=>{clearTimeout(id);clearInterval(id)});timers.clear();closeDlg()}
 function show(id){const was=document.querySelector('.screen.on');document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));if(!was||was.id!==id||show.last!==SES)scrollTo(0,0);show.last=SES}
 function depth(){return (history.state&&history.state.d)||0}
-function nav(v,g,replace){const st={v,g:g||null,d:replace?depth():depth()+1};try{replace?history.replaceState(st,''):history.pushState(st,'')}catch(e){}route(st)}
-function goBack(){if(depth()>0)history.back();else route({v:'home'})}
-function goHome(){const d=depth();if(d>0)history.go(-d);else route({v:'home'})}
-addEventListener('popstate',e=>route(e.state||{v:'home'}));
+/* p: 바로 앞 화면. 게임에서 대기 화면으로 '나가기' 할 때 앞 화면이 이미 그 대기 화면이면 새로 끼우지 않고 뒤로 가요
+   (예전에는 나갈 때마다 대기 화면이 한 장씩 쌓여서 뒤로를 여러 번 눌러야 홈으로 갔어요) */
+function histGo(n){const k=JSON.stringify(history.state);history.go(n);clearTimeout(histGo._t);histGo._t=setTimeout(()=>{if(JSON.stringify(history.state)!==k)return;const st={v:'home',g:null,d:0};try{history.replaceState(st,'')}catch(e){}route(st)},700)}
+function nav(v,g,replace){const cur=history.state||{};if(replace&&v==='lobby'&&g&&cur.p==='lobby|'+g&&depth()>1)return histGo(-1);const st={v,g:g||null,d:replace?depth():depth()+1,p:replace?(cur.p||''):(cur.v||'home')+'|'+(cur.g||'')};try{replace?history.replaceState(st,''):history.pushState(st,'')}catch(e){}route(st)}
+function goBack(){const st=history.state||{};if(st.v==='lobby'||st.v==='tool')return goHome();if(depth()>0)histGo(-1);else route({v:'home'})}
+function goHome(){const d=depth();if(d>0)histGo(-d);else route({v:'home'})}
+addEventListener('popstate',e=>{clearTimeout(histGo._t);route(e.state||{v:'home'})});
 function route(st){
   stopAll();if(window.netRoute)try{netRoute(st)}catch(e){console.warn(e)}const g=st&&st.g&&GBY[st.g];
   if(g&&isEN()&&g.ko){return home()}
@@ -1436,7 +1442,7 @@ function route(st){
   if(st.v==='room'&&st.g)return roomView(st.g==='yard'?'y':+String(st.g).slice(1));
   if(st.v==='lobby'&&g)return lobby(g);
   if(st.v==='tool'&&g)return tool(g);
-  if(st.v==='play'&&g){if(SES&&SES.g===g){return resume()}return nav('lobby',g.id,true)}
+  if(st.v==='play'&&g){if(SES&&SES.g===g&&!(SES.solo&&SES.ended)){return resume()}return nav('lobby',g.id,true)}
   if(st.v==='result'&&g){if(SES&&SES.g===g&&SES.over)return result();return nav('lobby',g.id,true)}
   return home();
 }
@@ -1465,7 +1471,8 @@ function renderTeams(){
 function renderTiles(){
   const q=isSolo()?'':$('#q').value.trim().toLowerCase();const box=$('#sections');try{heroRestoreFr()}catch(e){}box.innerHTML='';let any=false,no=0,letter=0;document.body.classList.toggle('solo',isSolo());
   const SECS=isSolo()?[['sb','secSoloBoard'],['sm','secSoloMini']]:[['quiz','secQuiz'],['team','secTeam'],['board','secBoard'],['tool','secTools']];
-  if(isSolo()&&!q){try{box.appendChild(heroCard())}catch(e){console.warn(e)}try{box.appendChild(quickRow());const cc=contCard();if(cc)box.appendChild(cc)}catch(e){console.warn(e)}any=true}
+  if(isSolo()&&!q){try{box.appendChild(heroCard())}catch(e){console.warn(e)}try{box.appendChild(tgCard());const cc=contCard();if(cc)box.appendChild(cc)}catch(e){console.warn(e)}any=true}
+  document.querySelectorAll('#home>.tgc').forEach(x=>x.remove());if(!isSolo()&&!q)try{$('#teams').previousElementSibling.before(tgCard())}catch(e){console.warn(e)}
   
   SECS.forEach(([cat,key],si)=>{
     const all=isSolo()?SOLO_IDS.filter(id=>(cat==='sb')===SOLO_BRAIN.includes(id)).map(id=>GBY[id]).filter(g=>g&&visible().includes(g)):visible().filter(g=>g.cat===cat);
@@ -1775,7 +1782,7 @@ function tool(g){
 /* ================= 오목 ================= */
 const N=15,DIRS=[[1,0],[0,1],[1,1],[1,-1]];let O=null;
 function omokNew(){const so=SES&&SES.solo,L=so?SES.lv:0,Dd=so?aiDiff(L):0;O={b:Array(N*N).fill(0),turn:1,moves:[],over:false,win:null,mode:SES&&SES.net?'net':so?'cpu':S.om.mode,level:so?(Dd<1.5?'baby':Dd<2.5?'easy':Dd<4?'normal':'hard'):S.om.level,st:so?Dd:0,human:SES&&SES.net?SES.net.seat:S.om.first==='me'?1:2,busy:false};if(O.mode==='cpu'&&O.human===2){O.b[7*N+7]=1;O.moves.push(7*N+7);O.turn=2}}
-function pname(c){if(O.mode==='net')return c===O.human?t('me'):netOpp();if(O.mode==='cpu')return c===O.human?t('me'):t('cpu');return c===1?`${teamName(0)}`:`${teamName(1)}`}
+function pname(c){if(O.mode==='net')return SES&&SES.net&&SES.net.du?duName(c): c===O.human?t('me'):netOpp();if(O.mode==='cpu')return c===O.human?t('me'):t('cpu');return c===1?`${teamName(0)}`:`${teamName(1)}`}
 function omokShow(){
   const sc=gameBar();
   const wrap=el('div','omok');const bw=el('div','');bw.innerHTML=boardSVG();wrap.appendChild(bw);
@@ -1951,9 +1958,9 @@ const CE=CHESS();let CH=null,CW=null,CWok=true,CEF=null;
 const GLY=['','♟','♞','♝','♜','♛','♚'],gly=k=>GLY[k]+'︎';
 function chessNew(){if(CH&&CH.busy&&CW){try{CW.terminate()}catch(e){}CW=null}
   const h=S.ch.color==='r'?(Math.random()<.5?1:-1):S.ch.color==='b'?-1:1;CE.load(CSTART);const so=SES&&SES.solo,L=so?SES.lv:0;
-  const Dd=so?aiDiff(L):0;CH={ms:so?(Dd<4?Math.round(400+Dd*150):Math.round(Math.min(2500,700+(Dd-4)*450))):0,mode:so?'cpu':S.ch.mode,level:so?(Dd<1.5?'baby':Dd<2.5?'easy':Dd<4?'normal':'hard'):S.ch.level,human:h,flip:S.ch.mode==='cpu'&&h<0,sel:null,tg:null,last:null,anim:null,busy:false,res:null,promo:null,token:0};if(SES&&SES.net){CH.mode='net';CH.human=SES.net.seat===1?1:-1;CH.flip=CH.human<0;CH.ms=0}}
+  const Dd=so?aiDiff(L):0;CH={ms:so?(Dd<4?Math.round(400+Dd*150):Math.round(Math.min(2500,700+(Dd-4)*450))):0,mode:so?'cpu':S.ch.mode,level:so?(Dd<1.5?'baby':Dd<2.5?'easy':Dd<4?'normal':'hard'):S.ch.level,human:h,flip:S.ch.mode==='cpu'&&h<0,sel:null,tg:null,last:null,anim:null,busy:false,res:null,promo:null,token:0};if(SES&&SES.net){CH.mode='net';CH.human=SES.net.seat===1?1:SES.net.seat===2?-1:0;CH.flip=CH.human<0;CH.ms=0}}
 const cslot=c=>CH.mode!=='two'?(c===CH.human?0:1):(c>0?0:1);
-const cname=c=>CH.mode==='net'?(c===CH.human?t('me'):netOpp()):CH.mode==='cpu'?(c===CH.human?t('me'):t('cpu')):teamName(c>0?0:1);
+const cname=c=>CH.mode==='net'&&SES&&SES.net&&SES.net.du?duName(c>0?1:2):CH.mode==='net'?(c===CH.human?t('me'):netOpp()):CH.mode==='cpu'?(c===CH.human?t('me'):t('cpu')):teamName(c>0?0:1);
 const cpuTurn=()=>CH.mode==='cpu'&&!CH.res&&CE.turn!==CH.human;
 const onChess=()=>SES&&SES.type==='chess'&&$('#play').classList.contains('on');
 function chessMsg(){const r=CH.res;if(r){if(r.type==='mate')return CH.mode!=='two'?(r.winner===CH.human?t('mateYou'):CH.mode==='net'?t('mateWin',cname(r.winner)):t('mateCpu')):t('mateWin',cname(r.winner));return t(r.type)}
@@ -2051,7 +2058,7 @@ function soloEnd(outcome){if(!SES||!SES.solo||SES.ended)return;if(SES.race)retur
     ${slots.length?`<p class="muted">${esc(t('newSlot'))}: ${slots.map(s=>esc(t('slot_'+s[0]))).join(', ')}</p>`:''}
     ${news.length?`<div class="newit">${news.map(it=>`<span>${avatarSVG(Object.assign({},PR.eq,{[it[1]]:it[0]}),'av sm')}${esc(isEN()?it[4]:it[3])}</span>`).join('')}</div>`:''}
     <div class="row center"><button class="btn pri" id="soNext">${esc(outcome==='win'?t('soloNext',L+1):t('soloRetry'))}</button>${news.length?`<button class="btn" id="soCl">${esc(t('closet'))}</button>`:''}<button class="btn" id="soHouse">🏠</button><button class="btn" id="soOut">${esc(t('soloOut'))}</button></div></div>`;
-  setTimeout(()=>{if(SES&&SES.g===g){openDlg(html);$('#soNext').onclick=()=>{closeDlg();startGame(g,true)};$('#soOut').onclick=()=>{closeDlg();nav('lobby',g.id,true)};$('#soHouse').onclick=()=>{closeDlg();nav('house')};const c=$('#soCl');if(c)c.onclick=()=>{closeDlg();nav('me')}}},outcome==='win'?900:500)}
+  setTimeout(()=>{if(SES&&SES.g===g){openDlg(html);$('#soNext').onclick=()=>{closeDlg();startGame(g,true)};$('#soOut').onclick=()=>{closeDlg();nav('lobby',g.id,true)};$('#soHouse').onclick=()=>{closeDlg();nav('house',null,true)};const c=$('#soCl');if(c)c.onclick=()=>{closeDlg();nav('me')}}},outcome==='win'?900:500)}
 /* 각 게임이 쓰는 공통 도우미 */
 function lvOf(g,partyKey){return SES&&SES.solo?SES.lv:(S.lv[partyKey||g.id]||(g.lv10?3:5))}
 function lvPills(g,wrap,redo,ten){const k=g.id;if(ten){wrap.appendChild(optBox(t('levelN'),pills([1,2,3,4,5,6,7,8,9,10],S.lv[k]||3,v=>String(v),v=>{S.lv[k]=v;saveS();redo()})))}
@@ -2605,7 +2612,7 @@ MODES.janggi={
    const pk=v=>(!v||v==='rand')?rnd(JG_FM):v,my=S.jg.fm||JG_FM[0];let cf,hf;
    if(mode==='cpu'){const op=pk(S.jg.fm2||'rand');if(human>0){cf=my;hf=op}else{hf=my;cf=op}}else{cf=my;hf=(S.jg.fm2&&S.jg.fm2!=='rand')?S.jg.fm2:JG_FM[0]}
    if(SES.net){const rd=NET.rd||{},a=rd.fmH||JG_FM[0],b=rd.fmG||JG_FM[0];cf=rd.hs===1?a:b;hf=rd.hs===1?b:a}
-   JE.load(jgFen(cf,hf)+' w');JG={mode,human,flip:mode==='cpu'&&human<0,sel:null,tg:null,last:null,busy:false,res:null,token:0,lv:solo?aiDiff(SES.lv):(S.lv.janggi||3),note:''};if(SES.net){JG.mode='net';JG.human=SES.net.seat===1?1:-1;JG.flip=JG.human<0}SES.rec=SES.rec||[0,0]},
+   JE.load(jgFen(cf,hf)+' w');JG={mode,human,flip:mode==='cpu'&&human<0,sel:null,tg:null,last:null,busy:false,res:null,token:0,lv:solo?aiDiff(SES.lv):(S.lv.janggi||3),note:''};if(SES.net){JG.mode='net';JG.human=SES.net.seat===1?1:SES.net.seat===2?-1:0;JG.flip=JG.human<0}SES.rec=SES.rec||[0,0]},
  show(){jgShow()}};
 const SES_solo=()=>isSolo()&&true;
 const JG_FM=['마상상마','마상마상','상마상마','상마마상'];
@@ -2613,7 +2620,7 @@ const jgFmLab=v=>v==='rand'?t('jgRand'):isEN()?v.replace(/마/g,'馬').replace(/
 /* 상차림 → 시작 배치. 초는 아래쪽에서 보는 왼쪽부터, 한은 위쪽에서 자기 쪽으로 보는 왼쪽부터 */
 function jgFen(cf,hf){const m={'마':'h','상':'e'},c=[...cf].map(x=>m[x].toUpperCase()),h=[...hf].map(x=>m[x]);
   return 'r'+h[3]+h[2]+'a1a'+h[1]+h[0]+'r/4k4/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/4K4/R'+c[0]+c[1]+'A1A'+c[2]+c[3]+'R'}
-const jgName=c=>JG.mode==='net'?(c===JG.human?t('me'):netOpp()):JG.mode==='cpu'?(c===JG.human?t('me'):t('cpu')):teamName(c>0?0:1);
+const jgName=c=>JG.mode==='net'&&SES&&SES.net&&SES.net.du?duName(c>0?1:2):JG.mode==='net'?(c===JG.human?t('me'):netOpp()):JG.mode==='cpu'?(c===JG.human?t('me'):t('cpu')):teamName(c>0?0:1);
 const jgCpu=()=>JG.mode==='cpu'&&!JG.res&&JE.turn!==JG.human;
 function jgMsg(){const r=JG.res;if(r){if(r.type==='mate')return JG.mode!=='two'?(r.winner===JG.human?t('jgWinMe'):JG.mode==='net'?t('jgWin',jgName(r.winner)):t('jgWinCpu')):t('jgWin',jgName(r.winner));return r.winner?t('jgLimitWin',jgName(r.winner)):t('jgDraw')}
   if(JG.busy)return t('thinking');return (JG.note?JG.note+' ':'')+(JE.inCheck()?t('jgCheck')+' ':'')+(JG.mode!=='two'&&JE.turn===JG.human?t('yourTurn'):t('turn',jgName(JE.turn)))}
@@ -4887,7 +4894,7 @@ MODES.othello={lobby(g,wrap,redo){if(isSolo())return;
   init(){SES.rec=SES.rec||[0,0];const b=Array(64).fill(0);b[27]=b[36]=2;b[28]=b[35]=1;
     OT={b,turn:1,mode:SES.net?'net':SES.solo?'cpu':S.ot.mode,human:SES.net?SES.net.seat:S.ot.first==='me'?1:2,over:false,busy:false,hist:[],last:-1,flip:[],L:otLv()}},
   show(){otShow();otCpu()}};
-const otName=c=>OT.mode==='net'?(c===OT.human?t('me'):netOpp()):OT.mode==='cpu'?(c===OT.human?t('me'):t('cpu')):teamName(c-1);
+const otName=c=>OT.mode==='net'&&SES&&SES.net&&SES.net.du?duName(c):OT.mode==='net'?(c===OT.human?t('me'):netOpp()):OT.mode==='cpu'?(c===OT.human?t('me'):t('cpu')):teamName(c-1);
 function otBoard(){const C=64,M=22,W=C*8+M*2,mine=OT.mode==='two'||(OT.turn===OT.human&&(OT.mode!=='net'||netReady())),ms=!OT.over&&!OT.busy&&mine?otMoves(OT.b,OT.turn):[];
   let s=`<defs><radialGradient id="otFelt" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#2fae6a"/><stop offset="1" stop-color="#14794a"/></radialGradient>
 <radialGradient id="otB" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#6a6f7c"/><stop offset=".45" stop-color="#25272f"/><stop offset="1" stop-color="#08090c"/></radialGradient>
@@ -4951,7 +4958,7 @@ MODES.c4={lobby(g,wrap,redo){if(isSolo())return;
       wrap.appendChild(optBox(t('first'),pills(['me','cpu'],S.c4.first,v=>v==='me'?t('meFirst'):t('cpuFirst'),v=>{S.c4.first=v;saveS();redo()})))}},
   init(){SES.rec=SES.rec||[0,0];C4={b:Array(C4C*C4R).fill(0),turn:1,mode:SES.net?'net':SES.solo?'cpu':S.c4.mode,human:SES.net?SES.net.seat:S.c4.first==='me'?1:2,over:false,busy:false,hist:[],last:-1,win:null,drop:-1,L:c4Lv()}},
   show(){c4Show();c4Cpu()}};
-const c4Name=c=>C4.mode==='net'?(c===C4.human?t('me'):netOpp()):C4.mode==='cpu'?(c===C4.human?t('me'):t('cpu')):teamName(c-1);
+const c4Name=c=>C4.mode==='net'&&SES&&SES.net&&SES.net.du?duName(c):C4.mode==='net'?(c===C4.human?t('me'):netOpp()):C4.mode==='cpu'?(c===C4.human?t('me'):t('cpu')):teamName(c-1);
 const C4COL=['','#ff4d5e','#ffcc33'];
 function c4Board(){const S0=76,M=14,W=S0*C4C+M*2,H=S0*C4R+M*2+40;let holes='',discs='';
   for(let i=0;i<C4C*C4R;i++){const r=(i/C4C)|0,c=i%C4C,x=M+c*S0+S0/2,y=40+M+r*S0+S0/2;holes+=`<circle cx="${x}" cy="${y}" r="${S0*.39}" fill="#000"/>`;
@@ -5016,7 +5023,7 @@ MODES.ttt={lobby(g,wrap,redo){ttRuleBox(wrap,redo);if(isSolo())return;
   init(){SES.rec=SES.rec||[0,0];const mode=SES.net?'net':SES.solo?'cpu':S.ttt.mode;
     TT={b:Array(9).fill(0),q:{1:[],2:[]},turn:1,vanish:SES.net?(NET.rd&&NET.rd.tr==='vanish'):S.ttt.rule==='vanish',mode,human:SES.net?SES.net.seat:mode==='two'?1:(S.ttt.first==='me'?1:2),over:false,win:null,busy:false,hist:[],last:-1,gone:-1,goneP:0,moves:0,L:ttLv()}},
   show(){ttShow();ttCpu()}};
-const ttName=p=>TT.mode==='net'?(p===TT.human?t('me'):netOpp()):TT.mode==='cpu'?(p===TT.human?t('me'):t('cpu')):teamName(p-1);
+const ttName=p=>TT.mode==='net'&&SES&&SES.net&&SES.net.du?duName(p):TT.mode==='net'?(p===TT.human?t('me'):netOpp()):TT.mode==='cpu'?(p===TT.human?t('me'):t('cpu')):teamName(p-1);
 const TTCOL=['','#2f7bff','#ff4d8d'];
 function ttMark(p,i,cls){const r=(i/3)|0,c=i%3,x=c*100+50,y=r*100+50;
   if(p===1)return `<circle class="${cls}" cx="${x}" cy="${y}" r="30" fill="none" stroke="${TTCOL[1]}" stroke-width="13" stroke-linecap="round"/>`;
@@ -5165,7 +5172,7 @@ function friendsView(){const sc=$('#lobby');const keep=document.activeElement&&d
     if(mut===false){mk(dec?'🧹':'✖️',dec?t('frClean'):t('frCancelReq'),'',async()=>{await netCancelReq(fid);toast(dec?t('frCleaned'):t('frCanceled'));friendsView()});row.appendChild(btns);list.appendChild(row);return}
     mk('💬',t('frChat'),'',()=>nav('chat',fid),ur);mk('🏠',t('frVisit'),'',()=>nav('visit',fid));
     const can=on&&mut!==false;const playLab=s.r?t('frJoin'):(g&&NET_GAMES.includes(g.id)?t('frChallenge'):t('frPlay'));
-    const pb=mk(s.r?'🚪':'🎮',playLab,(can?'go':'')+(can&&s.r?' join':''),()=>{if(!can)return toast(mut===false?t('frPending'):t('frNotOn',netName(p)));if(s.r)return netJoin(s.r);if(g&&NET_GAMES.includes(g.id))return netHost(g.id,fid);netPickGame(fid)});
+    const pb=mk(s.r?'🚪':'🎮',playLab,(can?'go':'')+(can&&s.r?' join':''),()=>{if(!can)return toast(mut===false?t('frPending'):t('frNotOn',netName(p)));if(s.r)return netJoin(s.r);if(g&&NET_GAMES.includes(g.id)&&MPGB['d_'+g.id])return mpCreate('d_'+g.id,[fid]);netPickGame(fid)});
     mk('⋯','','',()=>netFriendMenu(fid));row.appendChild(btns);list.appendChild(row)});
   wrap.appendChild(list);
   const par=el('div','card frcard frpar');par.innerHTML=`<h3>👪 ${esc(t('frParent'))}</h3><p class="muted">${esc(t('frSafe'))}</p>`;const rowp=el('div','row');
@@ -5287,7 +5294,7 @@ function netLaunch(rid,host,rd){netLeave(true);try{localStorage.setItem('kk_lroo
   netInitGame();NET.dcl=null;NET.unRoom=[DB.on('rooms/'+rid,v=>netRoomUpd(v)),DB.added('rooms/'+rid+'/mv',(k,m)=>netMove(k,m))];
   if(host&&rd.to&&!rd.gu)NET.unRoom.push(DB.on('rooms/'+rid+'_'+rd.to,v=>{if(v&&v.dc&&!NET.dcl&&NET.room===rid){NET.dcl=rd.to;toast(t('invDeclined',netName(NET.prof[rd.to]||v)));buzz();if($('#play').classList.contains('on'))netDecorate()}}));netStatus(true);nav('play',g.id)}
 function netInitGame(){const m=SES.g.mode;if(m==='chess')chessNew();else if(m==='omok')omokNew();else MODES[m].init()}
-const netReady=()=>!!(NET.rd&&NET.rd.gu&&NET.rd.st==='play'&&!NET.rd.lf);
+const netReady=()=>SES&&SES.net&&SES.net.du?duReady():!!(NET.rd&&NET.rd.gu&&NET.rd.st==='play'&&!NET.rd.lf);
 function netOpp(){const r=NET.rd||{};return SES&&SES.net&&SES.net.host?(r.gn||t('friend')):(r.hn||t('friend'))}
 function netRoomUpd(v){if(!SES||!SES.net||!NET.room)return;if(!v){NET.rd=Object.assign({},NET.rd,{lf:'x'});return netDecorate()}const old=NET.rd||{};NET.rd=v;
   if(SES.net.host&&v.gu&&v.st==='wait'){DB.update('rooms/'+NET.room,{st:'play'});return}
@@ -5295,7 +5302,7 @@ function netRoomUpd(v){if(!SES||!SES.net||!NET.room)return;if(!v){NET.rd=Object.
   if((v.round||0)!==(old.round||0)){NET.applied=new Set();SES.net.seat=SES.net.host?v.hs:3-v.hs;SES.ended=false;netInitGame();if($('#play').classList.contains('on'))resume();toast(t('netRematch'));return}
   if(v.lf&&v.lf!==NET.uid&&!old.lf){buzz();toast(t('netLeft',netOpp()))}
   if($('#play').classList.contains('on'))netDecorate()}
-function netSend(mv){if(!SES||!SES.net||!NET.room)return;const k=DB.key('rooms/'+NET.room+'/mv');NET.applied.add(k);DB.set('rooms/'+NET.room+'/mv/'+k,{s:SES.net.seat,m:mv,r:NET.rd.round||0}).catch(e=>{console.warn(e);toast(t('frFail'))})}
+function netSend(mv){if(SES&&SES.net&&SES.net.du)return duSend(mv);if(!SES||!SES.net||!NET.room)return;const k=DB.key('rooms/'+NET.room+'/mv');NET.applied.add(k);DB.set('rooms/'+NET.room+'/mv/'+k,{s:SES.net.seat,m:mv,r:NET.rd.round||0}).catch(e=>{console.warn(e);toast(t('frFail'))})}
 function netMove(k,m){if(NET.applied.has(k))return;NET.applied.add(k);if(!m||!SES||!SES.net||(m.r||0)!==(NET.rd.round||0)||m.s===SES.net.seat)return;const mv=m.m,mode=SES.g.mode,onP=$('#play').classList.contains('on');
   try{if(mode==='chess'){const x=CE.legal().find(q=>q.f===mv.f&&q.t===mv.t&&((q.pr||0)===(mv.pr||0)));if(x){CH.remote=true;chessDo(x);CH.remote=false}}
     else if(mode==='janggi'){const x=JE.legal().find(q=>q.f===mv.f&&q.t===mv.t);if(x){JG.remote=true;jgDo(x);JG.remote=false}}
@@ -5312,10 +5319,10 @@ function netLeave(silent){if(!NET.room)return;const rid=NET.room,rd=NET.rd||{};(
   else DB.update('rooms/'+rid,{lf:NET.uid}).catch(()=>{});
   try{localStorage.removeItem('kk_lroom')}catch(e){}
   if(SES&&SES.net)SES.net=null;NET.rd=null;netStatus()}
-function netDecorate(){const P=$('#play');if(!P||!SES||!SES.net)return;{const tot=(SES.rec[0]||0)+(SES.rec[1]||0);if(SES._rw==null||tot<SES._rw)SES._rw=tot;else if(tot>SES._rw){SES._rw=tot;grpReward(12,4)}}P.querySelectorAll('.netov,.netbar').forEach(x=>x.remove());const bar=el('div','netbar',`🌐 ${esc(t('netVs',netOpp()))}${netReady()?'':' · '+esc(t('netWait'))}`);P.insertBefore(bar,P.children[1]||null);
+function netDecorate(){const P=$('#play');if(!P||!SES||!SES.net)return;if(SES.net.du)return duDecorate(P);{const tot=(SES.rec[0]||0)+(SES.rec[1]||0);if(SES._rw==null||tot<SES._rw)SES._rw=tot;else if(tot>SES._rw){SES._rw=tot;grpReward(12,4)}}P.querySelectorAll('.netov,.netbar').forEach(x=>x.remove());const bar=el('div','netbar',`🌐 ${esc(t('netVs',netOpp()))}${netReady()?'':' · '+esc(t('netWait'))}`);P.insertBefore(bar,P.children[1]||null);
   const rd=NET.rd||{};if(rd.lf&&rd.lf!==NET.uid){const o=el('div','netov',`<div class="card"><h3>👋 ${esc(t('netLeft',netOpp()))}</h3></div>`);const b=el('button','btn pri',esc(t('back')));b.onclick=()=>nav('friends');o.firstChild.appendChild(b);P.appendChild(o);return}
   if(!rd.gu){const o=el('div','netov',NET.dcl?`<div class="card"><div class="netspin">😢</div><h3>${esc(t('invDeclined',netName(NET.prof[NET.dcl])))}</h3><p class="muted">${esc(t('invDeclinedTip'))}</p></div>`:`<div class="card"><div class="netspin">⏳</div><h3>${esc(t('netWaitFor',rd.to?netName(NET.prof[rd.to]):t('friend')))}</h3><p class="muted">${esc(t('netWaitTx'))}</p></div>`);const b=el('button','btn',esc(t('cancel')));b.onclick=()=>{pop();netLeave();nav('friends')};o.firstChild.appendChild(b);P.appendChild(o)}}
-function netRestartBtn(over){if(!over){toast(t('netNotOver'));return}netRematch()}
+function netRestartBtn(over){if(SES&&SES.net&&SES.net.du)return;if(!over){toast(t('netNotOver'));return}netRematch()}
 /* 초대 받으면 바로 물어봐요 */
 function netInvitePop(){if(NET.st!=='on')return;if(MP||(SES&&SES.net&&$('#play').classList.contains('on')))return;
   const now=Date.now(),L=Object.entries(NET.inv||{}).filter(([f,v])=>v&&v.at&&now-v.at<15*60000&&GBY[v.g]).sort((a,b)=>b[1].at-a[1].at);
@@ -5454,7 +5461,7 @@ function mpHW(up){if(!MP||!MP.host)return;MP.wrote=MP.key;DB.update('rooms/'+MP.
 function mpMine(up){if(!MP)return Promise.resolve();return DB.update(mpNodeP(MP.pid,NET.uid),up).catch(e=>console.warn(e))}
 function mpTick(){if(!MP||!MP.hub||MP.gone)return;const H=MP.hub,E=MPE[mpG(H.g).e];if(!E||H.st!=='play')return;const now=performance.now();
   if(MP.host&&E.host&&MP.wrote!==MP.key)E.host(H,now-MP.hphT);if(E.tick)E.tick(H,now-MP.phT)}
-const MP_CLR={qs:null,qi:null,ph:null,ans:null,gain:null,sc:null,calls:null,ord:null,ti:null,win:null,cat:null,w:null,lr:null,vt:null,gs:null,ch:null,out:null,goal:null,T:null,all:null,rl:null};
+const MP_CLR={qs:null,qi:null,ph:null,ans:null,gain:null,sc:null,calls:null,ord:null,ti:null,win:null,cat:null,w:null,lr:null,vt:null,gs:null,ch:null,out:null,goal:null,T:null,all:null,rl:null,x:null};
 function mpSetGame(id){if(!MP||!MP.host)return;mpHW(Object.assign({},MP_CLR,{g:id,st:'wait'}))}
 function mpStart(){if(!MP||!MP.host)return;const H=MP.hub,mg=mpG(H.g),E=MPE[mg.e];const n=mpPl().length;if(n<mg.min)return toast(mg.e==='liar'?t('lrNeed3'):t('mpNeed',mg.min-n));if(n>(mg.max||MP_MAX))return toast(t('mpTooMany',mg.max));
   const up=Object.assign({},E.start(H,mg));up.st='play';up.rd=(H.rd||0)+1;MP.my=null;mpHW(up)}
@@ -5517,7 +5524,7 @@ function mpRoomsBox(box){if(NET.st!=='on')return;const now=Date.now(),R=new Map(
       const host=netName(NET.prof[rd.h]||{n:rd.hn});const st=rd.st==='wait'||(!mp&&!rd.gu)?t('mpWaiting'):t('mpPlaying');
       const row=el('div','mpr2'+(o.inv?' inv':''),`<span class="mpr2ic">${mp&&mg?mg.ic:g.ic}</span><div class="mpr2t"><b>${esc(mp&&mg?mpName(mg):msGN(g.id))}</b><small>👑 ${esc(t('mpRoomOf',host))} · 👫 ${cnt}/${max} · ${esc(st)}</small>${o.inv?`<small class="mpr2i">📨 ${esc(t('mpInvitedMe'))}</small>`:''}</div>`);
       const go=el('button','btn sm '+(full||!okHost?'':'pri'),esc(full?t('mpFull'):!okHost?t('mpOnlyHostF'):t('mpEnter')));go.disabled=full||!okHost;go.onclick=()=>{pop();netJoin(r)};row.appendChild(go);
-      if(o.inv){const no=el('button','btn sm',esc(t('invDecline')));no.onclick=()=>{pop();netDecline(o.inv[0],o.inv[1]);friendsView()};row.appendChild(no)}
+      if(o.inv){const no=el('button','btn sm',esc(t('invDecline')));no.onclick=()=>{pop();netDecline(o.inv[0],o.inv[1]);if(history.state&&history.state.v==='friends')friendsView();else row.remove()};row.appendChild(no)}
       list.appendChild(row);n++}
     if(!n)list.innerHTML=`<p class="muted">${esc(t('mpNoRooms'))}</p>`})}
 /* 1:1 게임: 같이 할 친구 한 명 고르기 */
@@ -6016,7 +6023,7 @@ function heroCard(){const li=lvInfo(),nx=heroNextEvo(),c=el('div','kkhero'),fr=l
   <div class="khin"><div class="khtop${isEN()?' en':''}"><small>${esc(heroGreet())}</small><span class="khmini"></span></div><b class="khnm">${esc(PR.name||t('myChar'))}</b>
    <div class="khlv"><span>Lv.${li.l}</span><i><s style="width:${Math.round(li.cur/li.need*100)}%"></s></i>${fr?`<em class="khfrc f-${fr[1]}" title="${esc(t('frameNow',fr[isEN()?3:2]))}">${esc(fr[isEN()?3:2])}</em>`:''}</div>
    <div class="khrow"><span class="khcoin">🪙 ${fmtCoin(PR.coins||0)}</span>${nx?`<span class="khevo" title="${esc(t('heroEvo',nx[1],isEN()?nx[3]:nx[2]))}">✨ ${esc(t('heroEvo2',nx[1],isEN()?nx[3]:nx[2]))}</span>`:''}</div></div>
-  <div class="khq"></div>`;
+  <div class="khq"></div><div class="khgo"></div>`;try{quickRow(c.querySelector('.khgo'))}catch(e){console.warn(e)}
   const st=c.querySelector('.khst'),ch=c.querySelector('.khch'),bub=c.querySelector('.khbub');
   if(!(window.KK3D&&KK3D.ok&&KK3D.live)&&formOf(PR.eq)!=='bean')c.classList.add('nok3');
   if(window.KK3D&&KK3D.ok&&KK3D.live){ch.classList.add('lv3');setTimeout(()=>{if(document.body.contains(ch)){ch.innerHTML='';KK3D.live(ch,PR.eq.bg?PR.eq:Object.assign({},PR.eq,{bg:'none'}),PR.gender,formOf(PR.eq))}},0)}
@@ -6475,8 +6482,9 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){addEventL
   const hadSW=!!navigator.serviceWorker.controller;let swNew=false;const swApply=()=>{if(swNew&&!swApply.done&&(!history.state||!history.state.v||history.state.v==='home')&&!$('#ov').classList.contains('on')){swApply.done=1;location.reload()}};
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadSW)return;swNew=true;swApply()});addEventListener('popstate',()=>setTimeout(swApply,300))}
 </script>
-<script src="kk-ui.js?v=37"></script>
-<script src="kk-games.js?v=37"></script>
+<script src="kk-ui.js?v=38"></script>
+<script src="kk-games.js?v=38"></script>
+<script src="kk-mp.js?v=38"></script>
 <script>route(history.state||{v:'home'});</script>
 </body>
 </html>
