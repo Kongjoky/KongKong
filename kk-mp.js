@@ -2,7 +2,7 @@
 Object.assign(T.ko,{tgT:'친구랑 같이 놀기',tgS:'각자 폰으로 최대 6명까지',tgMake:'방 만들기',tgOpen:'열린 방',tgNone:'열린 방이 없어요. 방을 만들어 친구를 불러 보세요!',tgOn:n=>`접속 중 ${n}명`,tgOff:'친구를 추가하면 같이 놀 수 있어요',tgStart:'같이 놀기 시작',tgStartS:'친구와 방을 만들어 여러 게임을 함께 해요',tgAdd:'친구 추가',tgConn:'연결하는 중…',tgRetry:'다시 연결',tgCall:'부르기',tgWith:'친구랑 같이 하기',msMini:n=>`미션 ${n}/3`,spinM:'행운 룰렛',
  pkAll:'전체',pkParty:'파티',pkBoard:'보드',pkScore:'점수 대결',pkPuzzle:'퍼즐 대결',pkQuiz:'퀴즈',pkRand:'아무거나!',pkN:n=>`${n}가지 게임`,
  mpRule_duel:'두 명이 두고 나머지는 구경해요. 이긴 사람이 계속 두는 도장깨기!',mpRule_score:'같은 시간 동안 누가 점수를 가장 많이 낼까요?',mpRule_nunchi:'차례 없이 눈치껏 숫자를 외쳐요. 동시에 외치거나 마지막까지 남으면 걸려요!',mpRule_zero:'엄지를 몇 개 들지 고르고, 차례인 사람이 전체 엄지 수를 맞혀요. 두 손을 먼저 빼면 승리!',mpRule_bomb:'문제를 맞혀야 폭탄을 넘길 수 있어요. 내 손에서 터지면 걸려요!',mpRule_chair:'음악이 멈추면 재빨리 의자에 앉아요. 가장 늦은 사람이 나가요',mpRule_coin:'앞면일까 뒷면일까? 끝까지 맞히는 사람이 승리!',mpRule_balloon:'한 번에 1~3번 바람을 넣어요. 터뜨린 사람이 걸려요!',mpRule_ladder:'모두 같은 사다리를 타요. 누가 뽑힐까요?',mpRule_show:'한 사람이 설명하고 나머지가 맞혀요. 같은 곳에 있거나 영상 통화할 때 좋아요',
- duVs:(a,b)=>`${a} 대 ${b}`,duWatch:'구경 중',duMine:'내 차례예요!',duTurn:n=>`${n} 차례`,duGive:'기권',duGiveQ:'정말 기권할까요?',duWin:n=>`${n}이(가) 이겼어요!`,duDraw:'비겼어요!',duNext:(a,b)=>`다음 판: ${a} 대 ${b}`,duTime:'한 수 제한 시간',duSec:n=>`${n}초`,duOut:n=>`${n}의 시간이 끝났어요`,duLeft:n=>`${n}이(가) 나갔어요`,duGave:n=>`${n}이(가) 기권했어요`,duWinN:n=>`${n}승`,duAgain:'다음 판',duRule:'틱택토 규칙',
+ duVs:(a,b)=>`${a} 대 ${b}`,duWatch:'구경 중',duMine:'내 차례예요!',duTurn:n=>`${n} 차례`,duGive:'기권',duGiveQ:'정말 기권할까요?',duWin:n=>`${n}이(가) 이겼어요!`,duDraw:'비겼어요!',duNext:(a,b)=>`다음 판: ${a} 대 ${b}`,duTime:'한 수 제한 시간',duSec:n=>n===60?'1분':n===120?'2분':`${n}초`,duOut:n=>`${n}의 시간이 끝났어요`,duLeft:n=>`${n}이(가) 나갔어요`,duGave:n=>`${n}이(가) 기권했어요`,duWinN:n=>`${n}승`,duAgain:'다음 판',duRule:'틱택토 규칙',
  scTime:'시간',scSec:n=>`${n}초`,scWait:'다른 친구들을 기다리는 중…',scMine:n=>`내 점수 ${n}`,scLeft:'남은 시간',
  pgRound:n=>`${n}판`,pgRounds:'몇 판',pgReady:'준비!',pgLost:n=>`${n}이(가) 걸렸어요!`,pgOut:n=>`${n} 탈락!`,pgWin:n=>`${n}이(가) 이겼어요!`,pgMe:'나',pgNobody:'모두 통과!',pgSec:n=>`${n}초`,
  nuGo:'눈치 게임 시작!',nuSaid:n=>`${n}번 외쳤어요`,nuSame:'동시에 외쳤어요!',nuLast:'마지막까지 남았어요!',nuTime:'아무도 안 외쳤어요!',nuTip:'다음 숫자를 외치려면 눌러요',
@@ -13,10 +13,12 @@ Object.assign(T.ko,{tgT:'친구랑 같이 놀기',tgS:'각자 폰으로 최대 6
  baMy:'내 차례! 몇 번 불까요?',baTurn:n=>`${n}이(가) 바람을 넣어요`,baP:n=>`${n}번`,baBoom:'펑! 풍선이 터졌어요',
  laGo:'사다리 출발!',laMode:'무엇을 정할까요?',laM_order:'순서',laM_win:'당첨 1명',laM_pen:'벌칙 1명',laRes:'사다리 결과',laPrize:'당첨!',laBlank:'꽝',laPen:'벌칙!',laPass:'통과',laAgain:'다시 타기',laRank:n=>`${n}등`,
  shYou:'내가 설명할 차례예요',shYouS:'친구들에게 화면이 안 보이게 들어요',shTurn:n=>`${n}이(가) 설명해요`,shAct:'말없이 몸짓으로만!',shShout:'소리 내지 말고 입 모양으로만!',shPass:'패스',shWho:'맞힌 친구를 눌러요',shGot:n=>`${n} 정답!`,shCnt:n=>`맞힌 개수 ${n}`,shTime:'한 사람 시간',shRes:(n,k)=>`${n}: ${k}개 성공`});
+Object.assign(T.ko,{jgMv:p=>`${p} 이동`,jgMvCap:(p,c)=>`${p} 이동 · ${c} 잡음`,fmQ:'진형을 골라요',fmCho:'나는 초(초록) · 먼저 둬요',fmHan:'나는 한(빨강) · 나중에 둬요',fmOk:'이 진형으로 할게요',fmWait:'상대가 고르는 중이에요',fmWatch:'두 사람이 진형을 고르고 있어요',fmIng:'고르는 중…',fmDone:'골랐어요 ✓'});
+Object.assign(T.en,{jgMv:p=>`moved ${p}`,jgMvCap:(p,c)=>`${p} took ${c}`,fmQ:'Pick your setup',fmCho:'You are Cho (green), moving first',fmHan:'You are Han (red), moving second',fmOk:'Use this setup',fmWait:'Waiting for your opponent',fmWatch:'Both players are picking a setup',fmIng:'Picking…',fmDone:'Ready ✓'});
 Object.assign(T.en,{tgT:'Play together',tgS:'Up to 6 friends, each on their own phone',tgMake:'Create room',tgOpen:'Rooms',tgNone:'No open rooms yet. Create one and call your friends!',tgOn:n=>`${n} online`,tgOff:'Add friends to play together',tgStart:'Play together',tgStartS:'Create a room and play lots of games with friends',tgAdd:'Add friends',tgConn:'Connecting…',tgRetry:'Reconnect',tgCall:'Call',tgWith:'Play with friends',msMini:n=>`Goals ${n}/3`,spinM:'Spin',
  pkAll:'All',pkParty:'Party',pkBoard:'Board',pkScore:'Score battle',pkPuzzle:'Puzzle race',pkQuiz:'Quiz',pkRand:'Random!',pkN:n=>`${n} games`,
  mpRule_duel:'Two play, the rest watch. The winner stays on!',mpRule_score:'Who can score the most in the same time?',mpRule_nunchi:'No turns: call the next number when you dare. Same time or last one standing loses!',mpRule_zero:'Pick how many thumbs to raise. The caller guesses the total. Drop both hands first to win!',mpRule_bomb:'Answer the question to pass the bomb. Do not be holding it when it blows!',mpRule_chair:'Grab a chair as soon as the music stops. The slowest is out',mpRule_coin:'Heads or tails? The last one guessing right wins!',mpRule_balloon:'Pump 1 to 3 times each turn. Whoever pops it loses!',mpRule_ladder:'Everyone rides the same ladder. Who gets picked?',mpRule_show:'One explains, the others guess. Best in the same room or on a video call',
- duVs:(a,b)=>`${a} vs ${b}`,duWatch:'Watching',duMine:'Your turn!',duTurn:n=>`${n}'s turn`,duGive:'Resign',duGiveQ:'Resign this game?',duWin:n=>`${n} wins!`,duDraw:"It's a draw!",duNext:(a,b)=>`Next: ${a} vs ${b}`,duTime:'Time per move',duSec:n=>`${n}s`,duOut:n=>`${n} ran out of time`,duLeft:n=>`${n} left`,duGave:n=>`${n} resigned`,duWinN:n=>`${n} win${n===1?'':'s'}`,duAgain:'Next game',duRule:'Tic-tac-toe rules',
+ duVs:(a,b)=>`${a} vs ${b}`,duWatch:'Watching',duMine:'Your turn!',duTurn:n=>`${n}'s turn`,duGive:'Resign',duGiveQ:'Resign this game?',duWin:n=>`${n} wins!`,duDraw:"It's a draw!",duNext:(a,b)=>`Next: ${a} vs ${b}`,duTime:'Time per move',duSec:n=>n===60?'1 min':n===120?'2 min':`${n}s`,duOut:n=>`${n} ran out of time`,duLeft:n=>`${n} left`,duGave:n=>`${n} resigned`,duWinN:n=>`${n} win${n===1?'':'s'}`,duAgain:'Next game',duRule:'Tic-tac-toe rules',
  scTime:'Time',scSec:n=>`${n}s`,scWait:'Waiting for the others…',scMine:n=>`My score ${n}`,scLeft:'Time left',
  pgRound:n=>`Round ${n}`,pgRounds:'Rounds',pgReady:'Ready!',pgLost:n=>`${n} got caught!`,pgOut:n=>`${n} is out!`,pgWin:n=>`${n} wins!`,pgMe:'Me',pgNobody:'Everyone is safe!',pgSec:n=>`${n}s`,
  nuGo:'Here we go!',nuSaid:n=>`You called ${n}`,nuSame:'Called at the same time!',nuLast:'Last one left!',nuTime:'Nobody called!',nuTip:'Tap to call the next number',
@@ -121,7 +123,7 @@ const duOn=()=>!!(DU&&SES&&SES.net&&SES.net.du&&MP&&history.state&&history.state
 function duStop(){if(!DU)return;DU=null;if(SES&&SES.net&&SES.net.du){SES=null;NET.rd=null}}
 function duStart(H,mg){const x=H.x||{},g=GBY[mg.rg],me=NET.uid,seat=me===x.p1?1:me===x.p2?2:0;
   if(!DU||DU.rd!==H.rd||DU.g!==mg.rg){DU={rd:H.rd,g:mg.rg,p:{1:x.p1,2:x.p2},n:{1:0,2:0},mine:[],seat,last:performance.now(),end:null,T:x.T||60};
-    SES={g,type:g.mode,solo:false,mp:1,rec:[0,0],lv:5,net:{rid:'mp',host:true,seat,du:1}};NET.rd={hs:1,gu:1,st:'play',fmH:x.fm,fmG:x.fm,tr:x.tr,round:0};DUE[g.mode].init();if(g.mode==='chess'&&!seat)CH.flip=false;
+    SES={g,type:g.mode,solo:false,mp:1,rec:[0,0],lv:5,net:{rid:'mp',host:true,seat,du:1}};NET.rd={hs:1,gu:1,st:'play',fmH:x.f1||x.fm,fmG:x.f2||x.fm,tr:x.tr,round:0};DUE[g.mode].init();if(g.mode==='chess'&&!seat)CH.flip=false;
     if(seat){mpMine({du:{r:H.rd,m:['-']}});if(seat===1)setTimeout(()=>{if(duOn()&&DU.rd===H.rd)toast(t('duMine'))},300)}ding()}
   DUE[DU.g].show();duSync()}
 function duList(s){const u=DU.p[s];if(s===DU.seat)return DU.mine;const d=MP.nodes[u]&&MP.nodes[u].du;return d&&d.r===DU.rd&&d.m?Object.values(d.m).filter(v=>v!=='-'):[]}
@@ -129,10 +131,24 @@ function duSend(mv){if(!DU||!DU.seat)return;const e=duEnc(DU.g,mv);DU.mine.push(
 function duSync(){if(!DU||!SES||!SES.net||!SES.net.du)return;const E=DUE[DU.g];let ch=0,g=0;while(g++<600&&!E.over()){const s=E.turn(),L=duList(s);if(L.length<=DU.n[s])break;const v=L[DU.n[s]++];if(E.play(v)){ch++;DU.last=performance.now()}}
   if(ch&&duOn()&&MP.hub.st==='play'){E.show();if(E.turn()===DU.seat&&!E.over())hap(20)}}
 function duLeft(){return Math.max(0,DU.T-(performance.now()-DU.last)/1000)}
-function duDecorate(P){if(!P||!DU)return;P.querySelectorAll('.dubar,.netbar,.netov').forEach(x=>x.remove());const E=DUE[DU.g],ov=E.over(),s=ov?0:E.turn(),pl=(MP&&MP.hub&&MP.hub.pl)||{},side=k=>`<div class="dus${s===k?' on':''}${DU.p[k]===NET.uid?' me':''}">${mpAv(uP(DU.p[k]))}<b>${esc(duName(k))}</b></div>`;
+function duDecorate(P){if(!P||!DU)return;P.querySelectorAll('.dubar,.netbar,.netov').forEach(x=>x.remove());const E=DUE[DU.g],ov=E.over(),s=ov?0:E.turn(),pl=(MP&&MP.hub&&MP.hub.pl)||{},side=k=>`<div class="dus${s===k?' on':''}${DU.p[k]===NET.uid?' me':''}">${s===k?'<i class="dut"><u></u></i>':''}${mpAv(uP(DU.p[k]))}<b>${esc(duName(k))}</b></div>`;
   const bar=el('div','dubar',`${side(1)}<div class="dum"><b>VS</b><small id="duT">${DU.seat?'':'👀 '+esc(t('duWatch'))}</small></div>${side(2)}`);P.insertBefore(bar,P.children[1]||null);
   const nb=P.querySelector('#cNew,#jNew')||[...P.querySelectorAll('.side .btn.pri')].pop();if(nb){if(DU.seat&&!ov){nb.textContent='🏳️ '+t('duGive');nb.classList.remove('pri');nb.onclick=async()=>{if(!(await askDlg(t('duGiveQ'),{yes:t('duGive')})))return;if(duReady())mpMine({du:{r:DU.rd,m:['-',...DU.mine],gv:1}})}}else nb.remove()}
   P.querySelectorAll('.side p.muted').forEach(p=>{if(p.textContent.startsWith(t('record')))p.remove()})}
+/* 장기: 시작하기 전에 두 사람이 각자 진형(상차림)을 골라요. 내 칸: fm {r:판, i:진형 번호} */
+const FM_T=30;
+function fmPick(H,u){const n=MP.nodes[u],a=n&&n.fm;return a&&a.r===H.rd&&JG_FM[a.i]?JG_FM[a.i]:null}
+function fmRow(fm,side){const ch=(S.jg.font==='kor'?JKOR:JHAN)[side],m={'상':2,'마':3},c=side===1?'#1d6b46':'#c62f3a',L=[4,m[fm[0]],m[fm[1]],1,-1,1,m[fm[2]],m[fm[3]],4];
+  return `<svg viewBox="0 0 360 44" class="fmsv">${L.map((k,i)=>{if(k<0)return '';const x=20+i*40,R=k===1?14:18,hot=k===2||k===3,o=[...Array(8)].map((_,j)=>{const a=Math.PI/8+j*Math.PI/4;return (x+R*Math.cos(a)).toFixed(1)+','+(22+R*Math.sin(a)).toFixed(1)}).join(' ');return `<g${hot?'':' opacity=".38"'}><polygon points="${o}" fill="#fdf7e7" stroke="${c}" stroke-width="${hot?2.6:1.6}"/><text x="${x}" y="${22+R*.36}" font-size="${R*1.02}" text-anchor="middle" fill="${c}" font-weight="800" font-family="'Noto Serif KR','Batang','Noto Sans KR',serif">${ch[k]}</text></g>`}).join('')}</svg>`}
+function fmShow(sc,H,mg){const x=H.x||{},me=NET.uid,side=me===x.p1?1:me===x.p2?2:0;sc.innerHTML='';sc.appendChild(topBar(mpName(mg),mg.ic));
+  sc.appendChild(el('div','fmst',`<div data-u="${esc(x.p1)}">${mpAv(uP(x.p1))}<b>${esc(uName(x.p1))}</b><small></small></div><em>VS</em><div data-u="${esc(x.p2)}">${mpAv(uP(x.p2))}<b>${esc(uName(x.p2))}</b><small></small></div>`));
+  const c=el('div','card fmc');sc.appendChild(c);
+  if(!side||fmPick(H,me)){c.classList.add('center');c.innerHTML=`<div class="pgbig">${side?'👍':'👀'}</div><h2 class="pgq">${esc(side?t('fmWait'):t('fmWatch'))}</h2>${side?`<div class="fmo on">${fmRow(fmPick(H,me),side)}</div>`:''}<p class="muted" id="fmT"></p>`;fmStat(H);return}
+  let i=Math.max(0,JG_FM.indexOf(S.jg.fm||JG_FM[0]));c.innerHTML=`<h2 class="pgq">${esc(t('fmQ'))}</h2><p class="muted center">${esc(t(side===1?'fmCho':'fmHan'))} · <b id="fmT"></b></p><div class="fml">${JG_FM.map((f,k)=>`<button type="button" class="fmo${k===i?' on':''}" data-i="${k}"><b>${esc(jgFmLab(f))}</b>${fmRow(f,side)}</button>`).join('')}</div><button class="btn pri big" type="button" id="fmOk">${esc(t('fmOk'))}</button>`;
+  c.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{i=+b.dataset.i;pop();c.querySelectorAll('[data-i]').forEach(y=>y.classList.toggle('on',y===b))});
+  $('#fmOk').onclick=()=>{pop();S.jg.fm=JG_FM[i];saveS();MP.nodes[me]=Object.assign({},MP.nodes[me],{fm:{r:H.rd,i}});mpMine({fm:{r:H.rd,i}});MP.key='';const t0=MP.phT;mpRender();MP.phT=t0};fmStat(H);ding();hap(30)}
+function fmStat(H){document.querySelectorAll('.fmst [data-u]').forEach(e=>{const ok=!!fmPick(H,e.dataset.u);e.classList.toggle('ok',ok);e.querySelector('small').textContent=t(ok?'fmDone':'fmIng')})}
+function fmTick(el_){const e=$('#fmT');if(!e)return;const l=Math.max(0,Math.ceil(FM_T-el_/1000));e.textContent='⏱ '+t('pgSec',l);e.classList.toggle('low',l<=5)}
 MPE.duel={ownEnd:1,
   opts(box){mpOpt(box,'duTime',[30,60,120],'du',v=>t('duSec',v));if(MP.hub.g==='d_ttt')ttRuleBox(box,()=>{MP.key='';mpRender()})},
   start(H,mg){const ids=mpPl(),pv=H.st==='end'&&H.x&&H.x.p1?H.x:null;let p1,p2,q;
@@ -140,15 +156,17 @@ MPE.duel={ownEnd:1,
       if(!q.length){p1=pv.p2;p2=pv.p1}else if(w){p1=q.shift();p2=w;if(inn(l))q.push(l)}else{p1=q.shift();p2=pv.p2;if(inn(pv.p1))q.push(pv.p1)}
       if(!inn(p1)||!inn(p2)||p1===p2)p1=null}
     if(!p1){const o=shuffle(ids);p1=o[0];p2=o[1];q=o.slice(2)}
-    return {x:{p1,p2,q,fm:S.jg.fm||JG_FM[0],tr:S.ttt.rule==='vanish'?'vanish':'classic',T:S.mp.du},sc:H.sc&&pv?H.sc:zeroSc()}},
-  key:H=>'duel|'+H.st+'|'+H.rd,
-  host(H,el_){if(H.st!=='play'||!DU||DU.rd!==H.rd)return;const x=H.x||{},pl=H.pl||{},E=DUE[DU.g],fin=(w,why)=>{const sc=Object.assign({},H.sc||{});if(w)sc[w]=(sc[w]||0)+1;mpHW({st:'end',x:Object.assign({},x,{win:w||'',why:why||''}),sc})};
+    return {x:{p1,p2,q,ph:mg.rg==='janggi'?'fm':null,fm:S.jg.fm||JG_FM[0],tr:S.ttt.rule==='vanish'?'vanish':'classic',T:S.mp.du},sc:H.sc&&pv?H.sc:zeroSc()}},
+  key:H=>'duel|'+H.st+'|'+H.rd+'|'+(H.st==='play'&&H.x&&H.x.ph||''),
+  host(H,el_){if(H.st==='play'&&H.x&&H.x.ph==='fm'){const x=H.x,pl=H.pl||{},a=fmPick(H,x.p1),b=fmPick(H,x.p2);if(!pl[x.p1]||!pl[x.p2])return mpHW({st:'end',x:Object.assign({},x,{ph:null,win:pl[x.p1]?x.p1:pl[x.p2]?x.p2:'',why:'l'+(pl[x.p1]?2:1)})});
+      if((a&&b)||el_>FM_T*1000+1200)mpHW({x:Object.assign({},x,{ph:'go',f1:a||x.fm,f2:b||x.fm})});return}
+    if(H.st!=='play'||!DU||DU.rd!==H.rd)return;const x=H.x||{},pl=H.pl||{},E=DUE[DU.g],fin=(w,why)=>{const sc=Object.assign({},H.sc||{});if(w)sc[w]=(sc[w]||0)+1;mpHW({st:'end',x:Object.assign({},x,{win:w||'',why:why||''}),sc})};
     for(const s of [1,2]){const u=DU.p[s],o=DU.p[3-s];if(!pl[u])return fin(pl[o]?o:'','l'+s);const d=MP.nodes[u]&&MP.nodes[u].du;if(d&&d.r===H.rd&&d.gv)return fin(o,'g'+s)}
     const ov=E.over();if(ov){if(!DU.end){DU.end=performance.now();return}if(performance.now()-DU.end>2600)fin(ov.w?DU.p[ov.w]:'','');return}
     if(performance.now()-DU.last>(DU.T+3)*1000){const s=E.turn();fin(DU.p[3-s],'t'+s)}},
-  tick(){if(!DU)return;const e=$('#duT');if(!e)return;const E=DUE[DU.g];if(E.over()){e.textContent='🏁';return}const l=Math.ceil(duLeft());e.textContent=`${DU.seat?'':'👀 '}⏱ ${l}`;e.classList.toggle('low',l<=10);if(l<=5&&E.turn()===DU.seat&&DU._b!==l){DU._b=l;beep(700,.05,'square',.08)}},
-  node(){duSync()},
-  render(sc,H,mg){if(H.st==='play')return duStart(H,mg);duStop();const x=H.x||{},pl=H.pl||{},w=x.win;sc.innerHTML='';sc.appendChild(topBar(mpName(mg),mg.ic));const c=el('div','card mpcard mpend');const s=+String(x.why||'').slice(1),who=s?uName(x['p'+s]):'',why=x.why?({l:'duLeft',g:'duGave',t:'duOut'})[x.why[0]]:null;
+  tick(H,el_){if(H.x&&H.x.ph==='fm')return fmTick(el_);if(!DU)return;const e=$('#duT');if(!e)return;const E=DUE[DU.g];if(E.over()){e.textContent='🏁';return}const l=Math.ceil(duLeft());e.textContent=`${DU.seat?'':'👀 '}⏱ ${Math.floor(l/60)}:${String(l%60).padStart(2,'0')}`;e.classList.toggle('low',l<=10);{const u=document.querySelector('.dut u');if(u){u.style.width=Math.max(0,Math.min(100,duLeft()/DU.T*100))+'%';u.classList.toggle('low',l<=10)}}if(l<=5&&E.turn()===DU.seat&&DU._b!==l){DU._b=l;beep(700,.05,'square',.08)}},
+  node(){duSync()},part(H){if(H.st==='play'&&H.x&&H.x.ph==='fm')fmStat(H)},
+  render(sc,H,mg){if(H.st==='play'&&H.x&&H.x.ph==='fm'){duStop();return fmShow(sc,H,mg)}if(H.st==='play')return duStart(H,mg);duStop();const x=H.x||{},pl=H.pl||{},w=x.win;sc.innerHTML='';sc.appendChild(topBar(mpName(mg),mg.ic));const c=el('div','card mpcard mpend');const s=+String(x.why||'').slice(1),who=s?uName(x['p'+s]):'',why=x.why?({l:'duLeft',g:'duGave',t:'duOut'})[x.why[0]]:null;
     c.innerHTML=`<div class="duend">${[x.p1,x.p2].map(u=>`<div class="${w===u?'win':''}">${w===u?'<i>👑</i>':''}${mpAv(uP(u),'frav')}<b>${esc(uName(u))}</b></div>`).join('<em>VS</em>')}</div><h2>${esc(w?t('duWin',uName(w)):t('duDraw'))}</h2>${why?`<p class="muted center">${esc(t(why,who))}</p>`:''}${mpBoard(H,{fmt:n=>t('duWinN',n)})}`;
     const rw=mpRw('duel',10,4,w===NET.uid?[14,6]:null);if(rw&&(x.p1===NET.uid||x.p2===NET.uid))c.appendChild(rw);sc.appendChild(c);
     if(mpPl().length>2){const nx=MPE.duel.start(H,mg).x;if((x.q||[]).length)c.appendChild(el('p','dunx',esc(t('duNext',uName(nx.p1),uName(nx.p2)))))}
@@ -325,3 +343,50 @@ MPE.show=pBase({opts(box){mpOpt(box,'shTime',[40,60,90],'sh',v=>t('pgSec',v))},
     const W=(x.w||[]).slice((x.ro-1)*15,x.ro*15),lg=[];let i=0;b.innerHTML=`<div class="shx me"><div class="sht" id="shT"></div><p>${esc(tip)}</p><div class="shw" id="shW"></div><p class="pgl">${esc(t('shWho'))}</p><div class="shb">${pIn(H).filter(u=>u!==me).map(u=>`<button type="button" data-u="${esc(u)}">${mpAv(H.pl[u])}<b>${esc(uName(u))}</b></button>`).join('')}</div><button class="btn big" id="shP" type="button">⏭ ${esc(t('shPass'))}</button><b id="shC2">${esc(t('shCnt',0))}</b></div>`;
     const w=()=>{$('#shW').textContent=W[i%W.length]||''};w();b.querySelectorAll('.shb button').forEach(e=>e.onclick=()=>{lg.push(e.dataset.u);i++;ding();pSend({lg:lg.slice()});w();$('#shC2').textContent=t('shCnt',lg.length)});$('#shP').onclick=()=>{pop();i++;w()}}});
 /* 그림 카드 끝에 같은 점수면 함께 1등: mpEnd 그대로 써요 */
+
+/* ================= 친구찾기 =================
+   추천 1) 같은 방에서 게임했던 사람 (내 폰에만 기록)
+   추천 2) 요즘 콩콩 하는 사람: 보호자 확인을 하고 켠 사람끼리만 서로 보여요. stats/zfind/{uid} = 마지막으로 접속한 시각(시간 단위)
+   PR.find: 1 보이기 · 0 숨기기 · 없음 = 같이 게임한 사람에게만. 위치는 쓰지 않아요. */
+Object.assign(T.ko,{ffBtn:'친구찾기',ffChip:'친구찾기',ffHide:'친구찾기에서 숨기기',ffShow:'친구찾기에 보이기',ffHid:'이제 친구찾기에 나오지 않아요',ffShown:'이제 친구찾기에 보여요',ffMet:'같이 했던 사람',ffMetNo:'방에서 같이 게임하면 그 사람이 여기에 나와요',ffNow:'요즘 콩콩 하는 사람',ffNowNo:'아직 추천할 사람이 없어요. 친구찾기를 켠 사람이 늘어나면 여기에 나와요',ffOnQ:'요즘 콩콩 하는 다른 사람도 추천받을까요?',ffOnS:'켜면 나도 다른 사람의 친구찾기에 닉네임·캐릭터·레벨·접속 중인지가 보여요. 위치는 쓰지 않아요. 보호자와 함께 켜 주세요.',ffOnB:'👪 켜기',ffAdd:'친구 신청',ffSent:'신청함 ✓',ffLast:g=>`${g} 같이 했어요`,ffAct:'최근에 접속했어요',ffRe:'새로고침',ffLoad:'찾는 중…',ffMax:'오늘은 신청을 많이 했어요. 내일 다시 해 주세요',ffReqV:'친구찾기',ffChat:'친구찾기로 만난 친구와는 이모티콘만 주고받아요. 서로 친구 코드를 입력하면 글자 채팅도 할 수 있어요.',ffCodeOk:'친구 코드를 확인했어요. 이제 글자 채팅도 할 수 있어요',ffX:'추천에서 지우기',
+ frSafe:'친구 코드를 주고받은 친구, 친구찾기에서 서로 수락한 친구하고만 놀 수 있어요. 친구찾기로 만난 친구와는 이모티콘만 주고받아요. 글자 채팅은 처음엔 꺼져 있고 부모님이 켤 수 있어요. 욕설과 전화번호·주소·링크는 자동으로 가려요.'});
+Object.assign(T.en,{ffBtn:'Find friends',ffChip:'Find',ffHide:'Hide me from Find friends',ffShow:'Show me in Find friends',ffHid:'You are now hidden from Find friends',ffShown:'You now show up in Find friends',ffMet:'People you played with',ffMetNo:'Play in a room together and they will show up here',ffNow:'Playing Kong Kong lately',ffNowNo:'No suggestions yet. More people will appear as they turn this on',ffOnQ:'Get suggestions of other people playing too?',ffOnS:'If you turn this on, your nickname, character, level and online status also show up for others in Find friends. Location is never used. Please turn it on with a grown-up.',ffOnB:'👪 Turn on',ffAdd:'Add',ffSent:'Sent ✓',ffLast:g=>`Played ${g} together`,ffAct:'Active recently',ffRe:'Refresh',ffLoad:'Looking…',ffMax:'That is a lot of requests for today. Try again tomorrow',ffReqV:'Find friends',ffChat:'With friends met through Find friends you can only swap emoji. Enter each other\'s friend code to unlock text chat.',ffCodeOk:'Friend code confirmed. Text chat is available now',ffX:'Remove suggestion',
+ frSafe:'Kids can only play with friends they swapped codes with or friends both sides accepted in Find friends. Friends met through Find friends can only swap emoji. Text chat starts off and a grown-up can turn it on. Bad words, phone numbers, addresses and links are hidden automatically.'});
+const ffHr=()=>Math.max(1,Math.floor((Date.now()-Date.UTC(2026,0,1))/36e5));
+const ffIs=u=>!!(PR.ff&&PR.ff[u]);
+function ffTag(u,on){PR.ff=PR.ff||{};if(on)PR.ff[u]=1;else delete PR.ff[u];savePR()}
+const ffHideLab=()=>PR.find===0?`🔍 ${esc(t('ffShow'))}`:`🙈 ${esc(t('ffHide'))}`;
+/* 켜 둔 사람만 접속 시각을 남겨요. 숨기면 바로 지워요 */
+function ffMark(){if(NET.st!=='on'||!DB||!NET.uid)return;const p='stats/zfind/'+NET.uid;if(PR.find===1){const h=ffHr();if(NET._ff!==h){NET._ff=h;DB.set(p,h).catch(()=>{NET._ff=0})}}else if(PR.fdOn){DB.remove(p).then(()=>{PR.fdOn=0;savePR()}).catch(()=>{});NET._ff=0}}
+{const f=netSync;netSync=function(){f();try{ffMark()}catch(e){}}}
+{const f=window.kkRecKeys;window.kkRecKeys=()=>[...(f?f():[]),'zfind']}
+async function ffToggle(){if(PR.find===0){if(!(await netAdult()))return;ffSet(1)}else ffSet(0);if(history.state&&history.state.v==='friends')friendsView()}
+function ffSet(v){PR.find=v;if(v===1)PR.fdOn=1;savePR();netSync();toast(t(v?'ffShown':'ffHid'))}
+/* 같은 방에서 게임한 사람 기억하기 (최근 40명, 내 폰에만) */
+const ffMet=()=>store.get('kk_met',{})||{};
+function ffNote(){const H=MP&&MP.hub;if(!H||H.st!=='play'||MP._met===H.rd+H.g)return;MP._met=H.rd+H.g;const m=ffMet();for(const [u,p] of Object.entries(H.pl||{}))if(u!==NET.uid)m[u]={n:netName(p),g:H.g,at:Date.now()};
+  const k=Object.keys(m).sort((a,b)=>m[b].at-m[a].at);k.slice(40).forEach(u=>delete m[u]);store.set('kk_met',m)}
+{const f=mpRender;mpRender=function(){f();try{ffNote()}catch(e){}}}
+{const f=netAccept;netAccept=function(fid){const r=NET.req[fid];if(r&&r.v)ffTag(fid,1);return f(fid)}}
+async function ffBlockReq(fid,r){const n=netName(r);if(!(await askDlg(t('frBlockQ',n),{danger:1,yes:t('askBlock')})))return;try{await DB.set('blocks/'+NET.uid+'/'+fid,{n,at:Date.now()});await DB.remove('requests/'+NET.uid+'/'+fid);toast(t('frBlocked'))}catch(e){toast(t('frFail'))}}
+const ffNo=()=>store.get('kk_ffno',{})||{};
+async function ffLoad(){const met=ffMet(),no=ffNo(),skip=u=>u===NET.uid||NET.fr[u]||(NET.blk||{})[u]||no[u];
+  const a=Object.keys(met).filter(u=>!skip(u)).sort((x,y)=>met[y].at-met[x].at).slice(0,15);let b=[];
+  if(PR.find===1){const z=(await DB.get('stats/zfind'))||{},h=ffHr();b=Object.keys(z).filter(u=>!skip(u)&&!met[u]&&h-z[u]<=168).sort((x,y)=>z[y]-z[x]).slice(0,24)}
+  const rd=u=>Promise.all([DB.get('profiles/'+u),DB.get('status/'+u)]).then(([p,s])=>p&&typeof p.n==='string'&&!p.nf?{u,p,s:s||{}}:null).catch(()=>null);
+  const [A,B]=await Promise.all([Promise.all(a.map(rd)),Promise.all(b.map(rd))]),on=x=>x.s.on?1:0;
+  return {met:A.filter(Boolean).sort((x,y)=>on(y)-on(x)),now:B.filter(Boolean).sort((x,y)=>on(y)-on(x)).slice(0,12)}}
+function ffOpen(){openDlg(`<div class="tgdl ffd"><h3>🔍 ${esc(t('ffBtn'))}</h3><div class="tgr" id="ffL"></div><div class="pkb"><button class="btn" id="ffNo">${esc(t('close'))}</button><button class="btn pri" id="ffRe">🔄 ${esc(t('ffRe'))}</button></div></div>`);
+  $('#ffNo').onclick=closeDlg;$('#ffRe').onclick=()=>{pop();ffPaint()};ffPaint()}
+function ffPaint(){const box=$('#ffL');if(!box)return;box.innerHTML=`<p class="tgno">${esc(t('ffLoad'))}</p><div class="tgld"><i></i></div>`;const met=ffMet();
+  ffLoad().then(D=>{if(!box.isConnected)return;const nm=x=>nameClean(netName(x.p))||t('friend');
+    const row=(x,k)=>{const g=x.s.on&&x.s.g&&GBY[x.s.g],m=met[x.u],mg=m&&MPGB[m.g];return `<div class="tgrow ffr" data-u="${esc(x.u)}">${mpAv(x.p,'frav ffa'+(x.s.on?' on':''))}<div class="tgrt"><b>${esc(nm(x))} <i>Lv.${Math.max(1,+x.p.lv||1)}</i></b><small>${x.s.on?`<em class="tgon">● ${esc(t('frOn'))}</em>${g?' · '+esc(gname(g)):''}`:esc(k?(mg?t('ffLast',mpName(mg)):ago(m.at)):t('ffAct'))}</small></div><button class="btn sm pri ffadd" type="button">${esc(NET.req[x.u]?t('frAccept'):t('ffAdd'))}</button><button class="ffx" type="button" aria-label="${esc(t('ffX'))}">✕</button></div>`};
+    const sec=(h,L,k,none)=>`<h4 class="ffh">${h}</h4>${L.length?L.map(x=>row(x,k)).join(''):`<p class="tgno">${esc(none)}</p>`}`;
+    box.innerHTML=sec('🎮 '+esc(t('ffMet')),D.met,1,t('ffMetNo'))+(PR.find===1?sec('🌟 '+esc(t('ffNow')),D.now,0,t('ffNowNo')):`<h4 class="ffh">🌟 ${esc(t('ffNow'))}</h4><div class="ffon"><b>${esc(t('ffOnQ'))}</b><small>${esc(t('ffOnS'))}</small><button class="btn sm pri" id="ffOn" type="button">${esc(t('ffOnB'))}</button></div>`);
+    const o=$('#ffOn');if(o)o.onclick=async()=>{pop();const ok=await netAdult();if(ok)ffSet(1);ffOpen()};
+    box.querySelectorAll('.ffr').forEach(r=>{const u=r.dataset.u,b=r.querySelector('.ffadd');b.onclick=()=>ffSend(u,b);r.querySelector('.ffx').onclick=()=>{pop();const n=ffNo();n[u]=1;store.set('kk_ffno',n);r.remove()}})}).catch(e=>{console.warn(e);if(box.isConnected)box.innerHTML=`<p class="tgno">${esc(t('frFail'))}</p>`})}
+/* 친구 신청: 하루 15명까지. v:1 은 친구찾기로 보낸 신청이라는 표시 */
+async function ffSend(u,b){if(b.disabled)return;if(NET.req[u]){b.disabled=true;await netAccept(u);b.textContent='✓';return}
+  const d=dayKey(),k=store.get('kk_ffd',null),n=k&&k.d===d?k.n:0;if(n>=15)return toast(t('ffMax'));b.disabled=true;
+  try{await DB.set('friends/'+NET.uid+'/'+u,true);await DB.set('requests/'+u+'/'+NET.uid,{n:myName(),at:DB.TS,v:1});ffTag(u,1);store.set('kk_ffd',{d,n:n+1});ding();b.textContent=t('ffSent');b.classList.remove('pri')}
+  catch(e){console.warn(e);DB.remove('friends/'+NET.uid+'/'+u).catch(()=>{});b.disabled=false;toast(t('frFail'))}}
