@@ -80,7 +80,29 @@
     "rooms": {
       "$rid": {
         ".read": "auth != null",
-        ".write": "auth != null && (!data.exists() ? newData.child('h').val() === auth.uid : (data.child('h').val() === auth.uid || data.child('gu').val() === auth.uid || (!data.child('gu').exists() && newData.child('gu').val() === auth.uid)))"
+        ".write": "auth != null && !root.child('bans/' + auth.uid).exists() && (!data.exists() ? newData.child('h').val() === auth.uid : (data.child('h').val() === auth.uid || data.child('gu').val() === auth.uid || (!data.child('gu').exists() && newData.child('gu').val() === auth.uid)))"
+      }
+    },
+    "bans": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid"
+      }
+    },
+    "reports": {
+      "$id": {
+        ".write": "auth != null && !data.exists() && newData.child('by').val() === auth.uid",
+        ".validate": "newData.hasChildren(['g', 'by', 'who', 'why', 'at'])",
+        "g": { ".validate": "newData.isString() && newData.val().length <= 20" },
+        "by": { ".validate": "newData.val() === auth.uid" },
+        "who": { ".validate": "newData.isString() && newData.val().length <= 64 && newData.val() !== auth.uid" },
+        "nick": { ".validate": "newData.isString() && newData.val().length <= 60" },
+        "why": { ".validate": "newData.isString() && newData.val().length <= 60" },
+        "x": { ".validate": "newData.isString() && newData.val().length <= 1000" },
+        "room": { ".validate": "newData.isString() && newData.val().length <= 20" },
+        "v": { ".validate": "newData.isNumber()" },
+        "lang": { ".validate": "newData.isString() && newData.val().length <= 5" },
+        "at": { ".validate": "newData.val() === now" },
+        "$other": { ".validate": false }
       }
     },
     "stats": {
