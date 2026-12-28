@@ -64,8 +64,9 @@ Object.assign(T.en,{nameSet:'Set',nameOnce:n=>`Nice to meet you, ${n}! You can c
  tabGame:'Games',contT:'Keep playing',spinS:'Lucky spin',msS:"Today's missions",newG:'NEW'});
 
 /* ---------- 앱 버전과 공지 ---------- */
-const APPV='40',APPD='2026.12.24',CONTACT='';
+const APPV='41',APPD='2026.12.28',CONTACT='';
 const NEWS=[
+ ['41','2026.12.28',['스도쿠 최고기록이 느린 기록으로 바뀌던 문제를 고쳤어요. 가장 빨리 끝낸 기록이 남아요','단계별 최고기록과 함께, 모든 단계 중 가장 빠른 기록도 보여 줘요'],['Fixed Sudoku best times being replaced by slower ones. Your fastest time now stays','See your best for each level and your fastest time overall']],
  ['40','2026.12.24',['방에서 장기를 두면 시작할 때 각자 진형을 골라요','장기: 방금 움직인 말과 출발한 자리를 화살표로 보여 줘요. 한 수 1분 시계도 크게 보여요','방에서 틀린 그림 찾기·한붓그리기·칠교 문제가 매번 바뀌어요','친구 화면에 [친구찾기]가 생겼어요. 같이 했던 사람을 추천해 줘요'],['Janggi rooms: each player picks a setup at the start','Janggi: an arrow shows which piece moved and from where, with a clearer 1-minute clock','Room puzzles (Find the Differences, One Line, Tangram) now change every round','Find friends on the Friends screen suggests people you played with']],
  ['39','2026.12.22',['홈의 [방 만들기]를 얇게 줄였어요','[열린 방]은 숫자만 보이고, 누르면 목록이 떠요'],['A slimmer Create room bar on Home','Rooms now shows just a number; tap it for the list']],
  ['38','2026.12.22',['홈 화면 한가운데에 [방 만들기]와 [지금 열린 방]이 생겼어요','방에서 같이 할 수 있는 게임이 크게 늘었어요: 체스·장기·오목 도장깨기, 눈치 게임, 폭탄 돌리기, 의자 뺏기, 사다리, 점수 대결 등','게임을 하고 나온 뒤 뒤로 버튼이 메인으로 안 가던 문제 해결','방 안에서 친구에게 표정을 보낼 수 있어요'],['Create a room and Open rooms are now front and center on Home','Many more room games: Chess, Janggi and Omok king-of-the-hill, Nunchi, Bomb, Musical Chairs, Ladder, score battles and more','Fixed the Back button not returning to Home after a game','Send reactions to friends inside a room']],
@@ -163,7 +164,7 @@ function setView(){const sc=$('#lobby');sc.innerHTML='';sc.appendChild(topBar(t(
 function nickDlg(){openDlg(`<h2>${esc(t('setNick'))}</h2><input class="nickin" id="nkI" maxlength="10" placeholder="${esc(t('nickPh'))}" value="${esc(PR.name||'')}"><div class="askbtns"><button class="btn" id="nkX">${esc(t('cancel2'))}</button><button class="btn pri" id="nkO">${esc(t('nickOk'))}</button></div>`);
   const i=$('#nkI');i.focus();const ok=()=>{const v=nameClean(i.value);if(!v){buzz();i.focus();return}PR.name=v;savePR();renderHud();closeDlg();toast(t('nickDone',v));setView()};$('#nkX').onclick=closeDlg;$('#nkO').onclick=ok;i.onkeydown=e=>{if(e.key==='Enter')ok()}}
 function resetDlg(){openDlg(`<div class="askdlg"><div class="askic">🧹</div><h3>${esc(t('resetQ'))}</h3><p style="white-space:pre-line">${esc(t('resetQ2'))}</p><div class="askbtns"><button class="btn" id="rsX">${esc(t('cancel2'))}</button><button class="btn pri" id="rsO" style="background:linear-gradient(180deg,#ff8c8c,#e02f4b);box-shadow:0 4px 0 #a3163a">${esc(t('resetYes'))}</button></div></div>`);
-  $('#rsX').onclick=closeDlg;$('#rsO').onclick=()=>{const had=PR.rec?Object.keys(PR.rec):[];PR.gl={};PR.wins={};PR.rec={};savePR();S.last=null;S.pick={};saveS();store.set('kk_sd',null);store.set('kk_2048',null);closeDlg();buzz();toast(t('resetDone'));try{recClearNet(had)}catch(e){}}}
+  $('#rsX').onclick=closeDlg;$('#rsO').onclick=()=>{const had=PR.rec?Object.keys(PR.rec):[];PR.gl={};PR.wins={};PR.rec={};PR.recT=Date.now();savePR();S.last=null;S.pick={};saveS();store.set('kk_sd',null);store.set('kk_2048',null);closeDlg();buzz();toast(t('resetDone'));try{recClearNet(had)}catch(e){}}}
 async function verCheck(){const v=$('#verV');if(v)v.textContent=t('verCheck');let up=false;try{const r=await navigator.serviceWorker.getRegistration();if(r){await r.update();up=!!(r.installing||r.waiting)}}catch(e){}if(v)v.textContent='v'+APPV;toast(up?t('verUpd'):t('verNew'))}
 function newsDlg(){SET.news=APPV;saveSet();openDlg(`<h2>📢 ${esc(t('setNews'))}</h2><div class="newsl">${NEWS.map(([v,d,k,e])=>`<article><h4>v${v}</h4><small>${d}</small><ul>${(isEN()?e:k).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`).join('')}</div><div class="row center" style="margin-top:14px"><button class="btn pri" id="nwX">${esc(t('close'))}</button></div>`);$('#nwX').onclick=()=>{closeDlg();setView();uiAfter()}}
 function askDev(){const info=`KongKong v${APPV} · ${LANG} · ${innerWidth}x${innerHeight} · ${navigator.userAgent}`,url='https://play.google.com/store/apps/details?id='+PLAY_PKG;
@@ -175,14 +176,22 @@ function askDev(){const info=`KongKong v${APPV} · ${LANG} · ${innerWidth}x${in
 PR.rec=PR.rec||{};
 function recMine(k){return PR.rec[k]||0}
 /* low=true면 작을수록 좋은 기록(시간) */
-function recPut(k,v,low){v=Math.round(v);if(!(v>0))return false;const o=PR.rec[k]||0;if(o&&(low?v>=o:v<=o))return false;PR.rec[k]=v;savePR();recPush(k);return true}
-function recPush(k){if(PR.rankOff||typeof netLive!=='function'||!netLive()||!DB||!NET.uid)return;const v=Math.max(1,Math.min(100000,PR.rec[k]));DB.set('stats/'+k+'/'+NET.uid,v).then(()=>{if(NET.stats){NET.stats[k]=NET.stats[k]||{};NET.stats[k][NET.uid]=v}}).catch(()=>{})}
+function recPut(k,v){v=Math.round(v);if(!(v>0))return false;recMerge();if(!recBetter(v,PR.rec[k],k))return false;PR.rec[k]=v;savePR();recPush(k);return true}
+const recCap=k=>Math.max(1,Math.min(100000,PR.rec[k]));
+/* 서버에 있는 내 기록이 더 좋으면 그걸 내 기록으로 되살려요 */
+function recAdopt(k,s){if(typeof s!=='number'||(PR.rcl&&PR.rcl[k])||!recBetter(s,PR.rec[k],k))return false;PR.rec[k]=s;savePR();return true}
+/* 올리기 전에 서버 기록을 먼저 보고, 더 좋은 기록은 절대 덮어쓰지 않아요 */
+async function recPush(k){if(PR.rankOff||typeof netLive!=='function'||!netLive()||!DB||!NET.uid)return;const u=NET.uid,p='stats/'+k+'/'+u;try{const s=await DB.get(p);if(!PR.rec[k]||recAdopt(k,s))return;const v=recCap(k);if(s!==v)await DB.set(p,v);if(PR.rcl&&PR.rcl[k]){delete PR.rcl[k];savePR()}if(NET.stats){NET.stats[k]=NET.stats[k]||{};NET.stats[k][u]=v}}catch(e){}}
+/* 접속했을 때 내 기록을 한꺼번에 맞춰요 */
+function recSyncAll(){if(PR.rankOff||!NET.uid||!NET.stats)return;let ch=false;for(const k in NET.stats){if(!/^(sd\d+|r_\w+)$/.test(k))continue;const s=NET.stats[k]&&NET.stats[k][NET.uid];if(PR.rcl&&PR.rcl[k]){if(!PR.rec[k])recDrop(k);continue}if(typeof s==='number'&&recBetter(s,PR.rec[k],k)){PR.rec[k]=s;ch=true}}if(ch)savePR()}
+/* 인터넷이 끊겼을 때 초기화한 기록은 다음에 접속하면 지워요 */
+function recDrop(k){DB.update('',{['stats/'+k+'/'+NET.uid]:null}).then(()=>{if(PR.rcl){delete PR.rcl[k];savePR()}}).catch(()=>{});if(NET.stats&&NET.stats[k])delete NET.stats[k][NET.uid]}
 function recBestOf(k,low){const m=Object.assign({},NET&&NET.stats&&NET.stats[k]||{});const mine=PR.rec[k];if(mine)m.me=mine;const v=Object.values(m).filter(x=>typeof x==='number'&&x>0);return v.length?(low?Math.min(...v):Math.max(...v)):0}
 /* 최신 전체 기록을 한 번 받아 와요 */
-async function recFetch(k){if(!netLive()||!DB)return false;try{const v=await DB.get('stats/'+k);NET.stats=NET.stats||{};NET.stats[k]=v||{};if(PR.rec[k]&&!PR.rankOff&&NET.stats[k][NET.uid]!==PR.rec[k])recPush(k);return true}catch(e){return false}}
-function recClearNet(keys){if(!DB||!NET.uid)return;const ups={};keys.forEach(k=>ups['stats/'+k+'/'+NET.uid]=null);if(keys.length)DB.update('',ups).catch(()=>{});NET.stats=null;NET._gl={};netStatSync();netStatsLoad()}
+async function recFetch(k){if(!netLive()||!DB)return false;try{const v=await DB.get('stats/'+k);NET.stats=NET.stats||{};NET.stats[k]=v||{};const s=NET.stats[k][NET.uid];if(PR.rcl&&PR.rcl[k]&&!PR.rec[k])recDrop(k);else if(!PR.rankOff&&!recAdopt(k,s)&&PR.rec[k]&&s!==recCap(k))recPush(k);return true}catch(e){return false}}
+function recClearNet(keys){const later=()=>{PR.rcl=Object.assign(PR.rcl||{},Object.fromEntries(keys.map(k=>[k,1])));savePR()};if(!DB||!NET.uid||!netLive()){if(keys.length)later();return}const ups={};keys.forEach(k=>ups['stats/'+k+'/'+NET.uid]=null);if(keys.length)DB.update('',ups).catch(later);NET.stats=null;NET._gl={};netStatSync();netStatsLoad()}
 window.kkRecKeys=()=>Object.keys(PR.rec||{});
-Object.assign(T.ko,{sdMyBest:'나의 최고기록',sdWoBest:'전체 최고기록',sdPickT:'단계 고르기',sdPickD:'끝낸 단계는 언제든 다시 해서 기록을 줄일 수 있어요',sdResume:'하던 판을 이어서 해요',sdHintRec:'힌트를 쓴 판은 최고기록에 남지 않아요'});
-Object.assign(T.en,{sdMyBest:'My best',sdWoBest:'World best',sdPickT:'Choose a level',sdPickD:'Replay finished levels any time to beat your record',sdResume:'Picking up where you left off',sdHintRec:'Games with hints are not saved as records'});
+Object.assign(T.ko,{sdLvBest:n=>`Lv.${n} 내 최고기록`,sdNow:'이번 기록',sdFirst:'첫 기록',sdFast:(v,n)=>`가장 빠른 기록 ${v} (Lv.${n})`,sdWoBest:'전체 최고기록',sdPickT:'단계 고르기',sdPickD:'끝낸 단계는 언제든 다시 해서 기록을 줄일 수 있어요',sdResume:'하던 판을 이어서 해요',sdHintRec:'힌트를 쓴 판은 최고기록에 남지 않아요'});
+Object.assign(T.en,{sdLvBest:n=>`Lv.${n} my best`,sdNow:'This time',sdFirst:'first record',sdFast:(v,n)=>`Fastest ever ${v} (Lv.${n})`,sdWoBest:'World best',sdPickT:'Choose a level',sdPickD:'Replay finished levels any time to beat your record',sdResume:'Picking up where you left off',sdHintRec:'Games with hints are not saved as records'});
 Object.assign(T.ko,{frHave:(n,l)=>`${n} 테두리를 쓰고 있어요 (Lv.${l}부터)`,frNeed:(n,l)=>`${n} 테두리는 Lv.${l}에 열려요`,hsGot:n=>`인테리어 보상 ${n} 콩머니를 받았어요!`,hsSets:'테마 세트',hsSetsD:'한 방에 다섯 가지를 모두 놓으면 콩머니와 분위기 효과를 받아요',hsDone:'🎉 테마 세트 완성!',hsFxGot:'방에 분위기 효과가 생겼어요',hsFxOn:'분위기 효과를 켰어요',hsFxOff:'분위기 효과를 껐어요',hAuto:'자동 배치',hAutoUndo:'원래대로',hNight:'밤으로',hDay:'낮으로',hPhoto:'사진',hPhotoOk:'사진을 저장했어요',hPhotoNo:'사진을 만들지 못했어요'});
 Object.assign(T.en,{frHave:(n,l)=>`${n} frame unlocked (from Lv.${l})`,frNeed:(n,l)=>`The ${n} frame opens at Lv.${l}`,hsGot:n=>`You got ${n} coins for your interior!`,hsSets:'Theme sets',hsSetsD:'Place all five things in one room to earn coins and a room effect',hsDone:'🎉 Theme set complete!',hsFxGot:'Your room has a new effect',hsFxOn:'Room effect on',hsFxOff:'Room effect off',hAuto:'Auto-arrange',hAutoUndo:'Undo',hNight:'Night',hDay:'Day',hPhoto:'Photo',hPhotoOk:'Photo saved',hPhotoNo:"Couldn't make the photo"});

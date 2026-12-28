@@ -1154,7 +1154,7 @@ svg.av3 image{image-rendering:auto}
 .hprev .h3dimg{width:100%;height:100%;object-fit:contain;display:block}
 .hcv{position:relative}
 </style>
-<link rel="stylesheet" href="kk-ui.css?v=40">
+<link rel="stylesheet" href="kk-ui.css?v=41">
 </head>
 <body>
 <div id="splash" aria-hidden="true"><div class="spl-rays"></div><div class="spl-glow"></div><i class="spl-p" style="--a:0deg;--d:120px;--c:#ffd23f;--s:8px"></i><i class="spl-p" style="--a:22deg;--d:157px;--c:#ff6fa3;--s:13px"></i><i class="spl-p" style="--a:45deg;--d:194px;--c:#7dff8a;--s:9px"></i><i class="spl-p" style="--a:68deg;--d:141px;--c:#5fe0ff;--s:14px"></i><i class="spl-p" style="--a:90deg;--d:178px;--c:#ffffff;--s:10px"></i><i class="spl-p" style="--a:112deg;--d:125px;--c:#ff9b4a;--s:15px"></i><i class="spl-p" style="--a:135deg;--d:162px;--c:#b88cff;--s:11px"></i><i class="spl-p" style="--a:158deg;--d:199px;--c:#ffd23f;--s:16px"></i><i class="spl-p" style="--a:180deg;--d:146px;--c:#ff6fa3;--s:12px"></i><i class="spl-p" style="--a:202deg;--d:183px;--c:#7dff8a;--s:8px"></i><i class="spl-p" style="--a:225deg;--d:130px;--c:#5fe0ff;--s:13px"></i><i class="spl-p" style="--a:248deg;--d:167px;--c:#ffffff;--s:9px"></i><i class="spl-p" style="--a:270deg;--d:204px;--c:#ff9b4a;--s:14px"></i><i class="spl-p" style="--a:292deg;--d:151px;--c:#b88cff;--s:10px"></i><i class="spl-p" style="--a:315deg;--d:188px;--c:#ffd23f;--s:15px"></i><i class="spl-p" style="--a:338deg;--d:135px;--c:#ff6fa3;--s:11px"></i><div class="spl-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="lcs"><rect width="64" height="64" rx="16"/></clipPath></defs><image href="kk-logo.webp" width="64" height="64" clip-path="url(#lcs)"/></svg></div><div class="spl-title"><span>콩</span><span>콩</span></div><div class="spl-sub">PARTY GAME</div><div class="spl-dots"><i></i><i></i><i></i></div></div>
@@ -1184,10 +1184,10 @@ svg.av3 image{image-rendering:auto}
 <section class="screen" id="play"></section>
 <section class="screen" id="result"></section>
 
-<script src="data.js?v=40"></script>
-<script src="kk3d-three.js?v=40"></script>
-<script src="kk3d.js?v=40"></script>
-<script src="kk3d-house.js?v=40"></script>
+<script src="data.js?v=41"></script>
+<script src="kk3d-three.js?v=41"></script>
+<script src="kk3d.js?v=41"></script>
+<script src="kk3d-house.js?v=41"></script>
 <script>
 /* ================= 데이터 ================= */
 
@@ -2028,7 +2028,13 @@ function chessUndo(){if(CH.busy||!CE.hist.length)return;if(CH.res&&CH.res.type==
 const MODES={};
 let PR=Object.assign({xp:0,eq:{},gl:{},wins:{}},store.get('kk_pr',{}));
 PR.eq=Object.assign({body:'green',hat:'',glasses:'',hand:'',face:'',bg:''},PR.eq||{});PR.gl=PR.gl||{};PR.wins=PR.wins||{};
-const savePR=()=>{store.set('kk_pr',PR);try{netSoon()}catch(e){}};
+/* 최고 기록 지키기: 앱을 두 군데 켜 두어도 더 좋은 기록이 남게 저장할 때마다 합쳐요 (recT = 기록을 초기화한 때) */
+const recLow=k=>/^sd\d+$/.test(k),recBetter=(a,b,k)=>a>0&&(!(b>0)||(recLow(k)?a<b:a>b));
+function recMerge(){const o=store.get('kk_pr',null);if(!o||!o.rec||typeof o.rec!=='object')return;const a=+o.recT||0,b=+PR.recT||0;if(a<b)return;if(a>b){PR.rec=o.rec;PR.recT=a;return}
+  PR.rec=PR.rec||{};for(const k in o.rec)if(recBetter(o.rec[k],PR.rec[k],k))PR.rec[k]=o.rec[k]}
+const putPR=()=>{recMerge();store.set('kk_pr',PR)};
+const savePR=()=>{putPR();try{netSoon()}catch(e){}};
+addEventListener('storage',e=>{if(e.key==='kk_pr')recMerge()});
 function lvInfo(x=PR.xp){let l=1,need=60;while(x>=need){x-=need;l++;need=60+25*(l-1)}return {l,cur:x,need}}
 const isSolo=()=>S.app==='solo';
 const glv=id=>PR.gl[id]||1;
@@ -2041,7 +2047,7 @@ function soloLobby(g,wrap,redo){const L=glv(g.id);
   if(g.id==='omok')wrap.appendChild(optBox(t('first'),pills(['me','cpu'],S.om.first,v=>v==='me'?t('meFirst'):t('cpuFirst'),v=>{S.om.first=v;saveS();redo()})));
   if(g.id==='othello'||g.id==='c4'||g.id==='ttt'){const k=g.id==='othello'?'ot':g.id;wrap.appendChild(optBox(t('first'),pills(['me','cpu'],S[k].first,v=>v==='me'?t(k==='ttt'?'ttMeFirst':'meFirst'):t('cpuFirst'),v=>{S[k].first=v;saveS();redo()})))}
   const PL=pickLv(g.id),go=el('div','row center');const b=el('button','btn pri big',esc(t('soloGo',PL)));b.onclick=()=>startGame(g);go.appendChild(b);wrap.appendChild(go);
-  if(g.id==='sudoku'){const c=el('div','card sdlob',`<div class="sdrec"><span class="me"><small>🏅 ${esc(t('sdMyBest'))} · Lv.${PL}</small><b>${sdMine(PL)}</b></span><span class="wo"><small>🌍 ${esc(t('sdWoBest'))}</small><b id="slW">${sdWorld(PL)}</b></span></div>`),pb=el('button','btn',`🗂️ ${esc(t('sdPickT'))}`);pb.onclick=()=>{pop();SD=null;sdPick()};c.appendChild(pb);wrap.appendChild(c);recFetch('sd'+PL).then(ok=>{const e=$('#slW');if(ok&&e)e.textContent=sdWorld(PL)})}}
+  if(g.id==='sudoku'){const c=el('div','card sdlob',`<div class="sdrec"><span class="me"><small>🏅 ${esc(t('sdLvBest',PL))}</small><b id="slM">${sdMine(PL)}</b></span><span class="wo"><small>🌍 ${esc(t('sdWoBest'))}</small><b id="slW">${sdWorld(PL)}</b></span></div><p class="sdfast" id="slF">${esc(sdFastT())}</p>`),pb=el('button','btn',`🗂️ ${esc(t('sdPickT'))}`);pb.onclick=()=>{pop();SD=null;sdPick()};c.appendChild(pb);wrap.appendChild(c);recFetch('sd'+PL).then(ok=>{const e=$('#slW'),m=$('#slM'),f=$('#slF');if(ok&&e){e.textContent=sdWorld(PL);if(m)m.textContent=sdMine(PL);if(f)f.textContent=sdFastT()}})}}
 /* 판이 끝났을 때 */
 const xpFor=(o,L)=>o==='win'?15+10*Math.min(L,40):o==='draw'?6+2*Math.min(L,40):3;
 const coinFor=(o,L)=>o==='win'?Math.round(12+6*Math.sqrt(L-1)):o==='draw'?Math.round(4+1.5*Math.sqrt(L-1)):3;
@@ -2699,6 +2705,9 @@ function sdFixed(L){const r=Math.random;Math.random=msRng('kk-sudoku-1-'+L);try{
 const sdFix=()=>SES.solo&&!SES.race,sdFmt=ms=>{const s=ms/1000,m=Math.floor(s/60);return `${m}:${String(Math.floor(s%60)).padStart(2,'0')}.${Math.floor(s*10)%10}`};
 /* 기록 칸: 0.1초 단위 숫자 */
 const sdMine=L=>PR.rec&&PR.rec['sd'+L]?sdFmt(PR.rec['sd'+L]*100):'-',sdWorld=L=>{const v=recBestOf('sd'+L,true);return v?sdFmt(v*100):'-'};
+/* 모든 단계를 통틀어 가장 빨리 끝낸 기록 */
+function sdFast(){let b=null;for(const k in PR.rec||{}){const m=/^sd(\d+)$/.exec(k),v=PR.rec[k];if(m&&v>0&&(!b||v<b.v))b={L:+m[1],v}}return b}
+const sdFastT=()=>{const b=sdFast();return b?'⚡ '+t('sdFast',sdFmt(b.v*100),b.L):''};
 function sdRecs(){const a=$('#sdMy'),b=$('#sdWo');if(a)a.textContent=sdMine(SD.L);if(b)b.textContent=sdWorld(SD.L)}
 /* 하던 판은 단계마다 따로 저장(최근 12단계) */
 const sdAll=()=>{const o=store.get('kk_sd',null);return o&&o.m&&typeof o.m==='object'?o.m:{}};
@@ -2714,7 +2723,7 @@ MODES.sudoku={lobby(g,wrap,redo){if(!isSolo())lvPills(g,wrap,redo,true)},
   if(fix){const o=sdAll()[L];if(o&&Array.isArray(o.v)&&o.v.length===81){SD.v=o.v.map((x,i)=>p[i]||x||0);SD.notes=(o.n||[]).map(x=>new Set(x));while(SD.notes.length<81)SD.notes.push(new Set());SD.ms=o.ms||0;SD.miss=Math.min(2,o.miss||0);SD.hinted=!!o.h;toast(t('sdResume'))}}},
  show(){sdShow()}};
 function sdShow(){const sc=gameBar(SD.fix?`<button type="button" class="lvchip sdlv" id="sdLv">Lv.${SD.L} ▾</button>`:`<span class="lvchip">Lv.${SD.L}</span>`);const w=el('div','sdk');
-  if(SD.fix){const mx=glv('sudoku');w.appendChild(el('div','sdrec',`<button type="button" class="sdnv" id="sdPv"${SD.L<=1?' disabled':''} aria-label="prev">‹</button><span class="me"><small>🏅 ${esc(t('sdMyBest'))}</small><b id="sdMy">${sdMine(SD.L)}</b></span><span class="wo"><small>🌍 ${esc(t('sdWoBest'))}</small><b id="sdWo">${sdWorld(SD.L)}</b></span><button type="button" class="sdnv" id="sdNx"${SD.L>=mx?' disabled':''} aria-label="next">›</button>`));
+  if(SD.fix){const mx=glv('sudoku');w.appendChild(el('div','sdrec',`<button type="button" class="sdnv" id="sdPv"${SD.L<=1?' disabled':''} aria-label="prev">‹</button><span class="me"><small>🏅 ${esc(t('sdLvBest',SD.L))}</small><b id="sdMy">${sdMine(SD.L)}</b></span><span class="wo"><small>🌍 ${esc(t('sdWoBest'))}</small><b id="sdWo">${sdWorld(SD.L)}</b></span><button type="button" class="sdnv" id="sdNx"${SD.L>=mx?' disabled':''} aria-label="next">›</button>`));
     if(SD.rf!==SD.L){SD.rf=SD.L;recFetch('sd'+SD.L).then(ok=>{if(ok)sdRecs()})}}
   const info=el('div','sdinfo',`<span>❌ ${SD.miss} / 3</span><span id="sdT">⏱ ${sdFmt(SD.ms).replace(/\.\d$/,'')}</span><span>💡 ${SD.hints}</span>`);w.appendChild(info);
   const grid=el('div','sdg'),sv=SD.sel>=0?SD.v[SD.sel]:0;
@@ -2740,7 +2749,7 @@ function sdInput(k){if(SD.done||SD.sel<0||SD.p[SD.sel])return;const i=SD.sel;
   if(k!==SD.sol[i]){SD.miss++;buzz();if(SD.miss>=3){SD.done=true;if(SD.fix)sdClr(SD.L);sdShow();if(SES.solo)return soloEnd('lose');return openDlg(`<h2>${esc(t('sdFail'))}</h2><div class="row center"><button class="btn pri" onclick="closeDlg();MODES.sudoku.init();sdShow()">${esc(t('sdNew'))}</button></div>`)}}
   else{const r=(i/9)|0,c=i%9;for(let j=0;j<9;j++){SD.notes[r*9+j].delete(k);SD.notes[j*9+c].delete(k)}beep(720,.08,'triangle',.2)}
   sdCheck();sdSave();sdShow()}
-function sdCheck(){if(SD.v.every((x,i)=>x===SD.sol[i])){SD.done=true;const s=(SD.ms/1000)|0;if(SD.fix){sdClr(SD.L);const nw=!SD.hinted&&recPut('sd'+SD.L,Math.max(1,Math.round(SD.ms/100)),true);SES.note=`⏱ ${sdFmt(SD.ms)}${nw?' · 🎉 '+t('infNew'):''} · 🏅 ${sdMine(SD.L)} · 🌍 ${sdWorld(SD.L)}`}if(SES.solo)soloEnd('win');else{fanfare();confetti(150);toast(t('sdDone',`${(s/60)|0}:${String(s%60).padStart(2,'0')}`))}}}
+function sdCheck(){if(SD.v.every((x,i)=>x===SD.sol[i])){SD.done=true;const s=(SD.ms/1000)|0;if(SD.fix){sdClr(SD.L);recMerge();const old=recMine('sd'+SD.L),nw=!SD.hinted&&recPut('sd'+SD.L,Math.max(1,Math.round(SD.ms/100)),true);SES.note=[`⏱ ${t('sdNow')} ${sdFmt(SD.ms)}`,`🏅 ${t('sdLvBest',SD.L)} ${sdMine(SD.L)}${nw?' · '+(old?'🎉 '+t('infNew'):t('sdFirst')):''}`,`🌍 ${t('sdWoBest')} ${sdWorld(SD.L)}`,sdFastT()].filter(Boolean).join('\n')}if(SES.solo)soloEnd('win');else{fanfare();confetti(150);toast(t('sdDone',`${(s/60)|0}:${String(s%60).padStart(2,'0')}`))}}}
 
 /* ================= 타일 매치 (같은 그림 3개 모으기) ================= */
 let TM=null;
@@ -5138,7 +5147,7 @@ async function netRankOff(off){PR.rankOff=!!off;savePR();
   if(off){if(DB&&NET.uid){const ups={};for(const id of SOLO_IDS)ups['stats/'+id+'/'+NET.uid]=null;if(window.kkRecKeys)for(const k of kkRecKeys())ups['stats/'+k+'/'+NET.uid]=null;try{await DB.update('',ups)}catch(e){}}NET._gl={};NET.pct={};NET.stats=null;NET._sl=0;if(NET.rk==='on')NET.rk=null}
   else{if(NET.st==='on'){NET._gl={};netStatSync();netStatsLoad()}else netRankStart()}}
 /* ---------- 게임별 순위 (상위 몇 %) ---------- */
-async function netStatsLoad(){if(!netLive()||PR.rankOff)return;NET._sl=Date.now();try{NET.stats=(await DB.get('stats'))||{};netPct();if($('#home').classList.contains('on')&&isSolo())renderTiles()}catch(e){console.warn('stats',e)}}
+async function netStatsLoad(){if(!netLive()||PR.rankOff)return;NET._sl=Date.now();try{NET.stats=(await DB.get('stats'))||{};try{recSyncAll()}catch(e){}netPct();if($('#home').classList.contains('on')&&isSolo())renderTiles()}catch(e){console.warn('stats',e)}}
 /* 상위 %와 등급 (LoL 같은 랭크 게임의 분포를 참고: 마스터 약 1%, 다이아 약 5%, 에메랄드 약 15%, 플래티넘 약 35%, 골드 약 60%, 실버 약 80%) */
 const RTIER=[[1,'👑','왕관','Crown'],[5,'💎','다이아','Diamond'],[15,'🏆','트로피','Trophy'],[35,'⭐','별','Star'],[60,'🥇','금메달','Gold'],[80,'🥈','은메달','Silver'],[100,'🥉','동메달','Bronze']];
 const rTier=top=>RTIER.find(r=>top<=r[0])||RTIER[RTIER.length-1];
@@ -6248,7 +6257,7 @@ const achUnclaimed=()=>Object.keys(PR.ach).filter(k=>ACHB[k]&&!PR.achR[k]).lengt
 let ACH_BUSY=false;
 function achCheck(quiet){if(ACH_BUSY)return [];ACH_BUSY=true;const nw=[];try{PR.cnt.cmax=Math.max(PR.cnt.cmax||0,PR.coins||0);
   for(const a of ACH){if(PR.ach[a[0]])continue;if(achVal(a[4])>=a[3]){PR.ach[a[0]]=Date.now();nw.push(a)}}
-  if(nw.length){store.set('kk_pr',PR);if(!quiet){const a=nw[0];setTimeout(()=>{toast(`🏅 ${t('achGot')} ${a[1]} ${achName(a)}${nw.length>1?` (+${nw.length-1})`:''}`);try{ding()}catch(e){}},600)}
+  if(nw.length){putPR();if(!quiet){const a=nw[0];setTimeout(()=>{toast(`🏅 ${t('achGot')} ${a[1]} ${achName(a)}${nw.length>1?` (+${nw.length-1})`:''}`);try{ding()}catch(e){}},600)}
     try{document.querySelectorAll('.khb[data-k="ach"],.khs[data-k="ach"]').forEach(b=>{if(!b.querySelector('.khdot'))b.insertAdjacentHTML('beforeend','<i class="khdot"></i>')})}catch(e){}}
  }finally{ACH_BUSY=false}return nw}
 {const _rh=renderHud;renderHud=function(){_rh.apply(this,arguments);try{achCheck()}catch(e){console.warn(e)}}}
@@ -6505,9 +6514,9 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){addEventL
   const hadSW=!!navigator.serviceWorker.controller;let swNew=false;const swApply=()=>{if(swNew&&!swApply.done&&(!history.state||!history.state.v||history.state.v==='home')&&!$('#ov').classList.contains('on')){swApply.done=1;location.reload()}};
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadSW)return;swNew=true;swApply()});addEventListener('popstate',()=>setTimeout(swApply,300))}
 </script>
-<script src="kk-ui.js?v=40"></script>
-<script src="kk-games.js?v=40"></script>
-<script src="kk-mp.js?v=40"></script>
+<script src="kk-ui.js?v=41"></script>
+<script src="kk-games.js?v=41"></script>
+<script src="kk-mp.js?v=41"></script>
 <script>route(history.state||{v:'home'});</script>
 </body>
 </html>
