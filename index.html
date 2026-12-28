@@ -1154,7 +1154,7 @@ svg.av3 image{image-rendering:auto}
 .hprev .h3dimg{width:100%;height:100%;object-fit:contain;display:block}
 .hcv{position:relative}
 </style>
-<link rel="stylesheet" href="kk-ui.css?v=41">
+<link rel="stylesheet" href="kk-ui.css?v=42">
 </head>
 <body>
 <div id="splash" aria-hidden="true"><div class="spl-rays"></div><div class="spl-glow"></div><i class="spl-p" style="--a:0deg;--d:120px;--c:#ffd23f;--s:8px"></i><i class="spl-p" style="--a:22deg;--d:157px;--c:#ff6fa3;--s:13px"></i><i class="spl-p" style="--a:45deg;--d:194px;--c:#7dff8a;--s:9px"></i><i class="spl-p" style="--a:68deg;--d:141px;--c:#5fe0ff;--s:14px"></i><i class="spl-p" style="--a:90deg;--d:178px;--c:#ffffff;--s:10px"></i><i class="spl-p" style="--a:112deg;--d:125px;--c:#ff9b4a;--s:15px"></i><i class="spl-p" style="--a:135deg;--d:162px;--c:#b88cff;--s:11px"></i><i class="spl-p" style="--a:158deg;--d:199px;--c:#ffd23f;--s:16px"></i><i class="spl-p" style="--a:180deg;--d:146px;--c:#ff6fa3;--s:12px"></i><i class="spl-p" style="--a:202deg;--d:183px;--c:#7dff8a;--s:8px"></i><i class="spl-p" style="--a:225deg;--d:130px;--c:#5fe0ff;--s:13px"></i><i class="spl-p" style="--a:248deg;--d:167px;--c:#ffffff;--s:9px"></i><i class="spl-p" style="--a:270deg;--d:204px;--c:#ff9b4a;--s:14px"></i><i class="spl-p" style="--a:292deg;--d:151px;--c:#b88cff;--s:10px"></i><i class="spl-p" style="--a:315deg;--d:188px;--c:#ffd23f;--s:15px"></i><i class="spl-p" style="--a:338deg;--d:135px;--c:#ff6fa3;--s:11px"></i><div class="spl-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="lcs"><rect width="64" height="64" rx="16"/></clipPath></defs><image href="kk-logo.webp" width="64" height="64" clip-path="url(#lcs)"/></svg></div><div class="spl-title"><span>콩</span><span>콩</span></div><div class="spl-sub">PARTY GAME</div><div class="spl-dots"><i></i><i></i><i></i></div></div>
@@ -1184,10 +1184,10 @@ svg.av3 image{image-rendering:auto}
 <section class="screen" id="play"></section>
 <section class="screen" id="result"></section>
 
-<script src="data.js?v=41"></script>
-<script src="kk3d-three.js?v=41"></script>
-<script src="kk3d.js?v=41"></script>
-<script src="kk3d-house.js?v=41"></script>
+<script src="data.js?v=42"></script>
+<script src="kk3d-three.js?v=42"></script>
+<script src="kk3d.js?v=42"></script>
+<script src="kk3d-house.js?v=42"></script>
 <script>
 /* ================= 데이터 ================= */
 
@@ -2052,7 +2052,7 @@ function soloLobby(g,wrap,redo){const L=glv(g.id);
 const xpFor=(o,L)=>o==='win'?15+10*Math.min(L,40):o==='draw'?6+2*Math.min(L,40):3;
 const coinFor=(o,L)=>o==='win'?Math.round(12+6*Math.sqrt(L-1)):o==='draw'?Math.round(4+1.5*Math.sqrt(L-1)):3;
 const lvBonusFor=l=>40+2*Math.min(l,60);
-function soloEnd(outcome){if(!SES||!SES.solo||SES.ended)return;if(SES.race)return rcEnd(outcome);SES.ended=true;const g=SES.g,id=g.id,L=SES.lv||glv(id),before=lvInfo().l;try{msEvent('end',{g:id,win:outcome==='win'})}catch(e){console.warn(e)}
+function soloEnd(outcome,wait){if(!SES||!SES.solo||SES.ended)return;if(SES.race)return rcEnd(outcome);SES.ended=true;const g=SES.g,id=g.id,L=SES.lv||glv(id),before=lvInfo().l;try{msEvent('end',{g:id,win:outcome==='win'})}catch(e){console.warn(e)}
   const gain=xpFor(outcome,L);PR.xp+=gain;
   if(id==='sudoku'){S.pick=S.pick||{};S.pick[id]=outcome==='win'?L+1:L;saveS()}
   if(outcome==='win'){PR.gl[id]=Math.max(glv(id),L+1);PR.wins[id]=(PR.wins[id]||0)+1}savePR();renderHud();
@@ -2065,7 +2065,7 @@ function soloEnd(outcome){if(!SES||!SES.solo||SES.ended)return;if(SES.race)retur
     ${slots.length?`<p class="muted">${esc(t('newSlot'))}: ${slots.map(s=>esc(t('slot_'+s[0]))).join(', ')}</p>`:''}
     ${news.length?`<div class="newit">${news.map(it=>`<span>${avatarSVG(Object.assign({},PR.eq,{[it[1]]:it[0]}),'av sm')}${esc(isEN()?it[4]:it[3])}</span>`).join('')}</div>`:''}
     <div class="row center"><button class="btn pri" id="soNext">${esc(outcome==='win'?t('soloNext',L+1):t('soloRetry'))}</button>${news.length?`<button class="btn" id="soCl">${esc(t('closet'))}</button>`:''}<button class="btn" id="soHouse">🏠</button><button class="btn" id="soOut">${esc(t('soloOut'))}</button></div></div>`;
-  setTimeout(()=>{if(SES&&SES.g===g){openDlg(html);$('#soNext').onclick=()=>{closeDlg();startGame(g,true)};$('#soOut').onclick=()=>{closeDlg();nav('lobby',g.id,true)};$('#soHouse').onclick=()=>{closeDlg();nav('house',null,true)};const c=$('#soCl');if(c)c.onclick=()=>{closeDlg();nav('me')}}},outcome==='win'?900:500)}
+  setTimeout(()=>{if(SES&&SES.g===g){openDlg(html);$('#soNext').onclick=()=>{closeDlg();startGame(g,true)};$('#soOut').onclick=()=>{closeDlg();nav('lobby',g.id,true)};$('#soHouse').onclick=()=>{closeDlg();nav('house',null,true)};const c=$('#soCl');if(c)c.onclick=()=>{closeDlg();nav('me')}}},wait||(outcome==='win'?900:500))}
 /* 각 게임이 쓰는 공통 도우미 */
 function lvOf(g,partyKey){return SES&&SES.solo?SES.lv:(S.lv[partyKey||g.id]||(g.lv10?3:5))}
 function lvPills(g,wrap,redo,ten){const k=g.id;if(ten){wrap.appendChild(optBox(t('levelN'),pills([1,2,3,4,5,6,7,8,9,10],S.lv[k]||3,v=>String(v),v=>{S.lv[k]=v;saveS();redo()})))}
@@ -4987,7 +4987,7 @@ const C4COL=['','#ff4d5e','#ffcc33'];
 function c4Board(){const S0=76,M=14,W=S0*C4C+M*2,H=S0*C4R+M*2+40;let holes='',discs='';
   for(let i=0;i<C4C*C4R;i++){const r=(i/C4C)|0,c=i%C4C,x=M+c*S0+S0/2,y=40+M+r*S0+S0/2;holes+=`<circle cx="${x}" cy="${y}" r="${S0*.39}" fill="#000"/>`;
     const v=C4.b[i];if(v){const fall=i===C4.drop?` style="--dy:${-(y+10)}px"`:'';const w=C4.win&&C4.win.includes(i);
-      discs+=`<g class="c4d${i===C4.drop?' drop':''}${w?' win':''}"${fall}><circle cx="${x}" cy="${y}" r="${S0*.4}" fill="${C4COL[v]}"/><circle cx="${x}" cy="${y}" r="${S0*.4}" fill="url(#c4Sh)"/><circle cx="${x}" cy="${y}" r="${S0*.27}" fill="none" stroke="#000" stroke-opacity=".14" stroke-width="3"/></g>`}}
+      discs+=`<g class="c4d${i===C4.drop?' drop':''}${w?' win':''}"${fall}><circle cx="${x}" cy="${y}" r="${S0*.4}" fill="${C4COL[v]}"/><circle cx="${x}" cy="${y}" r="${S0*.4}" fill="url(#c4Sh)"/><circle cx="${x}" cy="${y}" r="${S0*.27}" fill="none" stroke="#000" stroke-opacity=".14" stroke-width="3"/>${i===C4.last?`<circle class="c4last" cx="${x}" cy="${y}" r="${S0*.17}" fill="#fff" stroke="#16224f" stroke-width="5"/>`:''}</g>`}}
   const mine=!C4.over&&!C4.busy&&(C4.mode==='two'||(C4.turn===C4.human&&(C4.mode!=='net'||netReady())));
   let cols='';for(let c=0;c<C4C;c++){const x=M+c*S0;cols+=`<g class="c4col${mine&&c4Row(C4.b,c)>=0?' can':''}" data-c="${c}"><rect x="${x}" y="0" width="${S0}" height="${H}" fill="transparent"/><circle class="c4ghost" cx="${x+S0/2}" cy="22" r="${S0*.3}" fill="${C4COL[C4.turn]}"/></g>`}
   return `<svg class="c4svg" viewBox="0 0 ${W} ${H}"><defs><radialGradient id="c4Sh" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient>
@@ -5004,12 +5004,12 @@ function c4Show(){const sc=gameBar(SES.solo?`<span class="lvchip">Lv.${SES.lv}</
   n.onclick=()=>{if(SES.net)return netRestartBtn(C4.over);if(SES.solo&&!C4.over&&C4.hist.length)return startGame(SES.g,true);SES.ended=false;MODES.c4.init();c4Show();c4Cpu()};if(!SES.solo&&!SES.net)r.append(u);r.append(n);side.appendChild(r);wrap.appendChild(side);sc.appendChild(wrap);
   bw.querySelector('svg').addEventListener('click',e=>{const g=e.target.closest('[data-c]');if(g)c4Human(+g.dataset.c)});C4.drop=-1;show('play');if(SES.net)netDecorate()}
 function c4Play(c){const r=c4Row(C4.b,c);if(r<0)return false;if(C4.mode==='net'&&!C4.remote)netSend(c);const i=r*C4C+c;C4.hist.push(i);C4.b[i]=C4.turn;C4.last=i;C4.drop=i;beep(C4.turn===1?300:440,.07,'triangle',.22);
-  const w=c4Line(C4.b,i);if(w){C4.over=true;C4.win=w;SES.rec[C4.turn-1]++;if(SES.solo){soloEnd(C4.turn===C4.human?'win':'lose');return true}if(C4.mode==='two'||C4.turn===C4.human){fanfare();confetti(120)}else buzz();return true}
-  if(C4.b.every(v=>v)){C4.over=true;if(SES.solo){soloEnd('draw');return true}ding();return true}C4.turn=3-C4.turn;return true}
-function c4Human(c){if(C4.over||C4.busy)return;if(C4.mode!=='two'&&C4.turn!==C4.human)return;if(C4.mode==='net'&&!netReady())return;if(!c4Play(c))return;if(SES.solo&&SES.ended)return;c4Show();c4Cpu()}
+  const w=c4Line(C4.b,i);if(w){C4.over=true;C4.win=w;SES.rec[C4.turn-1]++;if(SES.solo){soloEnd(C4.turn===C4.human?'win':'lose',1700);return true}if(C4.mode==='two'||C4.turn===C4.human){fanfare();confetti(120)}else buzz();return true}
+  if(C4.b.every(v=>v)){C4.over=true;if(SES.solo){soloEnd('draw',1700);return true}ding();return true}C4.turn=3-C4.turn;return true}
+function c4Human(c){if(C4.over||C4.busy)return;if(C4.mode!=='two'&&C4.turn!==C4.human)return;if(C4.mode==='net'&&!netReady())return;if(!c4Play(c))return;c4Show();c4Cpu()}
 function c4Cpu(){if(C4.mode!=='cpu'||C4.over||C4.turn===C4.human||C4.busy)return;C4.busy=true;
-  later(()=>{const c=c4AI(C4.b,C4.turn,C4.L);C4.busy=false;c4Play(c);if(SES.solo&&SES.ended)return;c4Show();c4Cpu()},520)}
-function c4Undo(){if(C4.busy||!C4.hist.length)return;do{const i=C4.hist.pop();C4.b[i]=0;C4.turn=C4.hist.length%2===0?1:2}while(C4.mode==='cpu'&&C4.hist.length&&C4.turn!==C4.human);C4.over=false;C4.win=null;C4.drop=-1;c4Show();c4Cpu()}
+  later(()=>{const c=c4AI(C4.b,C4.turn,C4.L);C4.busy=false;c4Play(c);c4Show();c4Cpu()},520)}
+function c4Undo(){if(C4.busy||!C4.hist.length)return;do{const i=C4.hist.pop();C4.b[i]=0;C4.turn=C4.hist.length%2===0?1:2}while(C4.mode==='cpu'&&C4.hist.length&&C4.turn!==C4.human);C4.over=false;C4.win=null;C4.drop=-1;C4.last=C4.hist.length?C4.hist[C4.hist.length-1]:-1;c4Show();c4Cpu()}
 
 /* ================= 틱택토 (OX 게임) =================
    기본: 3×3에 O나 X 세 개를 먼저 한 줄로 놓으면 이겨요.
@@ -6514,9 +6514,9 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){addEventL
   const hadSW=!!navigator.serviceWorker.controller;let swNew=false;const swApply=()=>{if(swNew&&!swApply.done&&(!history.state||!history.state.v||history.state.v==='home')&&!$('#ov').classList.contains('on')){swApply.done=1;location.reload()}};
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadSW)return;swNew=true;swApply()});addEventListener('popstate',()=>setTimeout(swApply,300))}
 </script>
-<script src="kk-ui.js?v=41"></script>
-<script src="kk-games.js?v=41"></script>
-<script src="kk-mp.js?v=41"></script>
+<script src="kk-ui.js?v=42"></script>
+<script src="kk-games.js?v=42"></script>
+<script src="kk-mp.js?v=42"></script>
 <script>route(history.state||{v:'home'});</script>
 </body>
 </html>
