@@ -390,3 +390,26 @@ async function ffSend(u,b){if(b.disabled)return;if(NET.req[u]){b.disabled=true;a
   const d=dayKey(),k=store.get('kk_ffd',null),n=k&&k.d===d?k.n:0;if(n>=15)return toast(t('ffMax'));b.disabled=true;
   try{await DB.set('friends/'+NET.uid+'/'+u,true);await DB.set('requests/'+u+'/'+NET.uid,{n:myName(),at:DB.TS,v:1});ffTag(u,1);store.set('kk_ffd',{d,n:n+1});ding();b.textContent=t('ffSent');b.classList.remove('pri')}
   catch(e){console.warn(e);DB.remove('friends/'+NET.uid+'/'+u).catch(()=>{});b.disabled=false;toast(t('frFail'))}}
+
+/* ---------- 기록 되찾기 ----------
+   폰에 저장된 기록이 지워져 새 아이디가 된 친구에게, 서버에 남아 있는 예전 기록을 한 번만 돌려줘요.
+   친구 코드와 이름은 알아볼 수 없게 바꾼 값으로만 적어요. */
+const RESTORE=[{id:'r1',c:'d140ecca3ccac969462a4cb187d241c5e49389d9f2dbdb5bc761bcc4396af887',n:'74c6b385e2fa563ec6e1dbe74655666532b980259bc5d9b4709fa227dee6431b',lv:31}];
+const rsHash=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('kk-restore|'+s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const xpAt=l=>{let s=0;for(let i=1;i<l;i++)s+=60+25*(i-1);return s};
+/* 이름과 레벨이 맞는 예전 아이디 찾기 */
+async function rsFind(R){const S=(await DB.get('stats'))||{},hit=[],U=[...new Set(Object.values(S).flatMap(o=>o&&typeof o==='object'?Object.keys(o):[]))].filter(u=>u!==NET.uid).slice(0,5000);
+  for(let i=0;i<U.length;i+=20)await Promise.all(U.slice(i,i+20).map(async u=>{try{const p=await DB.get('profiles/'+u);if(p&&typeof p.n==='string'&&(+p.lv||0)>=R.lv-3&&(+p.lv||0)<=R.lv+3&&await rsHash('n|'+p.n.trim().toUpperCase())===R.n)hit.push({u,p})}catch(e){}}));
+  hit.sort((a,b)=>Math.abs(a.p.lv-R.lv)-Math.abs(b.p.lv-R.lv)||(+b.p.at||0)-(+a.p.at||0));return {S,f:hit[0]||null}}
+function rsApply(R,S,f){const lv=f?Math.max(R.lv,Math.min(200,+f.p.lv||0)):R.lv;PR.xp=xpAt(lv)+Math.max(0,PR.xp||0);let games=0;
+  if(f){const u=f.u,p=f.p;for(const id of SOLO_IDS){const v=S[id]&&S[id][u];if(typeof v==='number'&&v>1&&v<=100000){games++;PR.gl[id]=Math.max(glv(id),Math.round(v))}}
+    for(const k in S)if(/^(sd\d+|r_\w+)$/.test(k)){const v=S[k]&&S[k][u];if(typeof v==='number'&&recBetter(v,PR.rec[k],k))PR.rec[k]=v}
+    PR.eq=Object.assign({},PR.eq,safeEq(p.eq));PR.gender=p.g==='boy'?'boy':'girl';if(!PR.name)PR.name=nameClean(p.n)||PR.name;
+    const h=netHouseOf(p),H=PR.house;if(h){for(const rm of [...H.rooms,H.yard])for(const o of rm&&rm.items||[])if(!['me','bed_s_sky','plant_cactus'].includes(o.id))H.inv[o.id]=(H.inv[o.id]||0)+1;
+      H.tier=Math.max(H.tier,h.tier);H.rooms=h.rooms;if(h.yard)H.yard=h.yard;for(const rm of [...h.rooms,h.yard])if(rm){H.own[rm.wall]=1;H.own[rm.floor]=1}delete H.own.undefined;
+      const T=HOUSE.TIERS[H.tier];while(H.rooms.length<T.rows*T.cols)H.rooms.push({wall:'w_cream',floor:'f_oak',items:[]})}}
+  PR.rsd=Object.assign({},PR.rsd,{[R.id]:f?'all':'lv'});savePR();try{renderHud();renderTiles()}catch(e){}netSync();return {lv:lvInfo().l,games}}
+async function netRestore(){if(!RESTORE.length||NET.st!=='on'||!NET.code)return;const h=await rsHash('c|'+NET.code),R=RESTORE.find(r=>r.c===h&&!(PR.rsd||{})[r.id]);if(!R||lvInfo().l>=R.lv)return;const {S,f}=await rsFind(R),E=isEN();
+  const ask=async()=>{if(!$('#home').classList.contains('on')||$('#ov').classList.contains('on'))return setTimeout(ask,2500);const L=f?+f.p.lv:R.lv;
+    const ok=await askDlg(f?(E?`We found your old record: ${f.p.n}, Lv.${L}. Bring back your level, game levels, best records, outfit and house?`:`예전 기록을 찾았어요: ${f.p.n} Lv.${L}. 레벨, 게임별 단계, 최고기록, 꾸미기, 집을 되찾을까요?`):(E?`Bring back your old level (Lv.${L})?`:`예전 레벨(Lv.${L})을 되찾을까요?`),{ic:'🎁',yes:E?'Bring back':'되찾기',no:E?'Later':'나중에'});
+    if(!ok)return;const r=rsApply(R,S,f);fanfare();confetti(200);toast(E?`Your record is back! Lv.${r.lv}`:`기록을 되찾았어요! Lv.${r.lv}`)};ask()}

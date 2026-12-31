@@ -1154,7 +1154,7 @@ svg.av3 image{image-rendering:auto}
 .hprev .h3dimg{width:100%;height:100%;object-fit:contain;display:block}
 .hcv{position:relative}
 </style>
-<link rel="stylesheet" href="kk-ui.css?v=43">
+<link rel="stylesheet" href="kk-ui.css?v=44">
 </head>
 <body>
 <div id="splash" aria-hidden="true"><div class="spl-rays"></div><div class="spl-glow"></div><i class="spl-p" style="--a:0deg;--d:120px;--c:#ffd23f;--s:8px"></i><i class="spl-p" style="--a:22deg;--d:157px;--c:#ff6fa3;--s:13px"></i><i class="spl-p" style="--a:45deg;--d:194px;--c:#7dff8a;--s:9px"></i><i class="spl-p" style="--a:68deg;--d:141px;--c:#5fe0ff;--s:14px"></i><i class="spl-p" style="--a:90deg;--d:178px;--c:#ffffff;--s:10px"></i><i class="spl-p" style="--a:112deg;--d:125px;--c:#ff9b4a;--s:15px"></i><i class="spl-p" style="--a:135deg;--d:162px;--c:#b88cff;--s:11px"></i><i class="spl-p" style="--a:158deg;--d:199px;--c:#ffd23f;--s:16px"></i><i class="spl-p" style="--a:180deg;--d:146px;--c:#ff6fa3;--s:12px"></i><i class="spl-p" style="--a:202deg;--d:183px;--c:#7dff8a;--s:8px"></i><i class="spl-p" style="--a:225deg;--d:130px;--c:#5fe0ff;--s:13px"></i><i class="spl-p" style="--a:248deg;--d:167px;--c:#ffffff;--s:9px"></i><i class="spl-p" style="--a:270deg;--d:204px;--c:#ff9b4a;--s:14px"></i><i class="spl-p" style="--a:292deg;--d:151px;--c:#b88cff;--s:10px"></i><i class="spl-p" style="--a:315deg;--d:188px;--c:#ffd23f;--s:15px"></i><i class="spl-p" style="--a:338deg;--d:135px;--c:#ff6fa3;--s:11px"></i><div class="spl-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="lcs"><rect width="64" height="64" rx="16"/></clipPath></defs><image href="kk-logo.webp" width="64" height="64" clip-path="url(#lcs)"/></svg></div><div class="spl-title"><span>콩</span><span>콩</span></div><div class="spl-sub">PARTY GAME</div><div class="spl-dots"><i></i><i></i><i></i></div></div>
@@ -1184,10 +1184,10 @@ svg.av3 image{image-rendering:auto}
 <section class="screen" id="play"></section>
 <section class="screen" id="result"></section>
 
-<script src="data.js?v=43"></script>
-<script src="kk3d-three.js?v=43"></script>
-<script src="kk3d.js?v=43"></script>
-<script src="kk3d-house.js?v=43"></script>
+<script src="data.js?v=44"></script>
+<script src="kk3d-three.js?v=44"></script>
+<script src="kk3d.js?v=44"></script>
+<script src="kk3d-house.js?v=44"></script>
 <script>
 /* ================= 데이터 ================= */
 
@@ -5123,7 +5123,7 @@ async function netConn(){if(DB&&NET.uid)return true;if(netConn._p)return netConn
 async function netStart(){if(NET.st==='on'||NET.st==='loading'||!PR.netOn)return;NET.st='loading';netBadge();
   if(!(await netConn())){NET.st='off';netBadge();return}NET.st='on';
   NET.t0=Date.now()-5000;try{await netCode()}catch(e){console.warn('code',e)}
-  netPresence();netListen();netSync();if(!NET._sl)netStatsLoad();netBadge();netRefresh();setTimeout(netRoomClean,4000);setTimeout(mpClean,4500)}
+  netPresence();netListen();netSync();if(!NET._sl)netStatsLoad();netBadge();netRefresh();setTimeout(()=>netRestore().catch(e=>console.warn("restore",e)),3500);setTimeout(netRoomClean,4000);setTimeout(mpClean,4500)}
 /* 게임별 순위: 친구 기능을 안 켜도 이름 없이 게임별 단계 숫자만 올려서 전체 사용자 중 상위 몇 %인지 보여 줘요 */
 async function netRankStart(){if(PR.rankOff||NET.st==='on'||NET.st==='loading'||NET.rk)return;NET.rk='loading';
   if(!(await netConn())){NET.rk=null;return}NET.rk='on';netStatSync();netStatsLoad()}
@@ -6514,9 +6514,9 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){addEventL
   const hadSW=!!navigator.serviceWorker.controller;let swNew=false;const swApply=()=>{if(swNew&&!swApply.done&&(!history.state||!history.state.v||history.state.v==='home')&&!$('#ov').classList.contains('on')){swApply.done=1;location.reload()}};
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadSW)return;swNew=true;swApply()});addEventListener('popstate',()=>setTimeout(swApply,300))}
 </script>
-<script src="kk-ui.js?v=43"></script>
-<script src="kk-games.js?v=43"></script>
-<script src="kk-mp.js?v=43"></script>
+<script src="kk-ui.js?v=44"></script>
+<script src="kk-games.js?v=44"></script>
+<script src="kk-mp.js?v=44"></script>
 <script>route(history.state||{v:'home'});</script>
 </body>
 </html>
